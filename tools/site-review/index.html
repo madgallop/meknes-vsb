@@ -1,0 +1,498 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Site review · Meknes VSB</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,500&family=Schibsted+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css" rel="stylesheet">
+<script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+<script src="proposals.js"></script>
+<script src="wikimapia.js"></script>
+<style>
+  :root { --bg:#1F2023; --panel:#2A2B2F; --rule:#3A3C41; --text:#F2F2EE; --muted:#A7AAB0;
+          --lime:#B6DB00; --purple:#6338EE; --cleared:#EAF6AD; --grey:#BFC3C9; --blue:#274DEA; --pink:#E293CD; }
+  * { box-sizing:border-box; }
+  html,body { margin:0; height:100%; background:var(--bg); color:var(--text); font:14px/1.45 'Schibsted Grotesk',system-ui,sans-serif; }
+  #app { display:grid; grid-template-columns: 300px 1fr 360px; height:100%; }
+  #list { overflow:auto; border-right:1px solid var(--rule); }
+  #list h1 { font:500 20px 'Source Serif 4',serif; margin:16px 16px 4px; }
+  #list .sub { color:var(--muted); margin:0 16px 12px; font-size:12px; }
+  #progress { margin:0 16px 12px; height:4px; background:var(--rule); } #progress div { height:100%; background:var(--lime); }
+  .grp { color:var(--muted); font-size:12px; font-weight:600; margin:14px 16px 4px; }
+  .item { padding:7px 16px; cursor:pointer; display:flex; gap:8px; align-items:center; border-left:3px solid transparent; }
+  .item:hover { background:#26272B; } .item.sel { background:#303136; border-left-color:var(--blue); }
+  .dot { width:9px; height:9px; border-radius:50%; flex:none; border:1px solid #0006; }
+  .item .nm { flex:1; } .item .st { font-size:11px; color:var(--muted); }
+  .st.approved,.st.edited { color:var(--lime); } .st.rejected { color:#FF8A80; } .st.later { color:#FFD27F; }
+  #map { position:relative; }
+  #tools { position:absolute; top:10px; left:10px; z-index:5; background:rgba(31,32,35,.92); padding:8px 10px; display:flex; gap:10px; align-items:center; flex-wrap:wrap; max-width:calc(100% - 20px); }
+  #tools label { color:var(--muted); font-size:12px; display:flex; gap:6px; align-items:center; }
+  select, button, textarea { font:inherit; }
+  select { background:var(--panel); color:var(--text); border:1px solid var(--rule); padding:3px 6px; }
+  #modebar { position:absolute; bottom:12px; left:50%; transform:translateX(-50%); z-index:5; background:var(--blue); color:#fff; padding:6px 12px; display:none; }
+  #side { overflow:auto; border-left:1px solid var(--rule); padding:16px; }
+  #side h2 { font:500 24px/1.15 'Source Serif 4',serif; margin:0 0 6px; }
+  .meta { color:var(--muted); font-size:12px; margin-bottom:12px; }
+  .badge { display:inline-block; font-size:11px; font-weight:600; padding:1px 6px; margin-right:6px; }
+  .conf-high { background:var(--lime); color:#1F2023; } .conf-medium { background:#FFD27F; color:#1F2023; } .conf-low { background:#FF8A80; color:#1F2023; } .conf-none { background:var(--rule); }
+  .box { background:var(--panel); padding:10px 12px; margin:10px 0; font-size:13px; }
+  .box b { display:block; font-size:12px; color:var(--muted); font-weight:600; margin-bottom:3px; }
+  .btns { display:grid; grid-template-columns:1fr 1fr; gap:6px; margin:12px 0; }
+  .btns button { background:var(--panel); color:var(--text); border:1px solid var(--rule); padding:8px; cursor:pointer; }
+  .btns button:hover { border-color:var(--muted); }
+  .btns button.primary { background:var(--lime); color:#1F2023; border-color:var(--lime); font-weight:600; }
+  .btns button.warn { color:#FF8A80; }
+  .btns button.wide { grid-column: span 2; }
+  .btns button:disabled { opacity:.35; cursor:default; }
+  textarea { width:100%; min-height:60px; background:var(--panel); color:var(--text); border:1px solid var(--rule); padding:6px; }
+  .export { border-top:1px solid var(--rule); margin-top:16px; padding-top:12px; }
+  .export p { color:var(--muted); font-size:12px; }
+  .vtx { width:12px; height:12px; background:#fff; border:2px solid var(--blue); border-radius:50%; cursor:grab; }
+  .vtx.mid { width:9px; height:9px; background:rgba(255,255,255,.55); border:1.5px solid rgba(39,77,234,.8); cursor:copy; }
+  .vtx.mid:hover { background:#fff; }
+  .kbd { font-size:11px; color:var(--muted); margin-top:8px; }
+</style>
+</head>
+<body>
+<div id="app">
+  <aside id="list">
+    <h1>Site review</h1>
+    <p class="sub">Approve, edit or reject each proposed location. Your decisions save in this browser; export when done.</p>
+    <div id="progress"><div></div></div>
+    <div id="items"></div>
+  </aside>
+  <main id="map">
+    <div id="tools">
+      <label>Imagery <select id="imgDate"><option value="">Today (Esri)</option></select></label>
+      <span id="capDate" style="font-size:12px;color:var(--lime)"></span>
+      <label><input id="bw" type="checkbox"> B&amp;W</label>
+      <label>Reference map <select id="refSel"><option value="">None</option></select></label>
+      <label>Opacity <input id="refOp" type="range" min="0" max="100" value="60"></label>
+      <label><input id="showAll" type="checkbox" checked> Show other sites</label>
+      <label><input id="showWM" type="checkbox"> Wikimapia outlines</label>
+      <button id="bKml" style="background:var(--panel);color:var(--text);border:1px solid var(--rule);padding:3px 8px;cursor:pointer">Import KML from Google Earth…</button>
+      <input type="file" id="fKml" accept=".kml,.kmz" style="display:none">
+    </div>
+    <div id="modebar"></div>
+  </main>
+  <aside id="side"></aside>
+</div>
+<script>
+(() => {
+  const KEY = 'meknes-site-review-v1';
+  const COLORS = { cleared:'#EAF6AD', resettle:'#6338EE', upgraded:'#BFC3C9', informal:'#B6DB00', other:'#E293CD' };
+  const cat = (s) => {
+    const r = (s.role||'').toLowerCase(), o = (s.outcome||'').toLowerCase();
+    if (o==='cleared'||o==='partly_cleared') return 'cleared';
+    if (r.startsWith('resettlement')) return 'resettle';
+    if (r==='upgraded_in_situ'||o==='upgraded') return 'upgraded';
+    if (r==='informal_growth'||o==='still_informal'||r==='bidonville') return 'informal';
+    return 'other';
+  };
+  let D = {}; try { D = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) {}
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(D)); } catch (e) {} render(); };
+  let sel = null, mode = null, work = null, vtxMarkers = [], pointMarker = null, rectStart = null;
+  const byId = Object.fromEntries(SITES.map((s) => [s.id, s]));
+  const pendingSug = (s) => s.suggest && !(D[s.id] && D[s.id].sugDone && (D[s.id].sugV || 1) === (s.suggest.v || 1));
+  function acceptSug() {
+    const s = byId[sel]; if (!pendingSug(s)) return;
+    D[s.id] = Object.assign(D[s.id]||{}, { status:'edited', at:new Date().toISOString(), polys:JSON.parse(JSON.stringify(s.suggest.polys)), point:s.suggest.point,
+      source:s.suggest.source, confidence:s.suggest.uncertain ? 'unconfirmed' : 'wikimapia', uncertain:!!s.suggest.uncertain, sugDone:'accepted', sugV:s.suggest.v || 1 });
+    cancel(); save();
+  }
+  function declineSug() { const s = byId[sel]; D[s.id] = Object.assign(D[s.id]||{ status:'later' }, { sugDone:'declined', sugV:s.suggest.v || 1 }); save(); }
+
+  // current geometry for a site: decision > proposal
+  const geom = (s) => {
+    const d = D[s.id];
+    if (d && (d.status==='approved'||d.status==='edited')) return { point:d.point, polys:d.polys||[] };
+    if (s.proposal) return { point:s.proposal.point, polys:s.proposal.polys };
+    return { point:null, polys:[] };
+  };
+
+  /* ---------- map ---------- */
+  const map = new maplibregl.Map({
+    container:'map', center:[-5.535, 33.89], zoom:12.3, attributionControl:{ compact:true },
+    style:{ version:8, sources:{ img:{ type:'raster', tileSize:256, maxzoom:19, attribution:'Imagery: Esri, Maxar, Earthstar Geographics',
+      tiles:['https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}'] } },
+      layers:[{ id:'img', type:'raster', source:'img' }] }
+  });
+  map.addControl(new maplibregl.NavigationControl({ showCompass:false }), 'bottom-left');
+  map.addControl(new maplibregl.ScaleControl({ unit:'metric' }), 'bottom-right');
+
+  const fc = (feats) => ({ type:'FeatureCollection', features:feats });
+  const polyF = (ring, props) => ({ type:'Feature', properties:props, geometry:{ type:'Polygon', coordinates:[ring] } });
+  const ptF = (pt, props) => ({ type:'Feature', properties:props, geometry:{ type:'Point', coordinates:pt } });
+
+  map.on('load', () => {
+    const rs = document.getElementById('refSel');
+    REFS.forEach((r, i) => {
+      map.addSource('ref'+i, { type:'image', url:r.url, coordinates:r.coords });
+      map.addLayer({ id:'ref'+i, type:'raster', source:'ref'+i, layout:{ visibility:'none' }, paint:{ 'raster-opacity':0.6 } });
+      rs.insertAdjacentHTML('beforeend', `<option value="${i}">${r.name}</option>`);
+    });
+    map.addSource('wm', { type:'geojson', data:WIKIMAPIA });
+    map.addLayer({ id:'wm-line', type:'line', source:'wm', layout:{ visibility:'none' }, paint:{ 'line-color':'#FFB000', 'line-width':1.4, 'line-dasharray':[2,1.5] } });
+    map.addLayer({ id:'wm-fill', type:'fill', source:'wm', layout:{ visibility:'none' }, paint:{ 'fill-color':'#FFB000', 'fill-opacity':0.02 } });
+    const wmPop = new maplibregl.Popup({ closeButton:false, closeOnClick:false });
+    map.on('mousemove', 'wm-fill', (e) => { if (mode) return; wmPop.setLngLat(e.lngLat).setHTML('<b>Wikimapia:</b> '+e.features[0].properties.name).addTo(map); });
+    map.on('mouseleave', 'wm-fill', () => wmPop.remove());
+    document.getElementById('showWM').onchange = (e) => ['wm-line','wm-fill'].forEach((l) => map.setLayoutProperty(l, 'visibility', e.target.checked ? 'visible' : 'none'));
+    map.addSource('sug', { type:'geojson', data:fc([]) });
+    map.addLayer({ id:'sug-line', type:'line', source:'sug', paint:{ 'line-color':'#FFB000', 'line-width':3, 'line-dasharray':[1.5,1] } });
+    map.addSource('others', { type:'geojson', data:fc([]) });
+    map.addSource('cur', { type:'geojson', data:fc([]) });
+    map.addSource('hint', { type:'geojson', data:fc([]) });
+    map.addLayer({ id:'others-fill', type:'fill', source:'others', filter:['==',['geometry-type'],'Polygon'], paint:{ 'fill-color':['get','c'], 'fill-opacity':0.18 } });
+    map.addLayer({ id:'others-line', type:'line', source:'others', filter:['all',['==',['geometry-type'],'Polygon'],['!',['get','pending']]], paint:{ 'line-color':['get','c'], 'line-width':1.5 } });
+    map.addLayer({ id:'others-line-pending', type:'line', source:'others', filter:['all',['==',['geometry-type'],'Polygon'],['get','pending']], paint:{ 'line-color':['get','c'], 'line-width':1.5, 'line-dasharray':[2,2] } });
+    map.addLayer({ id:'others-pt', type:'circle', source:'others', filter:['==',['geometry-type'],'Point'], paint:{ 'circle-radius':4, 'circle-color':['get','c'], 'circle-stroke-color':'#111', 'circle-stroke-width':1 } });
+    map.addLayer({ id:'cur-fill', type:'fill', source:'cur', filter:['==',['geometry-type'],'Polygon'], paint:{ 'fill-color':['get','c'], 'fill-opacity':0.25 } });
+    map.addLayer({ id:'cur-halo', type:'line', source:'cur', filter:['==',['geometry-type'],'Polygon'], paint:{ 'line-color':'#111214', 'line-width':5, 'line-opacity':0.6 } });
+    map.addLayer({ id:'cur-line', type:'line', source:'cur', filter:['==',['geometry-type'],'Polygon'], paint:{ 'line-color':'#FFFFFF', 'line-width':2 } });
+    map.addLayer({ id:'cur-pt', type:'circle', source:'cur', filter:['==',['geometry-type'],'Point'], paint:{ 'circle-radius':7, 'circle-color':['get','c'], 'circle-stroke-color':'#fff', 'circle-stroke-width':2.5 } });
+    map.addLayer({ id:'hint-pt', type:'circle', source:'hint', paint:{ 'circle-radius':10, 'circle-color':'rgba(0,0,0,0)', 'circle-stroke-color':'#FFD27F', 'circle-stroke-width':2, 'circle-stroke-opacity':0.9 } });
+    map.on('click', 'others-pt', (e) => select(e.features[0].properties.id));
+    map.on('click', 'others-fill', (e) => { if (!mode) select(e.features[0].properties.id); });
+    render();
+    const first = SITES.find((s) => !D[s.id] && s.proposal) || SITES[0];
+    select(first.id);
+  });
+
+  /* ---------- historical imagery: Esri Wayback ---------- */
+  const WB = 'https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/';
+  let wbCfg = {};
+  const setSat = () => { const v = document.getElementById('bw').checked ? -1 : 0; ['img','wb'].forEach((l) => map.getLayer(l) && map.setPaintProperty(l, 'raster-saturation', v)); };
+  document.getElementById('bw').onchange = setSat;
+  async function captureDate() {
+    const k = document.getElementById('imgDate').value, out = document.getElementById('capDate');
+    const latest = Object.values(wbCfg).sort((a, b) => a.itemTitle < b.itemTitle ? 1 : -1)[0];
+    const meta = k ? wbCfg[k] && wbCfg[k].metadataLayerUrl : latest && latest.metadataLayerUrl;
+    if (!meta) { out.textContent = ''; return; }
+    const c = map.getCenter();
+    try {
+      for (const lyr of [6, 7, 8, 5]) {
+        const u = `${meta}/${lyr}/query?geometry=${c.lng},${c.lat}&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=SRC_DATE2,SRC_DESC,SRC_RES&returnGeometry=false&f=json`;
+        const j = await (await fetch(u)).json(); const a = j.features && j.features[0] && j.features[0].attributes;
+        if (a && a.SRC_DATE2) { out.textContent = `Captured ${new Date(a.SRC_DATE2).toISOString().slice(0,10)} · ${a.SRC_DESC} · ${a.SRC_RES} m`; return; }
+      }
+      out.textContent = 'Capture date unknown';
+    } catch (e) { out.textContent = ''; }
+  }
+  document.getElementById('imgDate').onchange = (e) => {
+    const k = e.target.value;
+    if (map.getLayer('wb')) map.removeLayer('wb'); if (map.getSource('wb')) map.removeSource('wb');
+    if (k) {
+      map.addSource('wb', { type:'raster', tileSize:256, maxzoom:19, tiles:[WB + k + '/{z}/{y}/{x}'], attribution:'Esri World Imagery Wayback' });
+      map.addLayer({ id:'wb', type:'raster', source:'wb' }, map.getLayer('ref0') ? 'ref0' : undefined);
+    }
+    setSat(); captureDate();
+  };
+  map.on('moveend', captureDate);
+  fetch('https://s3-us-west-2.amazonaws.com/config.maptiles.arcgis.com/waybackconfig.json').then((r) => r.json()).then((cfg) => {
+    wbCfg = cfg;
+    const rel = Object.entries(cfg).map(([k, v]) => ({ k, d:(v.itemTitle.match(/\d{4}-\d{2}-\d{2}/)||[''])[0] })).sort((a, b) => a.d < b.d ? -1 : 1);
+    const sel = document.getElementById('imgDate');
+    sel.insertAdjacentHTML('beforeend', `<option value="10">Oldest available: Sept 2012 (WorldView-2)</option><optgroup label="All Esri archive releases (release date; capture date shows at right)">` +
+      rel.map((r) => `<option value="${r.k}">${r.d}</option>`).join('') + '</optgroup>');
+  }).catch(() => {});
+
+  /* ---------- import traces from Google Earth Pro ---------- */
+  const norm = (t) => (t||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]/g, '');
+  const parseCoords = (t) => t.trim().split(/\s+/).map((c) => c.split(',').slice(0, 2).map(Number)).filter((c) => c.length===2 && !isNaN(c[0]));
+  document.getElementById('bKml').onclick = () => document.getElementById('fKml').click();
+  document.getElementById('fKml').onchange = async (e) => {
+    const f = e.target.files[0]; if (!f) return; e.target.value = '';
+    if (/\.kmz$/i.test(f.name)) { bar('Please save as .kml, not .kmz (in Google Earth: Save Place As… → Kml).'); return; }
+    const doc = new DOMParser().parseFromString(await f.text(), 'text/xml');
+    const pms = [...doc.getElementsByTagName('Placemark')];
+    const found = {}; const unnamed = [];
+    pms.forEach((pm) => {
+      const name = (pm.getElementsByTagName('name')[0] || {}).textContent || '';
+      const key = norm(name).replace(/(2004|2005|2006|2008|2010|2011|2012|2013|max|extent|point|pt|poly|outline)$/g, '');
+      const site = SITES.find((s) => norm(s.id)===key || norm(s.name)===key || norm(s.id)===norm(name) || norm(s.name)===norm(name));
+      const g = { polys:[], point:null };
+      [...pm.getElementsByTagName('Polygon')].forEach((pg) => { const ob = pg.getElementsByTagName('outerBoundaryIs')[0]; const c = ob && ob.getElementsByTagName('coordinates')[0]; if (c) { const r = parseCoords(c.textContent); if (r.length > 2) { if (r[0][0]!==r[r.length-1][0] || r[0][1]!==r[r.length-1][1]) r.push(r[0]); g.polys.push(r); } } });
+      [...pm.getElementsByTagName('Point')].forEach((pt) => { const c = pt.getElementsByTagName('coordinates')[0]; if (c) g.point = parseCoords(c.textContent)[0]; });
+      if (site) { found[site.id] = found[site.id] || { polys:[], point:null, names:[] }; found[site.id].polys.push(...g.polys); if (g.point) found[site.id].point = g.point; found[site.id].names.push(name); }
+      else unnamed.push({ name, g });
+    });
+    const ids = Object.keys(found);
+    ids.forEach((id) => {
+      const g = found[id], old = D[id] || {};
+      const prev = geom(byId[id]);
+      D[id] = Object.assign(old, { status:'edited', at:new Date().toISOString(), polys:g.polys.length ? g.polys : prev.polys, point:g.point || prev.point || null,
+        source:'traced by reviewer in Google Earth Pro (' + g.names.join(', ') + ')', confidence:'reviewer' });
+      if (!D[id].point && D[id].polys.length) { const r = D[id].polys[0]; D[id].point = r.slice(0, -1).reduce((a, p) => [a[0]+p[0], a[1]+p[1]], [0, 0]).map((v) => v/(r.length-1)); }
+    });
+    if (!ids.length && unnamed.length === 1) { // one shape, no matching name: use it for the selected site
+      const s = byId[sel]; work = { polys:unnamed[0].g.polys, point:unnamed[0].g.point || geom(s).point };
+      startEditKeep(); bar(`Loaded "${unnamed[0].name}" onto ${s.name}. Adjust if needed, then A to save.`); return;
+    }
+    save();
+    bar(`Imported ${ids.length} site(s) from ${f.name}` + (unnamed.length ? `. ${unnamed.length} placemark(s) didn't match a site name: ${unnamed.map((u) => u.name).join(', ')}` : '.'));
+    setTimeout(() => bar(''), 9000);
+  };
+  const applyRef = () => {
+    const v = document.getElementById('refSel').value, op = document.getElementById('refOp').value/100;
+    REFS.forEach((r, i) => { map.setLayoutProperty('ref'+i, 'visibility', String(i)===v ? 'visible' : 'none'); map.setPaintProperty('ref'+i, 'raster-opacity', op); });
+  };
+  document.getElementById('refSel').onchange = applyRef; document.getElementById('refOp').oninput = applyRef;
+  document.getElementById('showAll').onchange = () => drawMap();
+
+  function drawMap() {
+    if (!map.getSource('others')) return;
+    const all = document.getElementById('showAll').checked;
+    const o = [];
+    SITES.forEach((s) => {
+      if (s.id === sel || !all) return;
+      const d = D[s.id]; if (d && d.status==='rejected') return;
+      const g = work && s.id===sel ? work : geom(s);
+      const props = { id:s.id, c:COLORS[cat(s)], pending:!(d && (d.status==='approved'||d.status==='edited')) };
+      (g.polys||[]).forEach((r) => o.push(polyF(r, props)));
+      if (g.point) o.push(ptF(g.point, props));
+    });
+    map.getSource('others').setData(fc(o));
+    const s = byId[sel]; const c = [];
+    if (s) {
+      const g = work || geom(s); const props = { id:s.id, c:COLORS[cat(s)] };
+      (g.polys||[]).forEach((r) => c.push(polyF(r, props)));
+      if (g.point) c.push(ptF(g.point, props));
+    }
+    map.getSource('cur').setData(fc(c));
+    map.getSource('sug').setData(fc(s && pendingSug(s) ? s.suggest.polys.map((r) => polyF(r, {})) : []));
+    map.getSource('hint').setData(fc(s && s.hint ? [ptF(s.hint.at, {})] : []));
+  }
+
+  /* ---------- list ---------- */
+  function render() {
+    const groups = [['Suggested updates: confirm these', (s) => pendingSug(s)], ['Proposed: review these', (s) => !pendingSug(s) && s.proposal && !D[s.id]], ['No location yet: place these yourself', (s) => !pendingSug(s) && !s.proposal && !D[s.id]],
+                    ['Later', (s) => !pendingSug(s) && D[s.id] && D[s.id].status==='later'], ['Done', (s) => !pendingSug(s) && D[s.id] && D[s.id].status!=='later']];
+    let h = '';
+    groups.forEach(([t, f]) => {
+      const ss = SITES.filter(f); if (!ss.length) return;
+      h += `<div class="grp">${t} (${ss.length})</div>`;
+      ss.forEach((s) => { const st = D[s.id] ? D[s.id].status : (s.proposal ? s.proposal.conf : '');
+        h += `<div class="item ${s.id===sel?'sel':''}" data-id="${s.id}"><span class="dot" style="background:${COLORS[cat(s)]}"></span><span class="nm">${s.name}${s.case_study==='yes'?' ★':''}</span><span class="st ${D[s.id]?D[s.id].status:''}">${st}</span></div>`; });
+    });
+    const el = document.getElementById('items'); el.innerHTML = h;
+    el.querySelectorAll('.item').forEach((i) => i.onclick = () => select(i.dataset.id));
+    const done = SITES.filter((s) => D[s.id] && D[s.id].status!=='later').length;
+    document.querySelector('#progress div').style.width = (100*done/SITES.length)+'%';
+    drawMap(); side();
+  }
+
+  function side() {
+    const s = byId[sel]; if (!s) return;
+    const d = D[s.id] || {}; const p = s.proposal;
+    const conf = p ? p.conf : 'none';
+    const g = work || geom(s);
+    let h = `<h2>${s.name}</h2><div class="meta"><span class="badge conf-${conf}">${p ? conf+' confidence' : 'no proposal'}</span>${s.role.replace(/_/g,' ')}${s.households?' · '+s.households+' households':''}${s.case_study==='yes'?' · case study':''}</div>`;
+    if (d.status) h += `<div class="box"><b>Your decision</b>${d.status}${d.at?' · '+d.at.slice(0,10):''}${d.source && d.source.startsWith('traced by reviewer') ? '<br>'+d.source : ''}</div>`;
+    if (p) h += `<div class="box"><b>Why it's here</b>${p.evidence}${p.parts?'<br><br>Parts: '+p.parts.join(', '):''}</div>`;
+    if (!p && !d.status && !pendingSug(s)) h += `<div class="box"><b>No proposal</b>I couldn't find a map or source that locates this site. If you know where it is, press D to draw its outline (or R for a quick rectangle) and P for its point, then A to save. Otherwise mark it L (later) or X (can't locate).</div>`;
+    if (s.hint) h += `<div class="box"><b>Hint (yellow ring, not a location)</b>${s.hint.text}</div>`;
+    if (pendingSug(s)) h += `<div class="box" style="border:1px solid #FFB000"><b style="color:#FFB000">Suggested update (dashed amber on map)</b>${s.suggest.evidence}<div class="btns" style="margin:10px 0 0"><button class="primary" id="bSugY">Use this outline (U)</button><button id="bSugN">Keep mine</button></div></div>`;
+    if (s.notes) h += `<div class="box"><b>From your attribute table</b>${s.notes}<br><span style="color:var(--muted)">${s.sources||''}</span></div>`;
+    const editing = !!mode;
+    h += `<div class="btns">
+      <button class="primary wide" id="bApprove" ${(!g.point && !(g.polys||[]).length) ? 'disabled' : ''}>${work ? 'Save my edits' : (p && !d.status ? 'Approve proposal' : 'Approve as shown')} (A)</button>
+      <button id="bEdit" ${!(g.polys||[]).length && !g.point || editing ? 'disabled':''}>Edit shape &amp; point (E)</button>
+      <button id="bPoly">Draw outline (D)</button>
+      <button id="bRect">Draw rectangle (R)</button>
+      <button id="bPoint">Place point (P)</button>
+      <button id="bPart" ${(g.polys||[]).length?'':'disabled'}>Add another part (⇧D)</button>
+      <button id="bLater">Decide later (L)</button>
+      <button class="warn" id="bReject">Reject / can't locate (X)</button>
+      <button id="bReset">Reset to proposal</button>
+    </div>
+    <textarea id="note" placeholder="Note (why you changed it, source you used…)">${d.note||''}</textarea>
+    <div class="kbd">Keys: A approve · E edit · D draw outline (⇧D adds a part) · R rectangle · P point · Delete remove outline · L later · X reject · ↓/↑ next/previous · Esc cancel<br>While editing: drag corners · drag the small handles between corners to add one · right-click a corner to delete it</div>
+    <div class="export"><div class="btns">
+      <button class="primary" id="bExport">Export GeoJSON</button><button id="bLog">Export review log</button>
+      <button class="wide" id="bImport">Import review log…</button></div>
+      <p>Export downloads <code>sites_points.geojson</code> and <code>sites_polygons.geojson</code> (approved and edited sites only). Put both in <code>site/data/</code>; the presentation picks them up automatically.</p>
+      <input type="file" id="fImport" accept=".json" style="display:none"></div>`;
+    document.getElementById('side').innerHTML = h;
+    const $ = (id) => document.getElementById(id);
+    $('note').oninput = (e) => { D[s.id] = Object.assign(D[s.id]||{ status:'later' }, { note:e.target.value }); try { localStorage.setItem(KEY, JSON.stringify(D)); } catch (er) {} };
+    $('bApprove').onclick = approve; $('bEdit').onclick = startEdit; $('bRect').onclick = () => startMode('rect'); $('bPoint').onclick = () => startMode('point'); $('bPoly').onclick = () => startMode('poly'); $('bPart').onclick = () => startMode('poly', true);
+    $('bLater').onclick = () => decide('later'); $('bReject').onclick = () => decide('rejected');
+    $('bReset').onclick = () => { delete D[s.id]; cancel(); save(); };
+    if ($('bSugY')) { $('bSugY').onclick = acceptSug; $('bSugN').onclick = declineSug; }
+    $('bExport').onclick = exportGeo; $('bLog').onclick = () => download('review_log.json', JSON.stringify(D, null, 1));
+    $('bImport').onclick = () => $('fImport').click();
+    $('fImport').onchange = (e) => { const f = e.target.files[0]; if (!f) return; f.text().then((t) => { D = Object.assign(D, JSON.parse(t)); save(); }); };
+  }
+
+  function select(id) {
+    cancel(); sel = id; render();
+    const s = byId[id]; const g = geom(s);
+    const pts = [].concat(...(g.polys||[])); if (g.point) pts.push(g.point);
+    if (pendingSug(s)) pts.push(...[].concat(...s.suggest.polys));
+    if (!pts.length && s.hint) pts.push(s.hint.at);
+    if (pts.length) {
+      const b = pts.reduce((b, p) => b.extend(p), new maplibregl.LngLatBounds(pts[0], pts[0]));
+      map.fitBounds(b, { padding:140, maxZoom: pts.length === 1 && s.hint ? 14.3 : 15.5, duration:700 });
+    }
+  }
+  const step = (k) => { const order = [...document.querySelectorAll('.item')].map((i) => i.dataset.id); const i = order.indexOf(sel); const n = order[(i + k + order.length) % order.length]; if (n) select(n); };
+
+  function decide(status) {
+    const s = byId[sel]; const g = work || geom(s);
+    D[s.id] = Object.assign(D[s.id]||{}, { status, at:new Date().toISOString() });
+    if (status==='approved'||status==='edited') { D[s.id].point = g.point; D[s.id].polys = g.polys; D[s.id].source = work ? 'edited by reviewer' : (s.proposal ? s.proposal.kind+': '+s.proposal.evidence.split('.')[0] : 'placed by reviewer'); D[s.id].confidence = work ? 'reviewer' : (s.proposal ? s.proposal.conf : 'reviewer'); }
+    const wasWork = !!work; cancel(); save();
+    if (status!=='later' || wasWork) { const nxt = SITES.find((x) => !D[x.id] && x.proposal && x.id!==sel) || SITES.find((x) => !D[x.id] && x.id!==sel); if (nxt) select(nxt.id); }
+    else step(1);
+  }
+  function approve() {
+    const s = byId[sel]; const g = work || geom(s);
+    if (!g.point && !(g.polys||[]).length) { bar('Nothing to save yet: press P to place a point or R to draw a rectangle.'); return; }
+    if (!g.point && (g.polys||[]).length) { // derive point from first polygon centroid
+      const r = g.polys[0]; const c = r.slice(0, -1).reduce((a, p) => [a[0]+p[0], a[1]+p[1]], [0, 0]).map((v) => v/(r.length-1));
+      (work = work || JSON.parse(JSON.stringify(g))).point = c;
+    }
+    decide(work || (D[s.id] && D[s.id].status==='edited') ? 'edited' : 'approved');
+  }
+
+  /* ---------- editing ---------- */
+  const bar = (t) => { const m = document.getElementById('modebar'); m.style.display = t ? 'block' : 'none'; m.textContent = t || ''; };
+  function startEdit() {
+    const g0 = geom(byId[sel]); if (!g0.point && !(g0.polys||[]).length) { bar('No shape yet: press D to draw an outline, R for a rectangle, or P for a point.'); return; }
+    work = JSON.parse(JSON.stringify(g0)); startEditKeep();
+  }
+  function addPointMarker() {
+    pointMarker = new maplibregl.Marker({ draggable:true, color:'#B6DB00' }).setLngLat(work.point).addTo(map);
+    pointMarker.on('drag', () => { const ll = pointMarker.getLngLat(); work.point = [ll.lng, ll.lat]; drawMap(); });
+  }
+  function disableDuringEdit() { ['bEdit'].forEach((i) => { const b = document.getElementById(i); if (b) b.disabled = true; }); const a = document.getElementById('bApprove'); if (a) { a.disabled = false; a.textContent = 'Save my edits (A)'; } }
+
+  // Vertex handles: drag to move · drag/click the small mid-handles to add a corner · right-click (or alt-click) a corner to delete it
+  function buildHandles() {
+    clearMarkers();
+    (work.polys||[]).forEach((ring, ri) => {
+      const n = ring.length - 1;
+      for (let vi = 0; vi < n; vi++) {
+        const el = document.createElement('div'); el.className = 'vtx'; el.title = 'Drag to move · right-click or Alt-click to delete';
+        const m = new maplibregl.Marker({ element:el, draggable:true }).setLngLat(ring[vi]).addTo(map);
+        m.on('drag', () => { const ll = m.getLngLat(); ring[vi] = [ll.lng, ll.lat]; if (vi===0) ring[n] = [ll.lng, ll.lat]; drawMap(); });
+        m.on('dragend', buildHandles);
+        const del = (ev) => { ev.preventDefault(); ev.stopPropagation();
+          if (n <= 3) { bar('An outline needs at least 3 corners. Press Delete to remove the whole shape instead.'); return; }
+          ring.splice(vi, 1); if (vi===0) ring[ring.length-1] = ring[0]; drawMap(); buildHandles(); };
+        el.addEventListener('contextmenu', del);
+        el.addEventListener('click', (ev) => { if (ev.altKey) del(ev); });
+        vtxMarkers.push(m);
+        // midpoint handle to the next corner
+        const a = ring[vi], b = ring[vi+1], mid = [(a[0]+b[0])/2, (a[1]+b[1])/2];
+        const me = document.createElement('div'); me.className = 'vtx mid'; me.title = 'Drag or click to add a corner here';
+        const mm = new maplibregl.Marker({ element:me, draggable:true }).setLngLat(mid).addTo(map);
+        let idx = null;
+        const insert = () => { if (idx===null) { ring.splice(vi+1, 0, mid.slice()); idx = vi+1; } };
+        mm.on('dragstart', insert);
+        mm.on('drag', () => { const ll = mm.getLngLat(); ring[idx] = [ll.lng, ll.lat]; drawMap(); });
+        mm.on('dragend', buildHandles);
+        me.addEventListener('click', (ev) => { ev.stopPropagation(); insert(); drawMap(); buildHandles(); });
+        vtxMarkers.push(mm);
+      }
+    });
+    if (work.point) addPointMarker();
+  }
+  function startEditKeep() {
+    mode = 'edit'; map.doubleClickZoom.enable(); map.getCanvas().style.cursor = '';
+    bar('Drag corners to move · drag the small handles to add a corner · right-click a corner to delete it · D draws a new outline, Shift+D adds another part · A saves · Esc cancels');
+    buildHandles(); side(); disableDuringEdit(); drawMap();
+  }
+
+  let draft = null, appendPart = false;
+  function startMode(m, append) {
+    const s = byId[sel]; work = work || JSON.parse(JSON.stringify(geom(s))); clearMarkers(); mode = m; rectStart = null; appendPart = !!append;
+    map.getCanvas().style.cursor = 'crosshair';
+    if (m==='poly') { draft = []; map.doubleClickZoom.disable(); drawDraft(); }
+    bar(m==='rect' ? 'Click one corner of the site, then the opposite corner.'
+      : m==='poly' ? 'Click around the site to add corners. Double-click, Enter, or click the first corner to finish · Backspace undoes the last corner · Esc cancels'
+      : 'Click the site\'s centre to place its point.');
+  }
+  function drawDraft() {
+    const src = map.getSource('draft'); if (!src) return;
+    const f = [];
+    if (draft && draft.length) {
+      draft.forEach((p, i) => f.push(ptF(p, { first:i===0 })));
+      if (draft.length > 1) f.push({ type:'Feature', properties:{}, geometry:{ type:'LineString', coordinates:draft } });
+    }
+    src.setData(fc(f));
+  }
+  function finishPoly() {
+    if (!draft) return;
+    // drop duplicate trailing clicks from the double-click
+    const d = draft.filter((p, i) => i===0 || Math.hypot(p[0]-draft[i-1][0], p[1]-draft[i-1][1]) > 1e-7);
+    if (d.length < 3) { bar('Add at least 3 corners first.'); return; }
+    const ring = d.concat([d[0]]);
+    work.polys = appendPart ? (work.polys||[]).concat([ring]) : [ring];
+    if (!work.point) { const c = d.reduce((a, p) => [a[0]+p[0], a[1]+p[1]], [0, 0]).map((v) => v/d.length); work.point = c; }
+    draft = null; drawDraft(); startEditKeep();
+  }
+  map.on('load', () => {
+    map.addSource('draft', { type:'geojson', data:fc([]) });
+    map.addLayer({ id:'draft-line', type:'line', source:'draft', filter:['==',['geometry-type'],'LineString'], paint:{ 'line-color':'#fff', 'line-width':2, 'line-dasharray':[2,1] } });
+    map.addLayer({ id:'draft-pt', type:'circle', source:'draft', filter:['==',['geometry-type'],'Point'], paint:{ 'circle-radius':['case',['get','first'],7,4], 'circle-color':'#fff', 'circle-stroke-color':'#274DEA', 'circle-stroke-width':2 } });
+  });
+  map.on('click', (e) => {
+    if (mode==='point') { work.point = [e.lngLat.lng, e.lngLat.lat]; startEditKeep(); }
+    else if (mode==='rect') {
+      if (!rectStart) { rectStart = [e.lngLat.lng, e.lngLat.lat]; bar('Now click the opposite corner.'); return; }
+      const [x0, y0] = rectStart, x1 = e.lngLat.lng, y1 = e.lngLat.lat;
+      const r = [[x0,y0],[x1,y0],[x1,y1],[x0,y1],[x0,y0]];
+      work.polys = appendPart ? (work.polys||[]).concat([r]) : [r]; if (!work.point) work.point = [(x0+x1)/2, (y0+y1)/2];
+      rectStart = null; startEditKeep();
+    }
+    else if (mode==='poly') {
+      const p = [e.lngLat.lng, e.lngLat.lat];
+      if (draft.length >= 3) { const a = map.project(draft[0]), b = map.project(p); if (Math.hypot(a.x-b.x, a.y-b.y) < 10) { finishPoly(); return; } }
+      draft.push(p); drawDraft();
+    }
+  });
+  map.on('dblclick', (e) => { if (mode==='poly') { e.preventDefault(); finishPoly(); } });
+  function clearMarkers() { vtxMarkers.forEach((m) => m.remove()); vtxMarkers = []; if (pointMarker) { pointMarker.remove(); pointMarker = null; } }
+  function cancel() { clearMarkers(); work = null; mode = null; rectStart = null; draft = null; drawDraft(); bar(''); if (map.getCanvas()) { map.getCanvas().style.cursor = ''; map.doubleClickZoom.enable(); } }
+
+  document.addEventListener('keydown', (e) => {
+    if (e.target.tagName==='TEXTAREA' || e.target.tagName==='SELECT' || e.target.tagName==='INPUT') return;
+    const k = e.key.toLowerCase();
+    if (mode==='poly') {
+      if (k==='enter') { finishPoly(); return; }
+      if (k==='backspace') { e.preventDefault(); draft.pop(); drawDraft(); return; }
+      if (k==='escape') { draft = null; drawDraft(); if (work && ((work.polys||[]).length || work.point)) startEditKeep(); else { cancel(); render(); } return; }
+    }
+    if (k==='escape') { cancel(); render(); }
+    else if (k==='a') { const b = document.getElementById('bApprove'); if (b && !b.disabled) approve(); }
+    else if (k==='e' && !mode) startEdit();
+    else if (k==='d') startMode('poly', e.shiftKey);
+    else if (k==='r') startMode('rect', e.shiftKey);
+    else if (k==='p') startMode('point');
+    else if ((k==='delete') && work) { work.polys = []; drawMap(); startEditKeep(); bar('Outline removed. Press D or R to draw a new one, or A to save just the point.'); }
+    else if (k==='u') acceptSug();
+    else if (k==='l') decide('later');
+    else if (k==='x') decide('rejected');
+    else if (k==='n' || k==='arrowdown') { e.preventDefault(); step(1); }
+    else if (k==='arrowup') { e.preventDefault(); step(-1); }
+  });
+
+  /* ---------- export ---------- */
+  function download(name, text) { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], { type:'application/geo+json' })); a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000); }
+  function exportGeo() {
+    const pts = [], polys = [];
+    SITES.forEach((s) => { const d = D[s.id]; if (!d || !(d.status==='approved'||d.status==='edited')) return;
+      const props = { id:s.id, name:s.name, role:s.role, outcome:s.outcome, era:s.era, case_study:s.case_study, review:d.status, confidence:d.confidence||'', uncertain:!!d.uncertain, source:d.source||'', note:d.note||'', reviewed:d.at||'' };
+      if (d.point) pts.push(ptF(d.point.map((v) => +v.toFixed(6)), props));
+      (d.polys||[]).forEach((r, i) => polys.push(polyF(r.map((p) => p.map((v) => +v.toFixed(6))), Object.assign({}, props, s.proposal && s.proposal.parts && s.proposal.parts[i] ? { part:s.proposal.parts[i] } : {}))));
+    });
+    download('sites_points.geojson', JSON.stringify(fc(pts), null, 1));
+    setTimeout(() => download('sites_polygons.geojson', JSON.stringify(fc(polys), null, 1)), 400);
+  }
+})();
+</script>
+</body>
+</html>
