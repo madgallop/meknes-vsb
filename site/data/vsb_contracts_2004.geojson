@@ -1,0 +1,291 @@
+{
+  "type": "FeatureCollection",
+  "name": "vsb_contract_locations_2004",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Agadir",
+        "unit_type": "City",
+        "source": "UN-Habitat, Evaluation du programme national Villes sans bidonvilles (2011), Annex 1; contract date listed as 2004."
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -9.59815,
+          30.42018
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Abbou Lakhal",
+        "unit_type": "Locality",
+        "source": "UN-Habitat, Evaluation du programme national Villes sans bidonvilles (2011), Annex 1; contract date listed as 2004."
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.5403,
+          32.2443
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "El Jadida",
+        "unit_type": "City",
+        "source": "UN-Habitat, Evaluation du programme national Villes sans bidonvilles (2011), Annex 1; contract date listed as 2004."
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -8.50882,
+          33.25682
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Fahs-Anjra",
+        "unit_type": "Province / contract area",
+        "source": "UN-Habitat, Evaluation du programme national Villes sans bidonvilles (2011), Annex 1; contract date listed as 2004."
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -5.603,
+          35.751
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Sidi Bennour",
+        "unit_type": "City",
+        "source": "UN-Habitat, Evaluation du programme national Villes sans bidonvilles (2011), Annex 2; contract date listed as 2004."
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -8.42769,
+          32.65236
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Tétouan",
+        "unit_type": "City",
+        "source": "UN-Habitat, Evaluation du programme national Villes sans bidonvilles (2011), Annex 2; contract date listed as 2004."
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -5.36837,
+          35.57845
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Ksar El Kebir",
+        "unit_type": "City",
+        "source": "UN-Habitat, Evaluation du programme national Villes sans bidonvilles (2011), Annex 2; contract date listed as 2004."
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -5.90378,
+          35.00044
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Tangier",
+        "unit_type": "City",
+        "source": "UN-Habitat, Evaluation du programme national Villes sans bidonvilles (2011), Annex 2; contract date listed as 2004."
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -5.79975,
+          35.76727
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Salé",
+        "unit_type": "City",
+        "source": "UN-Habitat, Evaluation du programme national Villes sans bidonvilles (2011), Annex 2; contract date listed as 2004."
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -6.79846,
+          34.0531
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Marrakech",
+        "unit_type": "City",
+        "source": "UN-Habitat, Evaluation du programme national Villes sans bidonvilles (2011), Annex 2; contract date listed as 2004."
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -7.99994,
+          31.63416
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Fès",
+        "unit_type": "City",
+        "source": "UN-Habitat, Evaluation du programme national Villes sans bidonvilles (2011), Annex 2; contract date listed as 2004."
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -5.00028,
+          34.03313
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Meknès",
+        "unit_type": "City",
+        "source": "UN-Habitat, Evaluation du programme national Villes sans bidonvilles (2011), Annex 2; contract date listed as 2004."
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -5.54727,
+          33.89352
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Kénitra",
+        "unit_type": "City",
+        "source": "UN-Habitat, Evaluation du programme national Villes sans bidonvilles (2011), Annex 2; contract date listed as 2004."
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -6.5802,
+          34.26101
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Larache",
+        "unit_type": "City",
+        "source": "UN-Habitat, Evaluation du programme national Villes sans bidonvilles (2011), Annex 2; contract date listed as 2004."
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -6.133,
+          35.15
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Asilah",
+        "unit_type": "City",
+        "source": "UN-Habitat, Evaluation du programme national Villes sans bidonvilles (2011), Annex 2; contract date listed as 2004."
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -6.034,
+          35.465
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Rabat",
+        "unit_type": "City",
+        "source": "UN-Habitat, Evaluation du programme national Villes sans bidonvilles (2011), Annex 2; contract date listed as 2004."
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -6.83255,
+          34.01325
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Mohammedia",
+        "unit_type": "Prefecture / city area",
+        "source": "Aujourd'hui le Maroc (2004): one of eight city contracts signed July–October 2004 (Rabat, Salé, Meknès, Kénitra, Mohammedia, Chellalate, Fès, Béni Yakhlef)."
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -7.38298,
+          33.68607
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Chellalate",
+        "unit_type": "Commune (Mohammedia prefecture)",
+        "source": "Aujourd'hui le Maroc (2004): one of eight city contracts signed July–October 2004 (Rabat, Salé, Meknès, Kénitra, Mohammedia, Chellalate, Fès, Béni Yakhlef). Point placed approximately."
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -7.44,
+          33.66
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Béni Yakhlef",
+        "unit_type": "Commune (Mohammedia prefecture)",
+        "source": "Aujourd'hui le Maroc (2004): one of eight city contracts signed July–October 2004 (Rabat, Salé, Meknès, Kénitra, Mohammedia, Chellalate, Fès, Béni Yakhlef). Point placed approximately."
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -7.32,
+          33.665
+        ]
+      }
+    }
+  ]
+}

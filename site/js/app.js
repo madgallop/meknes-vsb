@@ -8,6 +8,12 @@
   if (new URLSearchParams(location.search).get('layout') === 'split') document.body.classList.add('split', 'dark-cards');
   const SPLIT = document.body.classList.contains('split');
 
+  // Dim only the raster imagery, not the whole map container. A CSS filter on
+  // #map would also desaturate the VSB vector markers and their amber glow.
+  const dimMapStyle = document.createElement('style');
+  dimMapStyle.textContent = 'body.dim #map { filter: none !important; }';
+  document.head.appendChild(dimMapStyle);
+
   const COLORS = {
     informal: '#B6DB00',
     resettle: '#6338EE',
@@ -513,11 +519,17 @@
     });
 
     map.on('load', async () => {
-      const [polys, pts, perim] = await Promise.all([
+      const [polys, pts, perim, vsbContracts, historicConfig, preMarjaneSites] = await Promise.all([
         loadJSON('data/sites_polygons.geojson'),
         loadJSON('data/sites_points.geojson'),
         loadJSON('data/perimeter.geojson'),
+        loadJSON('data/vsb_contracts_2004.geojson'),
+        loadJSON('data/historic_maps.json'),
+        loadJSON('data/bidonvilles_pre_marjane.geojson'),
       ]);
+      // The georeferencing tool exports this small config file. It can add or update
+      // historic overlays without editing the code in this file.
+      if (historicConfig && historicConfig.maps) Object.assign(HISTORIC, historicConfig.maps);
       const hazards = await loadJSON('data/hazards.geojson');
       // Hidden for now (data kept in /data): air base, Riad Ouislane new town, Hay Zitoune district
       const HIDDEN = ['air_base', 'riad_ouislane_new', 'hay_zitoune'];
@@ -558,6 +570,7 @@
       POLYDATA = normalize(polys || EMPTY);
       map.addSource('polys', { type: 'geojson', data: POLYDATA });
       map.addSource('points', { type: 'geojson', data: pointData });
+      map.addSource('pre-marjane-sites', { type: 'geojson', data: preMarjaneSites || EMPTY });
       map.addSource('perimeter', { type: 'geojson', data: perim || EMPTY });
 
       const catColor = ['match', ['get', '_cat'],
@@ -629,6 +642,31 @@
         layout: { visibility: 'none' },
         paint: { 'circle-radius': ['case', ['get', 'main'], 6, 3.5], 'circle-color': ['case', ['get', 'main'], '#FFFFFF', '#C9CBD0'],
                  'circle-stroke-color': '#1F2023', 'circle-stroke-width': 1.5 } });
+
+      // 2004 VSB contract locations: separate from the lime settlement layer.
+      // Points are approximate city / administrative-area centers, not contract boundaries.
+      map.addSource('vsb-contracts', { type: 'geojson', data: vsbContracts || EMPTY });
+      map.addLayer({ id: 'vsb-contract-glow', type: 'circle', source: 'vsb-contracts',
+        layout: { visibility: 'none' },
+        paint: { 'circle-radius': 24, 'circle-color': '#E8B978', 'circle-opacity': 0.42, 'circle-blur': 0.75 } });
+      map.addLayer({ id: 'vsb-contract-ring', type: 'circle', source: 'vsb-contracts',
+        layout: { visibility: 'none' },
+        paint: { 'circle-radius': 8, 'circle-color': '#E8B978', 'circle-opacity': 0.88,
+          'circle-stroke-color': '#FFE2B2', 'circle-stroke-width': 1.4 } });
+      map.addLayer({ id: 'vsb-contract-core', type: 'circle', source: 'vsb-contracts',
+        layout: { visibility: 'none' },
+        paint: { 'circle-radius': 2.7, 'circle-color': '#FFF1D8',
+          'circle-stroke-color': '#342D24', 'circle-stroke-width': 1 } });
+      map.on('click', 'vsb-contract-core', (e) => {
+        const p = e.features[0].properties;
+        new maplibregl.Popup({ closeButton: false })
+          .setLngLat(e.lngLat)
+          .setHTML(`<b>${p.name}</b><br><span class="mono">${p.unit_type}</span><br><small>${p.source}</small><br><small>Approximate center point; not a mapped contract boundary.</small>`)
+          .addTo(map);
+      });
+      map.on('mouseenter', 'vsb-contract-core', () => (map.getCanvas().style.cursor = 'pointer'));
+      map.on('mouseleave', 'vsb-contract-core', () => (map.getCanvas().style.cursor = ''));
+
       CONTEXT_LABELS.forEach((l) => {
         const el = document.createElement('div');
         el.className = 'ctx-label' + (l.g === 'city' && !l.river ? ' historic' : '') + (l.part ? ' part' : '') + (l.river ? ' river' : '') + (l.city ? ' city' : '') + (l.minor ? ' minor' : '') + (l.terrain ? ' terrain' : '') + (l.country ? ' country' : '') + (l.small ? ' small' : '');
@@ -657,6 +695,20 @@
           'circle-stroke-color': ['case', ['==', ['get', '_cat'], 'resettle'], 'rgba(255,255,255,.7)', '#111214'],
           'circle-stroke-width': 1.5 } });
 
+      // Historical bidonville locations digitized from the pre-Marjane scan.
+      // All locations use one shared symbol: approximate points, not settlement boundaries.
+      // Soft outer glow + brighter inner halo + crisp core. All points share one lime style.
+      map.addLayer({ id: 'pre-marjane-glow', type: 'circle', source: 'pre-marjane-sites',
+        layout: { visibility: 'none' },
+        paint: { 'circle-radius': 24, 'circle-color': '#B6DB00', 'circle-opacity': 0.38, 'circle-blur': 0.82 } });
+      map.addLayer({ id: 'pre-marjane-halo', type: 'circle', source: 'pre-marjane-sites',
+        layout: { visibility: 'none' },
+        paint: { 'circle-radius': 10, 'circle-color': '#DFFF55', 'circle-opacity': 0.42, 'circle-blur': 0.42 } });
+      map.addLayer({ id: 'pre-marjane-points', type: 'circle', source: 'pre-marjane-sites',
+        layout: { visibility: 'none' },
+        paint: { 'circle-radius': 5.8, 'circle-color': '#B6DB00', 'circle-opacity': 1,
+          'circle-stroke-color': '#F1FFAF', 'circle-stroke-width': 1.25 } });
+
       // Labels as HTML markers (no font server needed)
       pointData.features.forEach((f) => {
         const el = document.createElement('div');
@@ -667,6 +719,15 @@
         labelMarkers.push({ id: f.properties.id, marker: m, el, ll: f.geometry.coordinates });
       });
 
+      map.on('click', 'pre-marjane-points', (e) => {
+        const p = e.features[0].properties;
+        new maplibregl.Popup({ closeButton: false })
+          .setLngLat(e.lngLat)
+          .setHTML(`<b>${p.name || 'Bidonville'}</b><br><small>Approximate point digitized from the pre-Marjane historical map; not a settlement boundary.</small>`)
+          .addTo(map);
+      });
+      map.on('mouseenter', 'pre-marjane-points', () => (map.getCanvas().style.cursor = 'pointer'));
+      map.on('mouseleave', 'pre-marjane-points', () => (map.getCanvas().style.cursor = ''));
       ['pts', 'poly-fill'].forEach((layer) => {
         map.on('click', layer, (e) => {
           const p = e.features[0].properties;
@@ -696,9 +757,14 @@
     } else {
       map.flyTo({ center: m.center, zoom: m.zoom, speed: 0.8, curve: 1.4, essential: true });
     }
-    map.setPaintProperty('imagery', 'raster-saturation', m.color ? 0 : -1);
+    // Preserve the subdued grayscale look on summary slides, but apply it to
+    // the raster tiles only. Vector evidence (including the amber VSB glow)
+    // stays crisp and in color above the imagery.
+    const dimRaster = !!m.dim;
+    map.setPaintProperty('imagery', 'raster-saturation', dimRaster ? -0.85 : (m.color ? 0 : -1));
     if (map.getSource('cone')) map.getSource('cone').setData(m.cone ? { type: 'FeatureCollection', features: [{ type: 'Feature', properties: {}, geometry: { type: 'Polygon', coordinates: [m.cone] } }] } : EMPTY);
-    map.setPaintProperty('imagery', 'raster-brightness-min', m.color ? 0 : 0.12);
+    map.setPaintProperty('imagery', 'raster-brightness-min', dimRaster ? 0.12 : (m.color ? 0 : 0.12));
+    map.setPaintProperty('imagery', 'raster-brightness-max', dimRaster ? 0.62 : 1);
     Object.keys(HISTORIC).forEach((k) => {
       const on = m.historic === k;
       map.setLayoutProperty('hist-' + k, 'visibility', on ? 'visible' : 'none');
@@ -760,13 +826,21 @@
       if (m.legendOnly) r.style.display = m.legendOnly.includes(r.dataset.k) ? '' : 'none';
     });
     const ctxVis = ctx ? 'visible' : 'none';
-    const gFilter = ['==', ['get', 'g'], ctx || '__none'];
+    const vsbVis = m.vsbCities ? 'visible' : 'none';
+    ['vsb-contract-glow', 'vsb-contract-ring', 'vsb-contract-core'].forEach((id) => {
+      if (map.getLayer(id)) map.setLayoutProperty(id, 'visibility', vsbVis);
+    });
+    const preMarjaneVis = m.preMarjane ? 'visible' : 'none';
+    ['pre-marjane-glow', 'pre-marjane-halo', 'pre-marjane-points'].forEach((id) => {
+      if (map.getLayer(id)) map.setLayoutProperty(id, 'visibility', preMarjaneVis);
+    });
+    const gFilter = m.noSaiss ? ['all', ['==', ['get', 'g'], ctx || '__none'], ['!=', ['get', 'k'], 'saiss']] : ['==', ['get', 'g'], ctx || '__none'];
     ['ctx-river-halo', 'ctx-river', 'ctx-border', 'ctx-zones-fill', 'ctx-zones', 'ctx-cities'].forEach((id) => {
       map.setLayoutProperty(id, 'visibility', ctxVis);
     });
     if (!map.__ctxBase) map.__ctxBase = Object.fromEntries(['ctx-river-halo', 'ctx-river', 'ctx-border', 'ctx-zones-fill', 'ctx-zones', 'ctx-cities'].map((id) => [id, map.getFilter(id)]));
     Object.entries(map.__ctxBase).forEach(([id, base]) => map.setFilter(id, ['all', base, gFilter]));
-    contextMarkers.forEach(({ g, el }) => (el.style.display = g === ctx ? '' : 'none'));
+    contextMarkers.forEach(({ g, el }) => (el.style.display = g === ctx && !(m.noSaiss && /Sa\u00efss|Saïss/.test(el.textContent)) ? '' : 'none'));
     labelMarkers.forEach(({ id, el }) => {
       el.style.display = !show || show.includes(id) ? '' : 'none';
     });

@@ -3,71 +3,107 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Georeference adjuster · Meknes</title>
+  <title>Georeference & digitize · Meknes</title>
   <link href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css" rel="stylesheet">
   <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
   <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
   <style>
-    :root { --bg: #1C1D21; --text: #F2F2EE; --muted: #A7AAB0; --rule: #34353A; --lime: #C8EA1F; --pink: #FF5FA2; }
-    * { box-sizing: border-box; }
-    html, body { margin: 0; height: 100%; background: var(--bg); color: var(--text); font: 400 14px/1.45 'Schibsted Grotesk', system-ui, sans-serif; overflow: hidden; }
-    #panel { position: fixed; left: 0; top: 0; bottom: 0; width: 340px; padding: 20px 22px 18px; overflow-y: auto; border-right: 1px solid var(--rule); z-index: 5; background: var(--bg); }
-    #stage { position: fixed; left: 340px; right: 0; top: 0; bottom: 0; display: flex; }
-    #imgpane { position: relative; flex: 0 0 0; overflow: hidden; background: #111214; border-right: 1px solid var(--rule); cursor: crosshair; }
-    body.pins #imgpane { flex-basis: 50%; }
-    #imgwrap { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
-    #imgwrap img { display: block; user-select: none; -webkit-user-drag: none; }
-    #map { position: relative; flex: 1; }
-    .panetag { position: absolute; top: 10px; left: 10px; z-index: 3; font-size: 11px; letter-spacing: .1em; text-transform: uppercase; background: rgba(17,18,20,.85); padding: 4px 8px; color: var(--muted); pointer-events: none; }
-    h1 { font-size: 18px; font-weight: 600; margin: 0 0 4px; }
-    .sub { color: var(--muted); margin: 0 0 14px; font-size: 13px; }
-    label { display: block; font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); margin: 16px 0 6px; }
-    select, button, textarea { font: inherit; color: var(--text); background: #26272C; border: 1px solid #45474D; }
-    select { width: 100%; padding: 7px 8px; }
-    input[type=range] { width: 100%; accent-color: var(--lime); }
-    .row { display: flex; gap: 6px; flex-wrap: wrap; }
-    .row button { flex: 1; padding: 6px 4px; cursor: pointer; min-width: 44px; }
-    button:hover { border-color: var(--lime); }
-    .tabs { display: flex; margin: 4px 0 2px; }
-    .tabs button { flex: 1; padding: 7px; cursor: pointer; }
-    .tabs button.on { background: var(--lime); color: #1C1D21; border-color: var(--lime); font-weight: 600; }
-    button.primary { background: var(--lime); color: #1C1D21; border-color: var(--lime); font-weight: 600; width: 100%; padding: 9px; margin-top: 8px; cursor: pointer; }
-    textarea { width: 100%; height: 96px; padding: 8px; font: 12px/1.4 ui-monospace, Menlo, monospace; resize: vertical; }
-    .help { color: var(--muted); font-size: 12.5px; margin: 8px 0 0; }
-    .help b { color: var(--text); font-weight: 500; }
-    .status { color: var(--lime); font-size: 12px; min-height: 16px; margin-top: 6px; }
-    .mode { display: none; } body.pins .mode.pins, body:not(.pins) .mode.corners { display: block; }
-    #pinlist { list-style: none; margin: 8px 0 0; padding: 0; font-size: 12.5px; }
-    #pinlist li { display: flex; align-items: center; gap: 8px; padding: 4px 0; border-bottom: 1px solid var(--rule); }
-    #pinlist li .n { width: 20px; height: 20px; border-radius: 50%; background: var(--pink); color: #111; font-weight: 600; font-size: 11px; display: flex; align-items: center; justify-content: center; flex: none; }
-    #pinlist li .r { margin-left: auto; color: var(--muted); font-variant-numeric: tabular-nums; }
-    #pinlist li .r.bad { color: #FF8A5B; }
-    #pinlist li button { padding: 1px 7px; cursor: pointer; }
-    .waiting { color: var(--pink); }
-    .handle { width: 16px; height: 16px; border-radius: 50%; background: var(--lime); border: 2px solid #1C1D21; box-shadow: 0 0 0 2px var(--lime); cursor: grab; }
-    .handle.mid { width: 22px; height: 22px; background: #1C1D21; border: 2px solid var(--lime); box-shadow: none; display: flex; align-items: center; justify-content: center; }
-    .handle.mid::after { content: '✥'; color: var(--lime); font-size: 13px; line-height: 1; }
-    .handle span { position: absolute; left: 20px; top: -2px; font-size: 11px; color: var(--lime); text-shadow: 0 1px 3px #000; white-space: nowrap; pointer-events: none; }
-    body.pins .handle { display: none; }
-    .pin { width: 22px; height: 22px; border-radius: 50%; background: var(--pink); border: 2px solid #111; color: #111; font: 600 11px 'Schibsted Grotesk', sans-serif; display: flex; align-items: center; justify-content: center; cursor: grab; box-shadow: 0 1px 6px rgba(0,0,0,.6); }
-    .pin.pending { background: #fff; }
-    #imgwrap .pin { position: absolute; transform: translate(-50%, -50%); }
+    :root { --bg:#1C1D21; --text:#F2F2EE; --muted:#A7AAB0; --rule:#34353A; --lime:#B6DB00; --pink:#FF5FA2; --amber:#E9A23B; }
+    * { box-sizing:border-box; }
+    html,body { margin:0; height:100%; background:var(--bg); color:var(--text); font:400 14px/1.45 'Schibsted Grotesk',system-ui,sans-serif; overflow:hidden; }
+    #panel { position:fixed; left:0; top:0; bottom:0; width:360px; padding:18px 20px 22px; overflow-y:auto; border-right:1px solid var(--rule); z-index:5; background:var(--bg); }
+    #stage { position:fixed; left:360px; right:0; top:0; bottom:0; display:flex; }
+    #imgpane { position:relative; flex:0 0 0; overflow:hidden; background:#111214; border-right:1px solid var(--rule); cursor:crosshair; }
+    body.gcp #imgpane { flex-basis:50%; }
+    body.digitize #imgpane { flex-basis:30%; }
+    #imgwrap { position:absolute; left:0; top:0; transform-origin:0 0; }
+    #imgwrap img { display:block; user-select:none; -webkit-user-drag:none; }
+    #map { position:relative; flex:1; min-width:0; }
+    .panetag { position:absolute; top:10px; left:10px; z-index:3; font-size:11px; letter-spacing:.1em; text-transform:uppercase; background:rgba(17,18,20,.88); padding:4px 8px; color:var(--muted); pointer-events:none; }
+    h1 { font-size:18px; font-weight:600; margin:0 0 4px; }
+    .sub { color:var(--muted); margin:0 0 12px; font-size:12.5px; }
+    label { display:block; font-size:10.5px; letter-spacing:.1em; text-transform:uppercase; color:var(--muted); margin:14px 0 6px; }
+    select,button,textarea,input[type=text] { font:inherit; color:var(--text); background:#26272C; border:1px solid #45474D; border-radius:2px; }
+    select,input[type=text] { width:100%; padding:7px 8px; }
+    input[type=range] { width:100%; accent-color:var(--lime); }
+    input[type=file] { width:100%; color:var(--muted); font-size:12px; }
+    .row { display:flex; gap:6px; flex-wrap:wrap; }
+    .row button { flex:1; padding:6px 5px; cursor:pointer; min-width:44px; }
+    button:hover { border-color:var(--lime); }
+    button:disabled { opacity:.45; cursor:not-allowed; }
+    .tabs { display:flex; margin:8px 0 2px; }
+    .tabs button { flex:1; padding:7px 4px; cursor:pointer; }
+    .tabs button.on { background:var(--lime); color:#1C1D21; border-color:var(--lime); font-weight:600; }
+    button.primary { background:var(--lime); color:#1C1D21; border-color:var(--lime); font-weight:600; width:100%; padding:9px; margin-top:8px; cursor:pointer; }
+    button.secondary { width:100%; padding:8px; margin-top:7px; cursor:pointer; }
+    textarea { width:100%; height:76px; padding:8px; font:11px/1.4 ui-monospace,Menlo,monospace; resize:vertical; }
+    .help { color:var(--muted); font-size:12px; margin:7px 0 0; }
+    .help b { color:var(--text); font-weight:500; }
+    .status { color:var(--lime); font-size:12px; min-height:28px; margin-top:7px; white-space:pre-line; }
+    .mode { display:none; }
+    body.gcp .mode.gcp, body.corners .mode.corners, body.digitize .mode.digitize { display:block; }
+    #pinlist,#pointlist { list-style:none; margin:8px 0 0; padding:0; font-size:12px; }
+    #pinlist li,#pointlist li { display:flex; align-items:center; gap:6px; padding:5px 0; border-bottom:1px solid var(--rule); }
+    #pinlist .n,#pointlist .n { width:20px; height:20px; border-radius:50%; background:var(--pink); color:#111; font-weight:600; font-size:11px; display:flex; align-items:center; justify-content:center; flex:none; }
+    #pinlist .r { margin-left:auto; color:var(--muted); font-variant-numeric:tabular-nums; white-space:nowrap; }
+    #pinlist .r.bad { color:#FF8A5B; }
+    #pinlist button,#pointlist button { padding:1px 7px; cursor:pointer; }
+    #pointlist input { min-width:0; flex:1; padding:5px 6px; font-size:11px; }
+    #pointlist select { width:94px; padding:5px 3px; font-size:10.5px; }
+    .waiting { color:var(--pink); }
+    .handle { width:16px; height:16px; border-radius:50%; background:var(--lime); border:2px solid #1C1D21; box-shadow:0 0 0 2px var(--lime); cursor:grab; }
+    .handle.mid { width:22px; height:22px; background:#1C1D21; border:2px solid var(--lime); box-shadow:none; display:flex; align-items:center; justify-content:center; }
+    .handle.mid::after { content:'✥'; color:var(--lime); font-size:13px; line-height:1; }
+    .handle span { position:absolute; left:20px; top:-2px; font-size:11px; color:var(--lime); text-shadow:0 1px 3px #000; white-space:nowrap; pointer-events:none; }
+    body.gcp .handle,body.digitize .handle { display:none; }
+    .pin { width:22px; height:22px; border-radius:50%; background:var(--pink); border:2px solid #111; color:#111; font:600 11px 'Schibsted Grotesk',sans-serif; display:flex; align-items:center; justify-content:center; cursor:grab; box-shadow:0 1px 6px rgba(0,0,0,.6); }
+    .pin.pending { background:#fff; }
+    #imgwrap .pin { position:absolute; transform:translate(-50%,-50%); }
+    .digitized-point { width:23px; height:23px; border-radius:50%; display:flex; align-items:center; justify-content:center; color:#111; font-size:10px; font-weight:600; border:2px solid #171719; box-shadow:0 1px 7px rgba(0,0,0,.8); cursor:grab; }
+    .digitized-point.large,.digitized-point.small { background:var(--lime); width:22px; height:22px; }
+    .note { border-left:2px solid var(--amber); padding:7px 9px; color:var(--muted); font-size:11.5px; background:rgba(233,162,59,.06); margin-top:9px; }
+    .section-rule { border:0; border-top:1px solid var(--rule); margin:14px 0; }
+    .current-file { color:var(--text); font-size:11px; overflow-wrap:anywhere; }
+    .target-choice { display:flex; align-items:flex-start; gap:8px; margin:10px 0 4px; color:var(--text); font-size:12px; letter-spacing:0; text-transform:none; line-height:1.4; }
+    .target-choice input { width:auto; margin:2px 0 0; accent-color:var(--lime); flex:none; }
+    .target-choice span { display:block; }
+    .target-choice small { display:block; color:var(--muted); font-size:11px; font-weight:400; margin-top:3px; }
+    .target-choice code { color:var(--lime); font-size:10px; }
+    @media(max-width:760px) {
+      #panel { width:300px; padding:14px; }
+      #stage { left:300px; }
+      body.gcp #imgpane { flex-basis:45%; }
+      body.digitize #imgpane { flex-basis:25%; }
+    }
   </style>
 </head>
-<body>
+<body class="gcp">
   <div id="panel">
-    <h1>Georeference adjuster</h1>
-    <p class="sub">Line up a historic map with today's imagery. Edits are kept in this browser until you reset.</p>
+    <h1>Georeference & digitize</h1>
+    <p class="sub">Align a historic map with today's imagery, then digitize settlements as points. Edits stay in this browser until you save them into the project.</p>
 
     <label for="pick">Map</label>
     <select id="pick"></select>
+    <p class="help current-file" id="current-file"></p>
 
-    <div class="tabs"><button id="t-pins">Pins</button><button id="t-corners">Corners</button></div>
+    <label for="upload">Add a historic image</label>
+    <input id="upload" type="file" accept="image/png,image/jpeg,image/webp">
+    <p class="help">Upload a scan or aerial photograph. It is used here for alignment and digitizing; the presentation can show only the resulting points.</p>
+    <label class="target-choice" for="use-for-before-marjane">
+      <input id="use-for-before-marjane" type="checkbox">
+      <span><b>Use this image and its points for the Before Marjane slide</b><small>When checked, Save writes the latest points to <code>data/bidonvilles_pre_marjane.geojson</code> and the image registration to <code>data/historic_maps.json</code>. The scan itself will not appear on the presentation slide.</small></span>
+    </label>
 
-    <div class="mode pins">
-      <p class="help">1. Click a spot on the <b>old map</b> (left), such as a gate, a wall corner or a road junction.<br>2. Click the <b>same spot</b> on the imagery (right).<br>Repeat for at least <b>4</b> spots spread across the map. The fit updates with each pair. Drag any pin to refine it. Scroll to zoom, drag to pan.</p>
+    <div class="tabs">
+      <button id="t-gcp" class="on">Align (GCPs)</button>
+      <button id="t-corners">Corners</button>
+      <button id="t-points">Digitize points</button>
+    </div>
+
+    <div class="mode gcp">
+      <p class="help">1. Click a recognizable spot on the <b>old map</b> (left). 2. Click the same spot on today's imagery (right). Repeat for at least <b>4 well-spread pairs</b>. The overlay updates as you add pairs. Drag a pin to refine it.</p>
       <ul id="pinlist"></ul>
-      <div class="row" style="margin-top:8px"><button id="clearpins">Clear all pins</button></div>
+      <div class="row" style="margin-top:8px"><button id="clearpins">Clear all pairs</button></div>
       <p class="help" id="fitinfo"></p>
     </div>
 
@@ -85,142 +121,250 @@
         <button data-act="nudge" data-dx="0" data-dy="10">↑ 10 m</button>
         <button data-act="nudge" data-dx="0" data-dy="-10">↓ 10 m</button>
       </div>
-      <p class="help"><b>Drag a lime dot</b> to move a corner. <b>Drag the centre ✥</b> to move the whole map.</p>
+      <p class="help"><b>Drag a lime dot</b> to move a corner. Drag the centre ✥ to move the whole map.</p>
     </div>
 
-    <label for="op">Map opacity</label>
-    <input id="op" type="range" min="0" max="100" value="60">
-    <p class="help">Hold <b>Space</b> to hide the map for a moment.</p>
+    <div class="mode digitize">
+      <p class="help">The georeferenced scan is now overlaid on the map at right. Click the center of each marked settlement to add a point. Use the source map's legend to choose its class. Drag points to refine them; edit names in the list.</p>
+      <label for="point-name">Name for next point (optional)</label>
+      <input id="point-name" type="text" placeholder="e.g. Douar Jbala">
+      <label for="point-type">Source-map category</label>
+      <select id="point-type">
+        <option value="large">Large bidonville neighborhood (pink)</option>
+        <option value="small">Small bidonville pocket (orange)</option>
+      </select>
+      <p class="help" id="point-count">0 points digitized.</p>
+      <ul id="pointlist"></ul>
+      <div class="row" style="margin-top:8px"><button id="clearpoints">Clear points</button><button id="undo-point">Undo last</button></div>
+      <div class="note">These are approximate point locations interpreted from the historical map, not settlement boundaries. Preserve the map's own large/small categories.</div>
+    </div>
 
-    <label>Result</label>
+    <label for="op">Historic map opacity</label>
+    <input id="op" type="range" min="0" max="100" value="72">
+    <p class="help">Hold <b>Space</b> to temporarily hide the overlay.</p>
+
+    <hr class="section-rule">
+    <label>Save your work to the project</label>
+    <button class="primary" id="save-site">Save directly into project</button>
+    <p class="help">When the local project server is running, this writes your points to <b>data/</b>, the map alignment to <b>data/historic_maps.json</b>, and any uploaded scan to <b>img/historic/</b>. No downloads or manual file moving.</p>
+    <div class="row" style="margin-top:7px">
+      <button id="download-points">Download points GeoJSON</button>
+      <button id="download-config">Download map registration</button>
+    </div>
+    <button class="secondary" id="download-image">Download this image</button>
+
+    <label for="out">Registration preview</label>
     <textarea id="out" readonly></textarea>
-    <button class="primary" id="copy">Copy for Claude</button>
-    <div class="row" style="margin-top:8px">
-      <button id="undo">Undo</button>
-      <button id="reset">Reset to site</button>
+    <div class="row" style="margin-top:7px">
+      <button id="copy">Copy registration</button>
+      <button id="undo">Undo alignment</button>
+      <button id="reset">Reset alignment</button>
     </div>
-    <div class="status" id="status"></div>
+    <div class="status" id="status" role="status" aria-live="polite"></div>
   </div>
 
   <div id="stage">
-    <div id="imgpane"><div class="panetag">Old map · click to pin</div><div id="imgwrap"><img id="img" alt=""></div></div>
-    <div id="map"><div class="panetag" id="maptag" style="display:none">Today · click the same spot</div></div>
+    <div id="imgpane"><div class="panetag">Old map · choose matching features</div><div id="imgwrap"><img id="img" alt="Historic map being georeferenced"></div></div>
+    <div id="map"><div class="panetag" id="maptag">Today · choose the same features</div></div>
   </div>
 
 <script>
 (async function () {
-  const src = await (await fetch('../js/app.js', { cache: 'no-store' })).text();
-  const MAPS = {};
-  const re = /'([\w-]+)':\s*\{\s*url:\s*'([^']+)'[^}]*?coords:\s*(\[\[[^\]]*\](?:,\s*\[[^\]]*\]){3}\])\s*\}/g;
-  let m; while ((m = re.exec(src))) MAPS[m[1]] = { url: '../' + m[2], coords: JSON.parse(m[3]) };
-  const NAMES = { '1912': '1908 · Roquevaire', prost: '1915 · Prost plan', '1918': 'c. 1918 · Service Topographique', '1942': '1942 · US Army Map Service', '1982': '1982 · Plan urbain', ge2026: 'Bougrâa 2026 (Google Earth)' };
+  'use strict';
+  const status = document.getElementById('status');
+  const out = document.getElementById('out');
+  const op = document.getElementById('op');
   const pick = document.getElementById('pick');
-  Object.keys(MAPS).forEach((k) => { const o = document.createElement('option'); o.value = k; o.textContent = NAMES[k] || k; pick.appendChild(o); });
-  pick.value = MAPS['1918'] ? '1918' : Object.keys(MAPS)[0];
-
-  const map = new maplibregl.Map({
-    container: 'map',
-    style: { version: 8, sources: { esri: { type: 'raster', tileSize: 256, maxzoom: 19, attribution: 'Imagery: Esri, Maxar, Earthstar Geographics',
-      tiles: ['https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}'] } },
-      layers: [{ id: 'esri', type: 'raster', source: 'esri', paint: { 'raster-saturation': -0.6 } }] },
-    center: [-5.553, 33.893], zoom: 13.4, maxZoom: 19, doubleClickZoom: false,
-  });
-
-  let key = null, coords = null, history = [], handles = [], mid = null;
-  let pins = [], pending = null, IW = 1, IH = 1;
-  const out = document.getElementById('out'), status = document.getElementById('status'), op = document.getElementById('op');
+  const img = document.getElementById('img');
+  const pane = document.getElementById('imgpane');
+  const wrap = document.getElementById('imgwrap');
+  const pinList = document.getElementById('pinlist');
+  const pointList = document.getElementById('pointlist');
+  const EMPTY = { type: 'FeatureCollection', features: [] };
+  const DEFAULT_BOUNDS = [[-5.625, 33.915], [-5.485, 33.915], [-5.485, 33.855], [-5.625, 33.855]];
   const KX = 111320 * Math.cos(33.89 * Math.PI / 180), KY = 110900, LON0 = -5.55, LAT0 = 33.89;
   const toM = ([lo, la]) => [(lo - LON0) * KX, (la - LAT0) * KY];
   const toLL = ([x, y]) => [x / KX + LON0, y / KY + LAT0];
 
-  /* ---------- result ---------- */
-  function write() {
-    const r = coords.map((c) => [+c[0].toFixed(6), +c[1].toFixed(6)]);
-    const pinTxt = pins.filter((p) => p.ll).map((p) => [Math.round(p.px[0]), Math.round(p.px[1]), +p.ll[0].toFixed(6), +p.ll[1].toFixed(6)]);
-    out.value = `'${key}': coords: ${JSON.stringify(r)}` + (pinTxt.length ? `\npins [img x, img y, lon, lat]: ${JSON.stringify(pinTxt)}` : '');
-    localStorage.setItem('georef:' + key, JSON.stringify(r));
-    localStorage.setItem('georef-pins:' + key, JSON.stringify(pins.filter((p) => p.ll).map((p) => ({ px: p.px, ll: p.ll }))));
+  let MAPS = {}, baseHistoricConfig = { maps: {} }, key = null, coords = null;
+  let map, mapReady = false, db = null, currentImageBlob = null, currentObjectUrl = null;
+  let history = [], handles = [], mid = null, pins = [], pending = null, points = [];
+  let IW = 1, IH = 1, view = { s: 1, x: 0, y: 0 }, drag = null;
+  const objectUrls = [];
+
+  function setStatus(message) { status.textContent = message || ''; }
+  function roundCoords(cs) { return cs.map((c) => [+c[0].toFixed(6), +c[1].toFixed(6)]); }
+  function slugify(s) { return (s || 'historic-map').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 48) || 'historic-map'; }
+  const beforeMarjaneToggle = document.getElementById('use-for-before-marjane');
+  function targetsBeforeMarjane() {
+    return key === 'pre_marjane' || (!!(beforeMarjaneToggle && beforeMarjaneToggle.checked) && !!(MAPS[key] && MAPS[key].custom));
   }
+  function beforeMarjaneImagePath(item) {
+    const source = item.fileName || item.exportPath || 'historic-map.png';
+    const ext = (source.split('.').pop() || 'png').toLowerCase().replace(/[^a-z0-9]/g, '') || 'png';
+    return `img/historic/bidonvilles_pre_marjane_source.${ext}`;
+  }
+  function outputImagePath(item) {
+    return targetsBeforeMarjane() && item.custom ? beforeMarjaneImagePath(item) : (item.exportPath || ('img/historic/' + slugify(item.fileName || key) + '.png'));
+  }
+
+  // IndexedDB stores uploaded image files; localStorage stores their small geometry edits.
+  function openDB() {
+    return new Promise((resolve, reject) => {
+      if (!('indexedDB' in window)) return resolve(null);
+      const req = indexedDB.open('meknes-georef-assets', 1);
+      req.onupgradeneeded = () => req.result.createObjectStore('images', { keyPath: 'id' });
+      req.onsuccess = () => resolve(req.result);
+      req.onerror = () => reject(req.error);
+    });
+  }
+  function idbRequest(mode, action) {
+    return new Promise((resolve, reject) => {
+      if (!db) return reject(new Error('Browser image storage is unavailable.'));
+      const tx = db.transaction('images', mode);
+      const req = action(tx.objectStore('images'));
+      req.onsuccess = () => resolve(req.result);
+      req.onerror = () => reject(req.error);
+    });
+  }
+
+  async function loadJSON(path) {
+    try { const r = await fetch(path, { cache: 'no-store' }); return r.ok ? await r.json() : null; }
+    catch (_) { return null; }
+  }
+  async function loadInitialMaps() {
+    const [appSource, config] = await Promise.all([
+      fetch('../js/app.js', { cache: 'no-store' }).then((r) => r.ok ? r.text() : '').catch(() => ''),
+      loadJSON('../data/historic_maps.json'),
+    ]);
+    const historic = {};
+    const re = /'([\w-]+)':\s*\{\s*url:\s*'([^']+)'[^}]*?coords:\s*(\[\[[^\]]*\](?:,\s*\[[^\]]*\]){3}\])\s*\}/g;
+    let match;
+    while ((match = re.exec(appSource))) {
+      try { historic[match[1]] = { url: '../' + match[2], exportPath: match[2], coords: JSON.parse(match[3]), label: match[1] }; }
+      catch (_) { /* skip malformed embedded historic entry */ }
+    }
+    baseHistoricConfig = config && config.maps ? config : { maps: {} };
+    Object.entries(baseHistoricConfig.maps || {}).forEach(([id, cfg]) => {
+      historic[id] = Object.assign({}, historic[id] || {}, cfg, { url: '../' + cfg.url, exportPath: cfg.url, label: cfg.label || id });
+    });
+    if (!Object.keys(historic).length) throw new Error('Could not read the site map configuration. Open this tool through the local site server, not as a file.');
+    MAPS = historic;
+  }
+
+  function addMapOption(id, label) {
+    let option = [...pick.options].find((o) => o.value === id);
+    if (!option) { option = document.createElement('option'); option.value = id; pick.appendChild(option); }
+    option.textContent = label || id;
+  }
+
+  async function loadStoredImages() {
+    if (!db) return;
+    const records = await idbRequest('readonly', (store) => store.getAll());
+    records.forEach((record) => {
+      const url = URL.createObjectURL(record.blob); objectUrls.push(url);
+      MAPS[record.id] = { url, exportPath: record.exportPath, label: record.name, custom: true, useForBeforeMarjane: record.useForBeforeMarjane !== false, coords: record.coords || DEFAULT_BOUNDS, blob: record.blob, fileName: record.fileName };
+      addMapOption(record.id, record.name + ' · uploaded');
+    });
+  }
+
   function centre() { return [coords.reduce((s, c) => s + c[0], 0) / 4, coords.reduce((s, c) => s + c[1], 0) / 4]; }
+  function downloadBlob(blob, filename) {
+    const url = URL.createObjectURL(blob); objectUrls.push(url);
+    const a = document.createElement('a'); a.href = url; a.download = filename; document.body.appendChild(a); a.click(); a.remove();
+  }
+
+  function write() {
+    if (!coords || !key) return;
+    const mapCfg = MAPS[key];
+    const savedCoords = roundCoords(coords);
+    const config = { label: mapCfg.label || key, url: mapCfg.exportPath || ('img/historic/' + slugify(mapCfg.fileName || key) + '.png'), coords: savedCoords };
+    if (mapCfg.gray) config.gray = true;
+    out.value = JSON.stringify({ key, map: config }, null, 2);
+    try {
+      localStorage.setItem('georef:' + key, JSON.stringify(savedCoords));
+      localStorage.setItem('georef-pins:' + key, JSON.stringify(pins.filter((p) => p.ll).map((p) => ({ px:p.px, ll:p.ll }))));
+    } catch (_) { /* quota / privacy mode */ }
+  }
+
+  function clearGCPs() {
+    pins.forEach((p) => { if (p.imgEl) p.imgEl.remove(); if (p.mk) p.mk.remove(); });
+    pins = []; pending = null; renderGCPList();
+    const info = document.getElementById('fitinfo'); if (info) info.textContent = '';
+  }
+  function clearDigitizedPoints() {
+    points.forEach((p) => p.mk && p.mk.remove()); points = [];
+    renderPointList(); savePointsLocally();
+  }
+
   function apply(pushHistory) {
     if (pushHistory) history.push(JSON.stringify(coords));
-    if (map.getSource('hist')) map.getSource('hist').setCoordinates(coords);
+    if (map && map.getSource('hist')) map.getSource('hist').setCoordinates(coords);
     handles.forEach((h, i) => h.setLngLat(coords[i]));
     if (mid) mid.setLngLat(centre());
     write();
   }
 
-  /* ---------- pins: least-squares affine fit (image pixels -> metres) ---------- */
-  function solve(A, b) { // normal equations, small systems
+  function solve(A, b) {
     const n = A[0].length, M = Array.from({ length: n }, () => Array(n + 1).fill(0));
     A.forEach((row, i) => { for (let r = 0; r < n; r++) { for (let c = 0; c < n; c++) M[r][c] += row[r] * row[c]; M[r][n] += row[r] * b[i]; } });
-    for (let c = 0; c < n; c++) { let p = c; for (let r = c + 1; r < n; r++) if (Math.abs(M[r][c]) > Math.abs(M[p][c])) p = r; [M[c], M[p]] = [M[p], M[c]];
-      for (let r = 0; r < n; r++) if (r !== c) { const f = M[r][c] / M[c][c]; for (let k = c; k <= n; k++) M[r][k] -= f * M[c][k]; } }
-    return M.map((row, i) => row[n] / row[i]);
+    for (let c = 0; c < n; c++) {
+      let pivot = c; for (let r = c + 1; r < n; r++) if (Math.abs(M[r][c]) > Math.abs(M[pivot][c])) pivot = r;
+      [M[c], M[pivot]] = [M[pivot], M[c]];
+      if (Math.abs(M[c][c]) < 1e-10) throw new Error('The control points are clustered or nearly in a straight line. Spread them farther apart.');
+      const div = M[c][c]; for (let k = c; k <= n; k++) M[c][k] /= div;
+      for (let r = 0; r < n; r++) if (r !== c) { const f = M[r][c]; for (let k = c; k <= n; k++) M[r][k] -= f * M[c][k]; }
+    }
+    return M.map((row) => row[n]);
   }
+
   function fitPins() {
     const done = pins.filter((p) => p.ll);
     const info = document.getElementById('fitinfo');
-    if (done.length < 3) { info.textContent = done.length ? `Add ${3 - done.length} more pair${done.length === 2 ? '' : 's'} to fit (4 or more is better).` : ''; renderList(); return; }
-    const A = done.map((p) => [p.px[0], p.px[1], 1]);
-    const P = done.map((p) => toM(p.ll));
-    const cx = solve(A, P.map((q) => q[0])), cy = solve(A, P.map((q) => q[1]));
-    const f = (x, y) => [cx[0] * x + cx[1] * y + cx[2], cy[0] * x + cy[1] * y + cy[2]];
-    done.forEach((p, i) => { const q = f(...p.px); p.res = Math.hypot(q[0] - P[i][0], q[1] - P[i][1]); });
-    history.push(JSON.stringify(coords));
-    coords = [[0, 0], [IW, 0], [IW, IH], [0, IH]].map(([x, y]) => toLL(f(x, y)));
-    apply(false);
-    const rms = Math.sqrt(done.reduce((s, p) => s + p.res * p.res, 0) / done.length);
-    info.innerHTML = done.length === 3 ? `Fitted from 3 pins: exact, so there's no error check yet. Add a 4th to see residuals.` : `Fitted from ${done.length} pins. Average error <b>${rms.toFixed(0)} m</b>. A pin far above the rest is probably misplaced.`;
-    renderList();
+    if (done.length < 3) { info.textContent = done.length ? `Add ${3 - done.length} more complete pairs to calculate an affine fit. Four or more are recommended.` : ''; renderGCPList(); write(); return; }
+    try {
+      const A = done.map((p) => [p.px[0], p.px[1], 1]);
+      const P = done.map((p) => toM(p.ll));
+      const cx = solve(A, P.map((q) => q[0])), cy = solve(A, P.map((q) => q[1]));
+      const f = (x, y) => [cx[0] * x + cx[1] * y + cx[2], cy[0] * x + cy[1] * y + cy[2]];
+      done.forEach((p, i) => { const q = f(...p.px); p.res = Math.hypot(q[0] - P[i][0], q[1] - P[i][1]); });
+      history.push(JSON.stringify(coords));
+      coords = [[0, 0], [IW, 0], [IW, IH], [0, IH]].map(([x, y]) => toLL(f(x, y)));
+      apply(false);
+      const rms = Math.sqrt(done.reduce((sum, p) => sum + p.res * p.res, 0) / done.length);
+      info.textContent = done.length === 3 ? 'Fitted from 3 pairs. Add a 4th or 5th pair to check residual error.' : `Fitted from ${done.length} pairs · RMS residual ${rms.toFixed(1)} m. Large residuals may indicate a misplaced control point.`;
+      renderGCPList();
+    } catch (e) { info.textContent = e.message; }
   }
-  function renderList() {
-    const ul = document.getElementById('pinlist'); ul.innerHTML = '';
+
+  function renderGCPList() {
+    pinList.innerHTML = '';
     pins.forEach((p, i) => {
       const li = document.createElement('li');
-      const r = p.ll ? (p.res != null && pins.filter((q) => q.ll).length > 3 ? `${p.res.toFixed(0)} m` : 'placed') : '<span class="waiting">now click the imagery →</span>';
-      li.innerHTML = `<span class="n">${i + 1}</span><span>${p.ll ? 'pair' : 'old map only'}</span><span class="r ${p.res > 60 ? 'bad' : ''}">${r}</span><button title="Delete pin">×</button>`;
-      li.querySelector('button').onclick = () => { removePin(p); };
-      ul.appendChild(li);
+      const n = document.createElement('span'); n.className = 'n'; n.textContent = i + 1;
+      const label = document.createElement('span'); label.textContent = p.ll ? 'control-point pair' : 'old map only';
+      const r = document.createElement('span'); r.className = 'r' + (p.res > 60 ? ' bad' : '');
+      r.textContent = p.ll ? (p.res != null && pins.filter((q) => q.ll).length > 3 ? `${p.res.toFixed(0)} m` : 'placed') : 'now click imagery →';
+      const del = document.createElement('button'); del.type = 'button'; del.title = 'Delete pair'; del.textContent = '×';
+      del.addEventListener('click', () => { if (p.imgEl) p.imgEl.remove(); if (p.mk) p.mk.remove(); pins = pins.filter((q) => q !== p); if (pending === p) pending = null; fitPins(); });
+      li.append(n, label, r, del); pinList.appendChild(li);
     });
   }
-  function removePin(p) {
-    p.imgEl && p.imgEl.remove(); p.mk && p.mk.remove();
-    pins = pins.filter((q) => q !== p); if (pending === p) pending = null;
-    relabel(); fitPins(); write();
-  }
-  function relabel() { pins.forEach((p, i) => { if (p.imgEl) p.imgEl.textContent = i + 1; if (p.mk) p.mk.getElement().textContent = i + 1; }); }
 
-  /* ---------- old-map pane: zoom / pan / click ---------- */
-  const pane = document.getElementById('imgpane'), wrap = document.getElementById('imgwrap'), img = document.getElementById('img');
-  let view = { s: 1, x: 0, y: 0 };
-  const setView = () => { wrap.style.transform = `translate(${view.x}px,${view.y}px) scale(${view.s})`; pins.forEach((p) => p.imgEl && (p.imgEl.style.transform = `translate(-50%,-50%) scale(${1 / view.s})`)); };
-  function fitImg() { const r = pane.getBoundingClientRect(); const s = Math.min(r.width / IW, r.height / IH) * 0.95; view = { s, x: (r.width - IW * s) / 2, y: (r.height - IH * s) / 2 }; setView(); }
-  pane.addEventListener('wheel', (e) => { e.preventDefault(); const r = pane.getBoundingClientRect(); const mx = e.clientX - r.left, my = e.clientY - r.top; const k = Math.exp(-e.deltaY * 0.0015); const ns = Math.min(Math.max(view.s * k, 0.05), 12);
-    view.x = mx - (mx - view.x) * (ns / view.s); view.y = my - (my - view.y) * (ns / view.s); view.s = ns; setView(); }, { passive: false });
-  let drag = null;
-  pane.addEventListener('mousedown', (e) => { if (e.target.classList.contains('pin')) return; drag = { x: e.clientX, y: e.clientY, vx: view.x, vy: view.y, moved: false }; });
-  window.addEventListener('mousemove', (e) => { if (!drag) return; const dx = e.clientX - drag.x, dy = e.clientY - drag.y; if (Math.abs(dx) + Math.abs(dy) > 3) drag.moved = true; view.x = drag.vx + dx; view.y = drag.vy + dy; setView(); });
-  window.addEventListener('mouseup', (e) => {
-    if (!drag) return; const d = drag; drag = null; if (d.moved || !document.body.classList.contains('pins')) return;
-    const r = pane.getBoundingClientRect(); const px = [(e.clientX - r.left - view.x) / view.s, (e.clientY - r.top - view.y) / view.s];
-    if (px[0] < 0 || px[1] < 0 || px[0] > IW || px[1] > IH) return;
-    if (pending) { pending.px = px; placeImgPin(pending); return; }
-    const p = { px, ll: null }; pins.push(p); pending = p; placeImgPin(p); relabel(); renderList();
-    status.textContent = 'Now click the same spot on the imagery.';
-  });
+  function relabelGCPs() { pins.forEach((p, i) => { if (p.imgEl) p.imgEl.textContent = i + 1; if (p.mk) p.mk.getElement().textContent = i + 1; }); }
   function placeImgPin(p) {
     if (!p.imgEl) {
       const el = document.createElement('div'); el.className = 'pin' + (p.ll ? '' : ' pending'); wrap.appendChild(el); p.imgEl = el;
-      el.addEventListener('mousedown', (e) => { e.stopPropagation(); const sx = e.clientX, sy = e.clientY, ox = p.px[0], oy = p.px[1];
+      el.addEventListener('mousedown', (e) => {
+        e.stopPropagation(); const sx = e.clientX, sy = e.clientY, ox = p.px[0], oy = p.px[1];
         const mv = (ev) => { p.px = [ox + (ev.clientX - sx) / view.s, oy + (ev.clientY - sy) / view.s]; placeImgPin(p); };
         const up = () => { window.removeEventListener('mousemove', mv); window.removeEventListener('mouseup', up); fitPins(); };
-        window.addEventListener('mousemove', mv); window.addEventListener('mouseup', up); });
+        window.addEventListener('mousemove', mv); window.addEventListener('mouseup', up);
+      });
     }
     p.imgEl.style.left = p.px[0] + 'px'; p.imgEl.style.top = p.px[1] + 'px';
     p.imgEl.style.transform = `translate(-50%,-50%) scale(${1 / view.s})`;
-    p.imgEl.classList.toggle('pending', !p.ll);
-    relabel();
+    p.imgEl.classList.toggle('pending', !p.ll); relabelGCPs();
   }
   function placeMapPin(p) {
     if (!p.mk) {
@@ -228,81 +372,421 @@
       p.mk = new maplibregl.Marker({ element: el, draggable: true }).setLngLat(p.ll).addTo(map);
       p.mk.on('dragend', () => { const q = p.mk.getLngLat(); p.ll = [q.lng, q.lat]; fitPins(); });
     } else p.mk.setLngLat(p.ll);
-    relabel();
+    relabelGCPs();
   }
-  map.on('click', (e) => {
-    if (!document.body.classList.contains('pins') || !pending) return;
-    pending.ll = [e.lngLat.lng, e.lngLat.lat]; placeMapPin(pending); placeImgPin(pending); pending = null;
-    status.textContent = ''; fitPins();
-  });
 
-  /* ---------- load a map ---------- */
-  function clearPins() { pins.forEach((p) => { p.imgEl && p.imgEl.remove(); p.mk && p.mk.remove(); }); pins = []; pending = null; renderList(); document.getElementById('fitinfo').textContent = ''; }
+  function fitImg() {
+    const r = pane.getBoundingClientRect();
+    if (!IW || !IH || !r.width || !r.height) return;
+    const scale = Math.min(r.width / IW, r.height / IH) * 0.95;
+    view = { s: scale, x: (r.width - IW * scale) / 2, y: (r.height - IH * scale) / 2 };
+    setView();
+  }
+  function setView() {
+    wrap.style.transform = `translate(${view.x}px,${view.y}px) scale(${view.s})`;
+    pins.forEach((p) => { if (p.imgEl) p.imgEl.style.transform = `translate(-50%,-50%) scale(${1 / view.s})`; });
+  }
+
+  // Map click has two jobs, depending on the selected mode: finish a GCP pair or add a digitized settlement.
+  function addDigitizedPoint(ll) {
+    const typed = document.getElementById('point-name').value.trim();
+    const kind = document.getElementById('point-type').value;
+    const id = `${slugify(key)}_${Date.now().toString().slice(-8)}`;
+    const name = typed || `Bidonville ${String(points.length + 1).padStart(2, '0')}`;
+    const point = { id, name, kind, ll, mk: null };
+    points.push(point); placeDigitizedMarker(point); document.getElementById('point-name').value = '';
+    renderPointList(); savePointsLocally(); setStatus(`Added ${name}. Continue clicking the map or edit its name in the list.`);
+  }
+  function placeDigitizedMarker(p) {
+    const el = document.createElement('div');
+    const index = points.indexOf(p) + 1;
+    el.className = `digitized-point ${p.kind}`; el.textContent = index; el.title = p.name;
+    if (!p.mk) {
+      p.mk = new maplibregl.Marker({ element: el, draggable: true }).setLngLat(p.ll).addTo(map);
+      p.mk.on('dragend', () => { const q = p.mk.getLngLat(); p.ll = [q.lng, q.lat]; savePointsLocally(); });
+    } else {
+      p.mk.setLngLat(p.ll);
+      const old = p.mk.getElement(); old.className = `digitized-point ${p.kind}`; old.textContent = index; old.title = p.name;
+    }
+  }
+  function renderPointList() {
+    pointList.innerHTML = '';
+    document.getElementById('point-count').textContent = `${points.length} point${points.length === 1 ? '' : 's'} digitized.`;
+    points.forEach((p, i) => {
+      const li = document.createElement('li');
+      const n = document.createElement('span'); n.className = 'n'; n.textContent = i + 1;
+      const name = document.createElement('input'); name.type = 'text'; name.value = p.name; name.setAttribute('aria-label', `Name for point ${i + 1}`);
+      name.addEventListener('change', () => { p.name = name.value.trim() || `Bidonville ${String(i + 1).padStart(2, '0')}`; placeDigitizedMarker(p); savePointsLocally(); });
+      const kind = document.createElement('select'); kind.setAttribute('aria-label', `Category for point ${i + 1}`);
+      [['large','Large'],['small','Small']].forEach(([v,t]) => { const o = document.createElement('option'); o.value = v; o.textContent = t; kind.appendChild(o); });
+      kind.value = p.kind; kind.addEventListener('change', () => { p.kind = kind.value; placeDigitizedMarker(p); savePointsLocally(); });
+      const del = document.createElement('button'); del.type = 'button'; del.textContent = '×'; del.title = 'Delete point';
+      del.addEventListener('click', () => { p.mk && p.mk.remove(); points = points.filter((q) => q !== p); points.forEach(placeDigitizedMarker); renderPointList(); savePointsLocally(); });
+      li.append(n, name, kind, del); pointList.appendChild(li);
+    });
+  }
+  function savePointsLocally() {
+    if (!key) return;
+    try { localStorage.setItem('georef-points:' + key, JSON.stringify(points.map(({ id, name, kind, ll }) => ({ id, name, kind, ll })))); }
+    catch (_) { setStatus('Browser storage is full. Export the points GeoJSON now to avoid losing them.'); }
+  }
+  async function loadPointsLocally() {
+    const loadingKey = key;
+    points = [];
+    try { points = JSON.parse(localStorage.getItem('georef-points:' + loadingKey) || '[]').map((p) => Object.assign({}, p, { mk: null })); }
+    catch (_) { points = []; }
+    // If the canonical map is selected in a fresh browser/session, recover its saved project GeoJSON.
+    if (!points.length && loadingKey === 'pre_marjane') {
+      const saved = await loadJSON('../data/bidonvilles_pre_marjane.geojson');
+      if (key !== loadingKey) return;
+      if (saved && Array.isArray(saved.features)) {
+        points = saved.features.filter((f) => f.geometry && f.geometry.type === 'Point')
+          .map((f, i) => ({
+            id: (f.properties || {}).id || `pre_marjane_${String(i+1).padStart(2,'0')}`,
+            name: (f.properties || {}).name || `Bidonville ${String(i+1).padStart(2,'0')}`,
+            kind: (f.properties || {}).kind || 'large',
+            ll: f.geometry.coordinates,
+            mk: null
+          }));
+        try { localStorage.setItem('georef-points:pre_marjane', JSON.stringify(points.map(({id,name,kind,ll})=>({id,name,kind,ll})))); } catch (_) {}
+      }
+    }
+    if (key !== loadingKey) return;
+    points.forEach(placeDigitizedMarker); renderPointList();
+  }
+
   function load(k) {
-    key = k; history = []; clearPins();
+    if (!MAPS[k]) return;
+    key = k; history = []; clearGCPs();
+    points.forEach((p) => p.mk && p.mk.remove()); points = [];
+    const item = MAPS[k];
     const saved = localStorage.getItem('georef:' + k);
-    coords = saved ? JSON.parse(saved) : MAPS[k].coords.map((c) => c.slice());
+    coords = saved ? JSON.parse(saved) : item.coords.map((c) => c.slice());
     if (map.getLayer('hist')) map.removeLayer('hist');
     if (map.getSource('hist')) map.removeSource('hist');
-    map.addSource('hist', { type: 'image', url: MAPS[k].url, coordinates: coords });
+    map.addSource('hist', { type: 'image', url: item.url, coordinates: coords });
     map.addLayer({ id: 'hist', type: 'raster', source: 'hist', paint: { 'raster-opacity': op.value / 100, 'raster-fade-duration': 0 } });
     handles.forEach((h) => h.remove()); if (mid) mid.remove();
     handles = coords.map((c, i) => {
-      const el = document.createElement('div'); el.className = 'handle'; el.innerHTML = `<span>${['top-left', 'top-right', 'bottom-right', 'bottom-left'][i]}</span>`;
+      const el = document.createElement('div'); el.className = 'handle';
+      const label = document.createElement('span'); label.textContent = ['top-left','top-right','bottom-right','bottom-left'][i]; el.appendChild(label);
       const mk = new maplibregl.Marker({ element: el, draggable: true }).setLngLat(c).addTo(map);
       mk.on('dragstart', () => history.push(JSON.stringify(coords)));
-      mk.on('drag', () => { const p = mk.getLngLat(); coords[i] = [p.lng, p.lat]; apply(false); });
+      mk.on('drag', () => { const q = mk.getLngLat(); coords[i] = [q.lng, q.lat]; apply(false); });
       return mk;
     });
-    const el = document.createElement('div'); el.className = 'handle mid';
-    mid = new maplibregl.Marker({ element: el, draggable: true }).setLngLat(centre()).addTo(map);
+    const midEl = document.createElement('div'); midEl.className = 'handle mid';
+    mid = new maplibregl.Marker({ element: midEl, draggable: true }).setLngLat(centre()).addTo(map);
     let last = null;
     mid.on('dragstart', () => { history.push(JSON.stringify(coords)); last = centre(); });
-    mid.on('drag', () => { const p = mid.getLngLat(); const dx = p.lng - last[0], dy = p.lat - last[1]; coords = coords.map((c) => [c[0] + dx, c[1] + dy]); last = [p.lng, p.lat]; apply(false); });
-    const b = coords.reduce((bb, c) => [[Math.min(bb[0][0], c[0]), Math.min(bb[0][1], c[1])], [Math.max(bb[1][0], c[0]), Math.max(bb[1][1], c[1])]], [[180, 90], [-180, -90]]);
-    map.fitBounds(b, { padding: 30, duration: 0 });
-    img.onload = () => {
-      IW = img.naturalWidth; IH = img.naturalHeight; fitImg();
-      const sp = JSON.parse(localStorage.getItem('georef-pins:' + k) || '[]');
-      sp.forEach((q) => { const p = { px: q.px, ll: q.ll }; pins.push(p); placeImgPin(p); placeMapPin(p); });
-      if (sp.length) fitPins(); else renderList();
+    mid.on('drag', () => { const q = mid.getLngLat(), dx = q.lng - last[0], dy = q.lat - last[1]; coords = coords.map((c) => [c[0] + dx, c[1] + dy]); last = [q.lng, q.lat]; apply(false); });
+    const bounds = coords.reduce((b, c) => [[Math.min(b[0][0], c[0]), Math.min(b[0][1], c[1])], [Math.max(b[1][0], c[0]), Math.max(b[1][1], c[1])]], [[180,90],[-180,-90]]);
+    map.fitBounds(bounds, { padding:35, duration:0 });
+    img.onload = () => { IW = img.naturalWidth; IH = img.naturalHeight; fitImg(); loadGCPs(); };
+    img.onerror = () => setStatus('The image could not be loaded. Check that the site is running from its folder/server.');
+    img.src = item.url;
+    document.getElementById('current-file').textContent = item.fileName || item.url.replace(/^\.\.\//,'');
+    document.getElementById('fitinfo').textContent = '';
+    write(); loadPointsLocally();
+    setStatus(saved ? 'Loaded saved alignment and digitized points for this map.' : 'Map loaded. Add ground-control pairs to align it, or use Corners for manual adjustment.');
+  }
+
+  function loadGCPs() {
+    let saved = [];
+    try { saved = JSON.parse(localStorage.getItem('georef-pins:' + key) || '[]'); } catch (_) { saved = []; }
+    saved.forEach((q) => { const p = { px:q.px, ll:q.ll, mk:null, imgEl:null }; pins.push(p); placeImgPin(p); placeMapPin(p); });
+    if (saved.length) fitPins(); else renderGCPList();
+  }
+
+  function setMode(mode) {
+    document.body.classList.remove('gcp','corners','digitize');
+    document.body.classList.add(mode);
+    document.getElementById('t-gcp').classList.toggle('on', mode === 'gcp');
+    document.getElementById('t-corners').classList.toggle('on', mode === 'corners');
+    document.getElementById('t-points').classList.toggle('on', mode === 'digitize');
+    document.getElementById('maptag').textContent = mode === 'digitize' ? 'Digitize · click a settlement location' : 'Today · choose the same features';
+    pane.style.cursor = mode === 'gcp' ? 'crosshair' : 'grab';
+    map.getCanvas().style.cursor = mode === 'digitize' ? 'crosshair' : '';
+    setTimeout(() => { map.resize(); if (IW > 1) fitImg(); }, 40);
+  }
+
+  // Old-map pan/zoom and GCP placement.
+  pane.addEventListener('wheel', (e) => {
+    e.preventDefault(); const r = pane.getBoundingClientRect(), mx = e.clientX - r.left, my = e.clientY - r.top;
+    const scale = Math.min(Math.max(view.s * Math.exp(-e.deltaY * 0.0015), 0.05), 12);
+    view.x = mx - (mx - view.x) * (scale / view.s); view.y = my - (my - view.y) * (scale / view.s); view.s = scale; setView();
+  }, { passive:false });
+  pane.addEventListener('mousedown', (e) => {
+    if (!document.body.classList.contains('gcp') || e.target.classList.contains('pin')) return;
+    drag = { x:e.clientX, y:e.clientY, vx:view.x, vy:view.y, moved:false };
+  });
+  window.addEventListener('mousemove', (e) => {
+    if (!drag) return; const dx=e.clientX-drag.x, dy=e.clientY-drag.y;
+    if (Math.abs(dx)+Math.abs(dy)>3) drag.moved=true; view.x=drag.vx+dx; view.y=drag.vy+dy; setView();
+  });
+  window.addEventListener('mouseup', (e) => {
+    if (!drag) return; const d=drag; drag=null;
+    if (d.moved || !document.body.classList.contains('gcp')) return;
+    const r=pane.getBoundingClientRect(), px=[(e.clientX-r.left-view.x)/view.s,(e.clientY-r.top-view.y)/view.s];
+    if (px[0]<0 || px[1]<0 || px[0]>IW || px[1]>IH) return;
+    if (pending) { pending.px=px; placeImgPin(pending); return; }
+    const p={px,ll:null,mk:null,imgEl:null}; pins.push(p); pending=p; placeImgPin(p); renderGCPList();
+    setStatus('Now click the same ground-control feature on the imagery.');
+  });
+  map = new maplibregl.Map({
+    container:'map',
+    style:{ version:8, sources:{ esri:{ type:'raster', tileSize:256, maxzoom:19,
+      attribution:'Imagery: Esri, Maxar, Earthstar Geographics',
+      tiles:['https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}'] } },
+      layers:[{ id:'esri', type:'raster', source:'esri', paint:{ 'raster-saturation':-0.6 } }] },
+    center:[-5.553,33.893], zoom:13.4, maxZoom:19, doubleClickZoom:false,
+  });
+  map.on('load', () => {
+    mapReady = true;
+    if (pick.value && MAPS[pick.value]) { load(pick.value); setMode('gcp'); }
+  });
+  map.on('click', (e) => {
+    if (document.body.classList.contains('gcp') && pending) {
+      pending.ll=[e.lngLat.lng,e.lngLat.lat]; placeMapPin(pending); placeImgPin(pending); pending=null;
+      setStatus('Control-point pair added. Repeat with features spread across the map.'); fitPins();
+    } else if (document.body.classList.contains('digitize')) addDigitizedPoint([e.lngLat.lng,e.lngLat.lat]);
+  });
+
+  async function storeUploadedImage(file) {
+    if (!file || !file.type.startsWith('image/')) return;
+    if (!db) { setStatus('This browser does not provide image storage. Try a current browser with IndexedDB enabled.'); return; }
+    const id = 'upload_' + Date.now();
+    const extension = (file.name.split('.').pop() || 'png').toLowerCase().replace(/[^a-z0-9]/g,'') || 'png';
+    const exportPath = `img/historic/${slugify(file.name.replace(/\.[^.]+$/,''))}_${id.slice(-6)}.${extension}`;
+    const record = { id, name:file.name, fileName:file.name, blob:file, exportPath, coords:DEFAULT_BOUNDS, useForBeforeMarjane:true };
+    try {
+      await idbRequest('readwrite', (store) => store.put(record));
+      const url=URL.createObjectURL(file); objectUrls.push(url);
+      MAPS[id]={ url, exportPath, label:file.name, custom:true, useForBeforeMarjane:true, coords:DEFAULT_BOUNDS, blob:file, fileName:file.name };
+      beforeMarjaneToggle.checked = true;
+      addMapOption(id, file.name + ' · uploaded'); pick.value=id; load(id);
+      setMode('gcp'); setStatus(`Added ${file.name}. It is selected as the source for the Before Marjane slide. Align it, digitize the points, then click Save directly into project.`);
+    } catch (e) { setStatus('Could not save this image in browser storage: ' + e.message); }
+  }
+
+  function makePointsGeoJSON() {
+    const target = targetsBeforeMarjane();
+    const item = MAPS[key];
+    return {
+      type:'FeatureCollection',
+      name: target ? 'bidonvilles_pre_marjane' : `${slugify(key)}_points`,
+      metadata:{
+        title: target ? 'Bidonville locations mapped before the Marjane operation' : `Points digitized from ${item.label || key}`,
+        source_image: item ? (item.fileName || item.exportPath || item.label) : null,
+        point_interpretation:'Approximate point locations interpreted from a georeferenced historical map. These are not settlement boundaries.',
+        categories:{ large:'Large bidonville neighborhood on source map', small:'Small bidonville pocket on source map' },
+        coordinate_reference_system:'WGS 84 / longitude-latitude (EPSG:4326)',
+        georeferencing_control_points: pins.filter((p) => p.ll).length,
+        presentation_symbol:'All locations use one shared lime-green glowing point symbol.'
+      },
+      features:points.map((p, i) => ({
+        type:'Feature',
+        properties:{ id:p.id || `${slugify(key)}_${String(i+1).padStart(2,'0')}`, name:p.name, kind:p.kind,
+          source_image: item ? (item.fileName || item.label) : key,
+          confidence:'approximate point interpreted from source map' },
+        geometry:{ type:'Point', coordinates:[+p.ll[0].toFixed(6), +p.ll[1].toFixed(6)] }
+      }))
     };
-    img.src = MAPS[k].url;
-    write();
-    status.textContent = saved ? 'Loaded your saved edits for this map.' : '';
   }
 
-  function setMode(pinsMode) {
-    document.body.classList.toggle('pins', pinsMode);
-    document.getElementById('t-pins').classList.toggle('on', pinsMode);
-    document.getElementById('t-corners').classList.toggle('on', !pinsMode);
-    document.getElementById('maptag').style.display = pinsMode ? 'block' : 'none';
-    setTimeout(() => { map.resize(); if (IW > 1) fitImg(); }, 30);
+  function makeHistoricConfig() {
+    const maps=Object.assign({}, baseHistoricConfig.maps || {});
+    const item=MAPS[key];
+    const target=targetsBeforeMarjane();
+    const url=target && item.custom ? beforeMarjaneImagePath(item) : (item.exportPath || ('img/historic/'+slugify(key)+'.png'));
+    const cfg={
+      label: target ? 'Pre-Marjane bidonvilles · georeferencing source only' : (item.label || item.fileName || key),
+      url,
+      coords:roundCoords(coords)
+    };
+    if (item.gray) cfg.gray=true;
+    maps[target ? 'pre_marjane' : key]=cfg;
+    return { maps };
   }
-  document.getElementById('t-pins').onclick = () => setMode(true);
-  document.getElementById('t-corners').onclick = () => setMode(false);
+  function pointsPath() { return targetsBeforeMarjane() ? 'data/bidonvilles_pre_marjane.geojson' : `data/${slugify(key)}_points.geojson`; }
+  function pointsFileName() { return pointsPath().split('/').pop(); }
+  function saveText(name, value) { downloadBlob(new Blob([typeof value==='string'?value:JSON.stringify(value,null,2)],{type:'application/json'}),name); }
+  async function downloadCurrentImage() {
+    const item=MAPS[key];
+    try {
+      const response=await fetch(item.url); if (!response.ok) throw new Error('Image fetch failed');
+      const blob=await response.blob();
+      const ext=(item.exportPath || item.fileName || 'map.png').split('.').pop().split('?')[0] || 'png';
+      downloadBlob(blob, `historic-map-${slugify(key)}.${ext}`);
+    } catch (e) { setStatus('Could not export image. Re-upload it or use the image already in img/historic/.'); }
+  }
+  async function writeFileAt(root, path, blob) {
+    const parts=path.split('/'); let dir=root;
+    for (const part of parts.slice(0,-1)) dir=await dir.getDirectoryHandle(part,{create:true});
+    const handle=await dir.getFileHandle(parts[parts.length-1],{create:true});
+    const writable=await handle.createWritable(); await writable.write(blob); await writable.close();
+  }
+  async function blobToBase64(blob) {
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = () => {
+        const result = String(reader.result || '');
+        const comma = result.indexOf(',');
+        resolve(comma >= 0 ? result.slice(comma + 1) : result);
+      };
+      reader.onerror = () => reject(reader.error || new Error('Could not read uploaded image.'));
+      reader.readAsDataURL(blob);
+    });
+  }
 
-  function transform(fn) {
-    const [cx, cy] = centre();
-    coords = coords.map(([x, y]) => { const [u, v] = fn((x - cx) * KX, (y - cy) * KY); return [cx + u / KX, cy + v / KY]; });
-    apply(true);
+  // This endpoint is provided by save_server.py. It lets Safari write into the
+  // actual project folder without the File System Access API or download juggling.
+  async function saveViaLocalServer(files) {
+    const payload = { files: [] };
+    for (const [path, blob] of files) {
+      if (path.startsWith('img/historic/')) {
+        payload.files.push({ path, encoding: 'base64', content: await blobToBase64(blob) });
+      } else {
+        payload.files.push({ path, encoding: 'utf-8', content: await blob.text() });
+      }
+    }
+    const response = await fetch('/__save', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    });
+    const result = await response.json().catch(() => ({}));
+    if (!response.ok || !result.ok) {
+      throw new Error(result.error || `Local save server returned HTTP ${response.status}.`);
+    }
+    return result.saved || [];
   }
-  document.querySelectorAll('[data-act]').forEach((b) => b.addEventListener('click', () => {
-    const a = b.dataset.act;
-    if (a === 'rot') { const t = -(+b.dataset.v) * Math.PI / 180; transform((u, v) => [u * Math.cos(t) - v * Math.sin(t), u * Math.sin(t) + v * Math.cos(t)]); }
-    if (a === 'scale') { const s = +b.dataset.v; transform((u, v) => [u * s, v * s]); }
-    if (a === 'nudge') { const dx = +b.dataset.dx, dy = +b.dataset.dy; transform((u, v) => [u + dx, v + dy]); }
+
+  async function saveToSite() {
+    const button = document.getElementById('save-site');
+    button.disabled = true;
+    const originalLabel = button.textContent;
+    button.textContent = 'Saving…';
+    try {
+      const item = MAPS[key], geo = makePointsGeoJSON(), cfg = makeHistoricConfig();
+      const geoBlob = new Blob([JSON.stringify(geo, null, 2)], { type: 'application/geo+json' });
+      const cfgBlob = new Blob([JSON.stringify(cfg, null, 2)], { type: 'application/json' });
+      const files = [[pointsPath(), geoBlob], ['data/historic_maps.json', cfgBlob]];
+      if (item.custom) {
+        let imageBlob = item.blob;
+        if (!imageBlob) {
+          const r = await fetch(item.url);
+          if (!r.ok) throw new Error('Could not read the uploaded historic image.');
+          imageBlob = await r.blob();
+        }
+        files.push([outputImagePath(item), imageBlob]);
+      }
+
+      // Preferred path: local Python server writes directly into this project's folders.
+      try {
+        const saved = await saveViaLocalServer(files);
+        if (targetsBeforeMarjane()) {
+          const savedPoints = points.map(({ id, name, kind, ll }) => ({ id, name, kind, ll }));
+          localStorage.setItem('georef-points:pre_marjane', JSON.stringify(savedPoints));
+          localStorage.setItem('georef:pre_marjane', JSON.stringify(roundCoords(coords)));
+          localStorage.setItem('georef-pins:pre_marjane', JSON.stringify(pins.filter((p) => p.ll).map((p) => ({ px:p.px, ll:p.ll }))));
+        }
+        setStatus('Saved directly into your project:\n' + saved.map((path) => '✓ ' + path).join('\n') +
+          '\n\nThe Before Marjane slide reads the saved point GeoJSON. The source scan is retained for georeferencing but is not displayed on that slide. Refresh the presentation tab.');
+        return;
+      } catch (serverError) {
+        console.info('Direct local save is unavailable:', serverError);
+      }
+
+      // Secondary path for browsers that support the File System Access API.
+      if (window.showDirectoryPicker && window.isSecureContext) {
+        try {
+          let root = await window.showDirectoryPicker({ mode: 'readwrite' });
+          // Make sure this is the site folder (the one with index.html), not data/ or another folder.
+          const has = async (dir, name, kind) => { try { await (kind === 'dir' ? dir.getDirectoryHandle(name) : dir.getFileHandle(name)); return true; } catch (e) { return false; } };
+          if (!(await has(root, 'index.html')) && (await has(root, 'site', 'dir'))) root = await root.getDirectoryHandle('site');
+          if (!(await has(root, 'index.html')) || !(await has(root, 'js', 'dir'))) {
+            setStatus(`That folder (“${root.name}”) isn’t the site folder, so nothing was saved.\n\nChoose the folder named “site”: the one that contains index.html, js/ and data/.`);
+            return;
+          }
+          for (const [path, blob] of files) await writeFileAt(root, path, blob);
+          setStatus('Saved into the selected project folder:\n' + files.map((f) => '✓ ' + f[0]).join('\n') +
+            '\n\nRefresh the presentation tab to see the updated points and map.');
+          return;
+        } catch (e) {
+          if (e && e.name === 'AbortError') {
+            setStatus('Folder selection cancelled. Nothing was exported.');
+            return;
+          }
+        }
+      }
+
+      // Last-resort fallback for static hosting or the old python http.server.
+      files.forEach(([path, blob]) => downloadBlob(blob, path.split('/').pop()));
+      setStatus(`Direct saving is not enabled. Start the project with “python3 save_server.py” from the site folder, then try again.\n\nFor now, downloaded ${pointsFileName()} and historic_maps.json; move them into site/data/.` +
+        (item.custom ? `\nMove ${outputImagePath(item).split('/').pop()} into site/img/historic/.` : ''));
+    } catch (e) {
+      setStatus('Could not save: ' + (e.message || String(e)));
+    } finally {
+      button.disabled = false;
+      button.textContent = originalLabel;
+    }
+  }
+
+  // Controls
+  document.getElementById('t-gcp').onclick=()=>setMode('gcp');
+  document.getElementById('t-corners').onclick=()=>setMode('corners');
+  document.getElementById('t-points').onclick=()=>setMode('digitize');
+  document.getElementById('upload').addEventListener('change',(e)=>storeUploadedImage(e.target.files[0]));
+  beforeMarjaneToggle.addEventListener('change',()=>{
+    if (beforeMarjaneToggle.checked && !(MAPS[key] && MAPS[key].custom) && key !== 'pre_marjane') {
+      beforeMarjaneToggle.checked = false;
+      setStatus('Upload a new image first, or select the existing pre-Marjane map, to use this save target.');
+      return;
+    }
+    setStatus(beforeMarjaneToggle.checked
+      ? 'Save target: Before Marjane slide. The scan is for georeferencing only; the presentation will show the glowing points.'
+      : 'Save target: separate map-specific points file.');
+  });
+  document.getElementById('clearpins').onclick=()=>{ clearGCPs(); try{localStorage.removeItem('georef-pins:'+key);}catch(_){} write(); setStatus('Control-point pairs cleared.'); };
+  document.getElementById('clearpoints').onclick=()=>{ if(confirm('Delete every digitized point for this map?')) { clearDigitizedPoints(); setStatus('Digitized points cleared.'); } };
+  document.getElementById('undo-point').onclick=()=>{ const p=points.pop(); if(p&&p.mk)p.mk.remove(); renderPointList(); savePointsLocally(); };
+  document.getElementById('point-name').addEventListener('keydown',(e)=>{ if(e.key==='Enter') e.preventDefault(); });
+  document.querySelectorAll('[data-act]').forEach((b)=>b.addEventListener('click',()=>{
+    const a=b.dataset.act;
+    if(a==='rot'){const t=-(+b.dataset.v)*Math.PI/180;transform((u,v)=>[u*Math.cos(t)-v*Math.sin(t),u*Math.sin(t)+v*Math.cos(t)]);}
+    if(a==='scale'){const q=+b.dataset.v;transform((u,v)=>[u*q,v*q]);}
+    if(a==='nudge'){const dx=+b.dataset.dx,dy=+b.dataset.dy;transform((u,v)=>[u+dx,v+dy]);}
   }));
-  op.addEventListener('input', () => map.getLayer('hist') && map.setPaintProperty('hist', 'raster-opacity', op.value / 100));
-  document.addEventListener('keydown', (e) => { if (e.code === 'Space' && e.target === document.body) { e.preventDefault(); map.setPaintProperty('hist', 'raster-opacity', 0); } });
-  document.addEventListener('keyup', (e) => { if (e.code === 'Space') map.setPaintProperty('hist', 'raster-opacity', op.value / 100); });
-  document.getElementById('undo').onclick = () => { if (history.length) { coords = JSON.parse(history.pop()); apply(false); } };
-  document.getElementById('reset').onclick = () => { localStorage.removeItem('georef:' + key); localStorage.removeItem('georef-pins:' + key); load(key); status.textContent = 'Back to the corners the site uses now.'; };
-  document.getElementById('clearpins').onclick = () => { clearPins(); write(); };
-  document.getElementById('copy').onclick = async () => { try { await navigator.clipboard.writeText(out.value); status.textContent = 'Copied. Paste it into the chat.'; } catch (e) { out.select(); status.textContent = 'Select the text above and copy it.'; } };
-  pick.addEventListener('change', () => load(pick.value));
-  window.addEventListener('resize', () => { map.resize(); if (IW > 1) fitImg(); });
-  map.on('load', () => { load(pick.value); setMode(true); });
+  function transform(fn){const [cx,cy]=centre();coords=coords.map(([x,y])=>{const [u,v]=fn((x-cx)*KX,(y-cy)*KY);return[cx+u/KX,cy+v/KY];});apply(true);}
+  op.addEventListener('input',()=>map.getLayer('hist')&&map.setPaintProperty('hist','raster-opacity',op.value/100));
+  document.addEventListener('keydown',(e)=>{if(e.code==='Space'&&e.target===document.body){e.preventDefault();if(map.getLayer('hist'))map.setPaintProperty('hist','raster-opacity',0);}});
+  document.addEventListener('keyup',(e)=>{if(e.code==='Space'&&map.getLayer('hist'))map.setPaintProperty('hist','raster-opacity',op.value/100);});
+  document.getElementById('undo').onclick=()=>{if(history.length){coords=JSON.parse(history.pop());apply(false);setStatus('Alignment undo applied.');}};
+  document.getElementById('reset').onclick=()=>{if(!key)return;try{localStorage.removeItem('georef:'+key);localStorage.removeItem('georef-pins:'+key);}catch(_){}load(key);setStatus('Alignment reset to the starting coordinates.');};
+  document.getElementById('copy').onclick=async()=>{try{await navigator.clipboard.writeText(out.value);setStatus('Registration copied.');}catch(_){out.select();setStatus('Select the text above and copy it.');}};
+  document.getElementById('download-points').onclick=()=>saveText(pointsFileName(),makePointsGeoJSON());
+  document.getElementById('download-config').onclick=()=>saveText('historic_maps.json',makeHistoricConfig());
+  document.getElementById('download-image').onclick=downloadCurrentImage;
+  document.getElementById('save-site').onclick=saveToSite;
+  pick.addEventListener('change',()=>{
+    const selected=MAPS[pick.value];
+    beforeMarjaneToggle.checked = pick.value === 'pre_marjane' || !!(selected && selected.custom && selected.useForBeforeMarjane !== false);
+    load(pick.value);
+  });
+  window.addEventListener('resize',()=>{map.resize();if(IW>1)fitImg();});
+
+  try {
+    await loadInitialMaps();
+    try { db=await openDB(); } catch (_) { db=null; setStatus('Browser image storage is unavailable; the included historical map will still work.'); }
+    if (db) await loadStoredImages();
+    Object.entries(MAPS).forEach(([id, item])=>addMapOption(id,item.label || id));
+    pick.value=MAPS.pre_marjane?'pre_marjane':(MAPS['1918']?'1918':Object.keys(MAPS)[0]);
+    beforeMarjaneToggle.checked = pick.value === 'pre_marjane' || !!(MAPS[pick.value] && MAPS[pick.value].custom && MAPS[pick.value].useForBeforeMarjane !== false);
+    if (!maplibregl) throw new Error('MapLibre did not load. Check your internet connection.');
+    if (mapReady && MAPS[pick.value]) { load(pick.value); setMode('gcp'); }
+    window.addEventListener('beforeunload',()=>objectUrls.forEach((url)=>URL.revokeObjectURL(url)));
+  } catch (e) { setStatus(e.message || String(e)); }
 })();
 </script>
 </body>

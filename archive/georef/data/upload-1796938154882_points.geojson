@@ -1,0 +1,16 @@
+{
+  "type": "FeatureCollection",
+  "name": "upload-1796938154882_points",
+  "metadata": {
+    "title": "Points digitized from Screenshot 2026-12-10 at 4.27.26 PM.png",
+    "source_image": "Screenshot 2026-12-10 at 4.27.26 PM.png",
+    "point_interpretation": "Approximate point locations digitized by the user from a georeferenced historical map. These are not settlement boundaries.",
+    "categories": {
+      "large": "Large bidonville neighborhood (pink on source map)",
+      "small": "Small bidonville pocket (orange on source map)"
+    },
+    "coordinate_reference_system": "WGS 84 / longitude-latitude (EPSG:4326)",
+    "georeferencing_control_points": 18
+  },
+  "features": []
+}

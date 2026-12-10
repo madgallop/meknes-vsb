@@ -50,7 +50,7 @@ const SLIDES = [
         <h1>Declared<br>Slum-Free?</h1>
         <p class="sub">In 2004, a national newspaper predicted Meknes would be Morocco's first city without bidonvilles. Twenty-two years later, it still hasn't been declared slum-free.</p>
         <p class="sub">This interactive map documents the city's informality site by site, combining satellite imagery, historic maps, and media reports.</p>
-        <p class="terms-link-row"><button class="terms-link" type="button">A note on terms: bidonville, karyan, dour as-safih</button></p>
+        <p class="terms-link-row"><button class="terms-link" type="button">A note on terminology</button></p>
         <p class="byline">Madeleine Gallop · Columbia GSAPP</p>
       </div>`,
     notes: `0:30. Open on the color image. "In 2004 the national press called Meknes the first Moroccan city on track to rid itself of slums." Pause on the question. Then the thesis: "VSB didn't eliminate informality. It pushed it past the city's edge, and carried it into the new neighborhoods that were supposed to replace it."`
@@ -68,22 +68,22 @@ const SLIDES = [
   /* ---------------- TIMELINE (scroll; each era brings up its map) ---------------- */
   {
     id: 'timeline', chapter: 'How Meknes got here', tick: 0, type: 'map',
-    map: { center: [-5.5565, 33.8905], zoom: 13.15, color: true, show: [], legend: false },
+    map: { center: [-5.5535, 33.8905], zoom: 13.1, color: false, show: [], legend: false },
     timeline: [
       { yrs: '1672–1727', short: '1672', name: 'Imperial capital', text: 'Sultan Moulay Ismail makes Meknes his capital. In 1908, the city still looks as he left it: the walled medina, the palace and the Agdal reservoir, all west of the river ravine.',
-        map: { historic: '1912', center: [-5.5565, 33.8905], zoom: 13.15, color: true }, label: '1908', src: 'De Roquevaire, 1908' },
+        map: { historic: '1912', center: [-5.5535, 33.8905], zoom: 13.1, color: false }, label: '1908', src: 'De Roquevaire, 1908' },
       { yrs: '1912–1956', short: '1912', name: 'French Protectorate', text: 'Henri Prost’s plan lays out a European “ville projetée” on the plateau across the ravine, with military land as a buffer. The city’s divide, and its unequal services, start here.',
-        map: { historic: '1918', center: [-5.553, 33.8955], zoom: 13.0, color: true }, label: '1918', src: 'Service Topographique du Maroc, Plan de Meknès, c. 1918, after Henri Prost' },
+        map: { historic: '1918', center: [-5.5535, 33.8905], zoom: 13.1, color: false }, label: '1918', src: 'Service Topographique du Maroc, Plan de Meknès, c. 1918, after Henri Prost' },
       { yrs: '1930s–1950s', short: '1930s', name: 'The first bidonvilles', text: 'Rural migrants settle at the city’s edges. In 1935, the city moves scattered shacks to one site beside the railway, Bordj Moulay Omar.',
-        map: { historic: '1942', center: [-5.5575, 33.889], zoom: 13.3, color: true }, label: '1942', src: 'US Army Map Service, Plan de Meknès, 1942' },
+        map: { historic: '1942', center: [-5.5535, 33.8905], zoom: 13.1, color: false }, label: '1942', src: 'US Army Map Service, Plan de Meknès, 1942' },
       { yrs: '1956–1970s', short: '1956', name: 'Independence', text: 'Europeans leave, the elite move into the ville nouvelle, and Hassan II’s state polices working-class neighborhoods.',
-        map: { center: [-5.552, 33.895], zoom: 12.6, color: false }, pending: 'CORONA satellite photo (1960s)' },
+        map: { center: [-5.5535, 33.8905], zoom: 13.1, color: false }, pending: 'CORONA satellite photo (1960s)' },
       { yrs: '1980s–1990s', short: '1980s', name: 'Structural adjustment', text: 'Morocco adopts structural adjustment in 1983. The city upgrades Bordj Moulay Omar and Sidi Baba in place, and UNESCO lists the historic city in 1996.',
-        map: { historic: '1982', center: [-5.548, 33.888], zoom: 12.7, color: true }, label: '1982', src: 'Division de la Cartographie, Plan urbain de Meknès, 1982. Colored zones mark the World Heritage site.' },
+        map: { historic: '1982', center: [-5.5535, 33.8905], zoom: 13.1, color: false }, label: '1982', src: 'Division de la Cartographie, Plan urbain de Meknès, 1982. Colored zones mark the World Heritage site.' },
       { yrs: '2004–today', short: '2004', name: 'Villes Sans Bidonvilles', text: 'Morocco launches a national program to clear its bidonvilles, the focus of this story.',
-        map: { center: [-5.54, 33.885], zoom: 12.3, color: false }, pending: 'Google Earth imagery (2004)' },
+        map: { center: [-5.5535, 33.8905], zoom: 13.1, color: false }, pending: 'Google Earth imagery (2004)' },
       { yrs: 'Looking ahead', short: '2030', name: 'Mega-events', text: 'Morocco prepares for the 2030 World Cup amid fragmented governance, a growing population and water stress.',
-        map: { center: [-5.54, 33.885], zoom: 12.2, color: true }, label: 'Today' }
+        map: { center: [-5.5535, 33.8905], zoom: 13.1, color: false }, label: 'Today' }
     ],
     html: '',
     notes: `0:20. Before getting into VSB, a quick recap of how Meknes has changed, from my last presentation. Meknes has been an agricultural center since the Almoravids founded it in the 11th century. Its precolonial golden age came under Sultan Moulay Ismail, who made it his imperial capital from 1672 to 1727. The next major shift came with the French Protectorate in 1912.
@@ -145,7 +145,8 @@ const SLIDES = [
   /* ---------------- 3b. MARJANE: CLEARANCE TO THE EDGE ---------------- */
   {
     id: 'marjane', chapter: 'Returning to informality', tick: 5, type: 'map',
-    map: { center: [-5.5737, 33.8699], zoom: 13.25, color: false, show: ['marjane'], legendOnly: ['resettle', 'core'] },
+    map: { center: [-5.548, 33.883], zoom: 12.9, color: false, show: ['marjane'],
+      legendOnly: ['resettle', 'core'] },
     html: `
       <div class="card">
         <p class="kicker"><span class="era">1992 \u2013 2003</span></p>
@@ -166,9 +167,9 @@ const SLIDES = [
   /* ---------------- 3c. AFTER MARJANE: NEW BIDONVILLES ---------------- */
   {
     id: 'aftermarjane', chapter: 'Returning to informality', tick: 5, type: 'map',
-    map: { center: [-5.548, 33.876], zoom: 12.85, color: false, show: ['marjane', 'bougraa', 'genie', 'douar_jbala'], legendOnly: ['resettle', 'informal', 'core'], solid: ['bougraa', 'genie', 'douar_jbala'], legendLabels: { informal: 'Bidonville, 1990s' } },
+    map: { center: [-5.50, 33.889], zoom: 13.2, bounds: [[-5.5306, 33.8701], [-5.4708, 33.9078]], color: false, show: ['marjane', 'bougraa', 'genie', 'douar_jbala'], legendOnly: ['resettle', 'informal', 'core'], solid: ['bougraa', 'genie', 'douar_jbala'], legendLabels: { informal: 'Bidonville, 1990s' } },
     html: `
-      <div class="card cap-only"><h2>Along the river</h2></div>`,
+      <div class="card cap-only"><h2>Left behind</h2></div>`,
     notes: `0:25. But Marjane reached only 19 of the 38 bidonvilles, and 29% of recipients sold their plots, many moving into other bidonvilles or the medina. Meanwhile, settlements like Bougrâa, Génie and Mazilla kept growing. By the early 2000s, Meknès had tried both upgrading in place and relocation, and each time informality shifted rather than disappeared. Villes Sans Bidonvilles, launched in 2004, would be the state's third attempt.`
   },
 
@@ -447,6 +448,7 @@ So whether Meknes is slum-free depends on where you draw the line. VSB didn't el
         </ul>
         <p class="concl-thesis">Morocco’s new deadline is 2030. Unless it starts counting <span class="acc">families housed</span>, not shacks demolished, informality will keep moving past the line.</p>
         <p class="src">Morocco Constitution 2011, Art. 31; Baan Mankong (CODI, Thailand); Lucci et al. 2016; UN Special Rapporteur on adequate housing 2018.</p>
+        <p class="end-links"><a class="end-link" href="methods.html" target="_blank" rel="noopener">How this was made</a><a class="end-link" href="references.html" target="_blank" rel="noopener">References</a></p>
       </div>`,
     notes: `1:00. So what would I do differently? As a planner, I'd start from a different premise: housing is a right, not a debt. Morocco's own 2011 constitution recognizes a right to decent housing. First, I'd upgrade in place by default, and put residents in charge of it. Thailand's Baan Mankong program channels loans and grants directly to community cooperatives, which plan their own upgrades, and Borj Moulay Omar shows upgrading can work here too. Second, I'd fund the poorest families with grants, not loans, and drop the rule that families must demolish and pay before they get anything. Third, I'd stop treating these homes as assets to trade. Like in Baan Mankong, land could be held by a community cooperative, so families can't flip their plots and homes stay with the people they were built for. The state could also build on its own land inside the city, including the army's large holdings in Meknes, instead of on the periphery, and tax land that owners leave empty while they wait for prices to rise. And finally, I'd shift power from appointed officials to residents and elected councils.
 
@@ -505,7 +507,7 @@ const CAPS = {
   morocco: 'Meknes sits on the Sa\u00efss plain, one of Morocco\u2019s richest farming regions, about two hours inland from Rabat. Today it has about 560,000 residents.',
   context: 'The French split the city in two: the medina and imperial city on one side of the ravine, the ville nouvelle and military quarter on the other. That split still shapes Meknes.',
   marjane: 'Marjane moved bidonville families onto serviced plots on the southern edge of the city. It reached only half of the city\u2019s bidonvilles.',
-  aftermarjane: 'Meanwhile, bidonvilles like Bougr\u00e2a, G\u00e9nie and Douar Jbala kept growing along the river.',
+  aftermarjane: 'Marjane missed half the city\u2019s bidonvilles. Bougr\u00e2a, G\u00e9nie and Douar Jbala kept growing.',
   vsb: 'Morocco promised to clear every bidonville in its cities by 2010. In practice, the program mostly moved families onto plots at the edge.',
   meknes: 'Instead of shrinking, the count kept growing, and the deadline kept moving.',
   bougraa: 'The program\u2019s success story. Families moved next door, to El Bassatine, but paid for their new homes with family loans, savings circles and extra work. Drag to compare.',
@@ -520,9 +522,12 @@ SLIDES.forEach((s) => { if (CAPS[s.id]) s.cap = CAPS[s.id]; });
 // What the map shows behind each summary card
 const SUMMARY_MAPS = [
   // 1 · before Marjane: the bidonvilles along the river in the 1990s
-  { center: [-5.548, 33.879], zoom: 13.0, bounds: [[-5.5306, 33.8701], [-5.4708, 33.9078]], color: false, show: ['bougraa', 'genie', 'douar_jbala'], solid: ['bougraa', 'genie', 'douar_jbala'], legendOnly: ['informal'], legendLabels: { informal: 'Bidonville, 1990s' } },
-  // 2 · before VSB: the national scale
-  { center: [-6.3, 33.6], zoom: 5.6, color: true, show: [], context: 'country', legend: false, shade: false, dim: true },
+  { center: [-5.548, 33.883], zoom: 12.9, bounds: [[-5.603, 33.852], [-5.488, 33.919]], color: false, show: [],
+    preMarjane: true,
+    legendOnly: ['pre-marjane'] },
+  // 2 · before VSB: national scale + 2004 contract locations
+  { center: [-6.3, 33.6], zoom: 5.6, color: true, show: [], context: 'country', legendOnly: ['vsb'],
+    vsbCities: true, shade: false, dim: true, noSaiss: true },
   // 3 · before the case studies: the three places
   { center: MEKNES, zoom: 12.0, bounds: [[-5.600, 33.862], [-5.470, 33.930]], color: false, show: ['bougraa', 'genie', 'el_bassatine', 'riad_ouislane', 'boustane', 'al_amal', 'nzala_raddaya'], legendOnly: ['informal', 'resettle'] },
   // 4 · before Findings: the city line, and what sits past it

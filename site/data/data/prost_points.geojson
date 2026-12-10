@@ -1,0 +1,17 @@
+{
+  "type": "FeatureCollection",
+  "name": "prost_points",
+  "metadata": {
+    "title": "Points digitized from prost",
+    "source_image": "img/historic/meknes_prost.png",
+    "point_interpretation": "Approximate point locations interpreted from a georeferenced historical map. These are not settlement boundaries.",
+    "categories": {
+      "large": "Large bidonville neighborhood on source map",
+      "small": "Small bidonville pocket on source map"
+    },
+    "coordinate_reference_system": "WGS 84 / longitude-latitude (EPSG:4326)",
+    "georeferencing_control_points": 5,
+    "presentation_symbol": "All locations use one shared lime-green glowing point symbol."
+  },
+  "features": []
+}

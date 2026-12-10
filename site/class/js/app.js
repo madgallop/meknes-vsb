@@ -543,9 +543,28 @@
     } else {
       map.flyTo({ center: m.center, zoom: m.zoom, speed: 0.8, curve: 1.4, essential: true });
     }
-    map.setPaintProperty('imagery', 'raster-saturation', m.color ? 0 : -1);
+    const isVsbOverview = !!m.vsbCities;
+
+    // Keep the national imagery dark and grayscale,
+    // but apply the treatment to the raster only.
+    map.setPaintProperty(
+      'imagery',
+      'raster-saturation',
+      isVsbOverview ? -1 : (m.color ? 0 : -1)
+    );
+
+    map.setPaintProperty(
+      'imagery',
+      'raster-brightness-min',
+      isVsbOverview ? 0 : (m.color ? 0 : 0.12)
+    );
+
+    map.setPaintProperty(
+      'imagery',
+      'raster-brightness-max',
+      isVsbOverview ? 0.62 : 1
+    );
     if (map.getSource('cone')) map.getSource('cone').setData(m.cone ? { type: 'FeatureCollection', features: [{ type: 'Feature', properties: {}, geometry: { type: 'Polygon', coordinates: [m.cone] } }] } : EMPTY);
-    map.setPaintProperty('imagery', 'raster-brightness-min', m.color ? 0 : 0.12);
     Object.keys(HISTORIC).forEach((k) => {
       const on = m.historic === k;
       map.setLayoutProperty('hist-' + k, 'visibility', on ? 'visible' : 'none');

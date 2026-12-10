@@ -1,0 +1,19 @@
+PROMISED SLUM-FREE — UPDATE INSTRUCTIONS
+
+This is the updated primary site folder. Before changing your working copy, make a backup.
+
+SMALL PATCH ZIP:
+1. Unzip meknes_vsb_update_patch.zip.
+2. Open the extracted `site` folder.
+3. Copy its files/folders into your existing project `site` folder, merging folders and replacing files when prompted. Do not delete unrelated files.
+4. The patch includes the updated georeferencing tool, the new historical map scan, the map-registration JSON, an empty GeoJSON target for digitized points, and the presentation changes.
+
+FULL SITE ZIP:
+The full archive contains a complete `site/` folder. Rename your current site folder as a backup, then extract the full archive alongside it.
+
+TO USE THE GEOREFERENCING TOOL:
+Run `python3 -m http.server 8000` from inside the `site` folder and open http://localhost:8000/tools/georef.html. Directly opening the HTML file with file:// will block the tool's local data fetches.
+
+The included pre-Marjane scan is only 413 pixels wide. Its initial map placement is provisional; georeference it using at least four widely spaced control-point pairs before digitizing locations. The point GeoJSON intentionally starts empty.
+
+The root `site/` presentation is updated. The separate nested `site/class/` copy has been left unchanged.

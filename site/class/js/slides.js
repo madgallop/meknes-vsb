@@ -47,7 +47,7 @@ const SLIDES = [
         <p class="kicker">Meknes, Morocco · 2004–2026</p>
         <h1>Declared<br>Slum-Free?</h1>
         <p class="sub">In 2004, Meknes was predicted to become Morocco's first city without slums. Twenty-two years later, that promise remains unfulfilled. What happened instead?</p>
-        <p class="byline">Madeleine Gallop · International Planning · Columbia GSAPP</p>
+        <p class="byline">Madeleine Gallop · Columbia GSAPP</p>
       </div>`,
     notes: `0:30. Open on the color image. "In 2004 the national press called Meknes the first Moroccan city on track to rid itself of slums." Pause on the question. Then the thesis: "VSB didn't eliminate informality. It pushed it past the city's edge, and carried it into the new neighborhoods that were supposed to replace it."`
   },

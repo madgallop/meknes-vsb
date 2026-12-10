@@ -1,0 +1,49 @@
+{
+  "maps": {
+    "pre_marjane": {
+      "label": "Pre-Marjane bidonvilles · historic map scan",
+      "url": "img/historic/bidonvilles_pre_marjane.png",
+      "coords": [
+        [
+          -5.625,
+          33.915
+        ],
+        [
+          -5.485,
+          33.915
+        ],
+        [
+          -5.485,
+          33.855
+        ],
+        [
+          -5.625,
+          33.855
+        ]
+      ],
+      "alignment_status": "Provisional starting placement only. Refine in tools/georef.html with at least four well-spread ground-control point pairs."
+    },
+    "upload_1796938154882": {
+      "label": "Screenshot 2026-12-10 at 4.27.26 PM.png",
+      "url": "img/historic/screenshot-2026-12-10-at-4-27-26-pm_154882.png",
+      "coords": [
+        [
+          -5.612708,
+          33.938945
+        ],
+        [
+          -5.434939,
+          33.93841
+        ],
+        [
+          -5.434934,
+          33.836227
+        ],
+        [
+          -5.612703,
+          33.836761
+        ]
+      ]
+    }
+  }
+}
