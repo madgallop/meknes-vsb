@@ -607,3 +607,29 @@ body.ctx-faint .ctx-label.historic { display: none !important; }
 .full ol.refs li { font-size: 14px !important; margin-bottom: 11px; }
 #legend [data-k="military"] { display: none !important; }
 .card .hl-perim { text-decoration: none; }
+
+/* ---------- v2: chapter dots, card motion, dimmed map (borrowed from Great Meadow) ---------- */
+#nav-track, #nav-ticks, #nav-cursor { display: none; }
+#nav-timeline { display: flex; align-items: center; justify-content: center; }
+#nav-dots { display: flex; gap: 22px; align-items: center; }
+#nav-dots .grp { position: relative; display: flex; gap: 7px; padding: 10px 0; }
+#nav-dots .grp + .grp::before { content: ''; position: absolute; left: -12px; top: 8px; bottom: 8px; width: 1px; background: var(--rule); }
+#nav-dots i { width: 8px; height: 8px; border-radius: 50%; background: var(--rule); cursor: pointer; transition: background .3s, transform .3s; }
+#nav-dots i.past { background: #6E7180; }
+#nav-dots i.on { background: var(--timeline); transform: scale(1.45); box-shadow: 0 0 0 2px var(--panel), 0 0 0 3px var(--text); }
+#nav-dots i:hover { background: var(--text); }
+#nav-dots .grp::after { content: attr(data-title); position: absolute; bottom: calc(100% + 8px); left: 50%; transform: translate(-50%, 4px);
+  padding: 5px 10px; white-space: nowrap; background: var(--text); color: var(--bg);
+  font: 500 12px var(--f-body); letter-spacing: .02em; pointer-events: none; opacity: 0; transition: opacity .2s, transform .2s; }
+#nav-dots .grp:hover::after { opacity: 1; transform: translate(-50%, 0); }
+
+/* cards fade and rise in */
+.slide .card, .slide .full > *, .slide .title-block { transform: translateY(12px); transition: transform .6s ease; }
+.slide.active .card, .slide.active .full > *, .slide.active .title-block { transform: none; }
+.slide.active .card { transition-delay: .1s; }
+
+/* dimmed, desaturated map behind summary moments (map.dim: true) */
+#map { transition: filter 1s ease; }
+body.dim #map { filter: grayscale(.85) brightness(.6) contrast(.9); }
+.slide .card.terms-card { transform: translate(-50%, calc(-50% + 12px)); }
+.slide.active .card.terms-card { transform: translate(-50%, -50%); }

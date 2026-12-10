@@ -305,6 +305,29 @@
     ticksEl.appendChild(d);
   });
 
+  /* ---------- Chapter dots (grouped by chapter, name on hover) ---------- */
+  const dotsEl = document.createElement('div');
+  dotsEl.id = 'nav-dots';
+  document.getElementById('nav-timeline').appendChild(dotsEl);
+  const DOT_GROUP = (c) => (c === 'Meknes in context' ? 'Introduction' : c);
+  const dots = [];
+  let grp = null, gName = null;
+  SLIDES.forEach((s, i) => {
+    const name = DOT_GROUP(s.chapter);
+    if (name !== gName) {
+      grp = document.createElement('div');
+      grp.className = 'grp';
+      grp.dataset.title = name;
+      dotsEl.appendChild(grp);
+      gName = name;
+    }
+    const d = document.createElement('i');
+    d.title = '';
+    d.addEventListener('click', () => go(i));
+    grp.appendChild(d);
+    dots.push(d);
+  });
+
   /* ---------- Navigation ---------- */
   function go(i) {
     current = Math.max(0, Math.min(SLIDES.length - 1, i));
@@ -314,6 +337,11 @@
     document.getElementById('nav-count').textContent =
       String(current + 1).padStart(2, '0') + ' / ' + String(SLIDES.length).padStart(2, '0');
     cursor.style.left = pos(s.tick) + '%';
+    dots.forEach((d, k) => { d.classList.toggle('on', k === current); d.classList.toggle('past', k < current); });
+    [...dotsEl.children].forEach((g) => g.classList.toggle('here', g.contains(dots[current])));
+    document.getElementById('nav-count').textContent =
+      (TICKS[s.tick] ? TICKS[s.tick] + '  ·  ' : '') + String(current + 1).padStart(2, '0') + ' / ' + String(SLIDES.length).padStart(2, '0');
+    document.body.classList.toggle('dim', !!(s.map && s.map.dim));
     [...ticksEl.children].forEach((t, k) => t.classList.toggle('past', k <= s.tick));
     document.getElementById('legend').classList.toggle('hidden', s.type !== 'map' || (s.map && s.map.legend === false && s.map.context !== true));
     document.body.classList.toggle('shade-off', s.map && s.map.shade === false);

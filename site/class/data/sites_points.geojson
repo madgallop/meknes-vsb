@@ -1,0 +1,677 @@
+{
+ "type": "FeatureCollection",
+ "features": [
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "genie",
+    "name": "Hay Génie",
+    "role": "bidonville",
+    "outcome": "partly_cleared",
+    "era": "vsb",
+    "case_study": "yes",
+    "review": "edited",
+    "confidence": "medium",
+    "uncertain": false,
+    "source": "dot: Dot on Mechkouri carte 7 'Bidonvilles existants après l'opération Marjane' (p",
+    "note": "",
+    "reviewed": "2026-12-04T02:47:32.463Z"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -5.513785,
+     33.888079
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "bougraa",
+    "name": "Douar Bougrâa",
+    "role": "bidonville",
+    "outcome": "cleared",
+    "era": "vsb",
+    "case_study": "yes",
+    "review": "edited",
+    "confidence": "low",
+    "uncertain": false,
+    "source": "dot: Dot on carte 7 (p",
+    "note": "",
+    "reviewed": "2026-12-04T02:47:51.196Z"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -5.497522,
+     33.880327
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "douar_jbala",
+    "name": "Douar Jbala",
+    "role": "bidonville",
+    "outcome": "cleared",
+    "era": "vsb",
+    "case_study": "no",
+    "review": "edited",
+    "confidence": "reviewer",
+    "uncertain": false,
+    "source": "edited by reviewer",
+    "note": "",
+    "reviewed": "2026-12-04T01:09:54.128Z"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -5.496086,
+     33.898104
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "nzala_raddaya",
+    "name": "Nzala Raddaya",
+    "role": "informal_growth",
+    "outcome": "still_informal",
+    "era": "vsb",
+    "case_study": "yes",
+    "review": "edited",
+    "confidence": "reviewer",
+    "uncertain": false,
+    "source": "edited by reviewer",
+    "note": "",
+    "reviewed": "2026-12-04T01:43:22.589Z"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -5.572851,
+     33.923287
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "el_bassatine",
+    "name": "El Bassatine",
+    "role": "resettlement",
+    "outcome": "resettlement_site",
+    "era": "vsb",
+    "case_study": "yes",
+    "review": "edited",
+    "confidence": "high",
+    "uncertain": false,
+    "source": "traced: Traced from Mechkouri et al",
+    "note": "",
+    "reviewed": "2026-12-04T02:47:48.913Z"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -5.503872,
+     33.885051
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "al_amal",
+    "name": "Al Amal",
+    "role": "resettlement",
+    "outcome": "resettlement_site",
+    "era": "vsb",
+    "case_study": "no",
+    "review": "edited",
+    "confidence": "reviewer",
+    "uncertain": false,
+    "source": "edited by reviewer",
+    "note": "",
+    "reviewed": "2026-12-04T01:23:32.376Z"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -5.493103,
+     33.919865
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "riad_ouislane",
+    "name": "Riad Ouislane",
+    "role": "resettlement",
+    "outcome": "resettlement_site",
+    "era": "vsb",
+    "case_study": "maybe",
+    "review": "edited",
+    "confidence": "reviewer",
+    "uncertain": false,
+    "source": "edited by reviewer",
+    "note": "",
+    "reviewed": "2026-12-04T02:06:03.935Z"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -5.475251,
+     33.900318
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "amine",
+    "name": "Amine",
+    "role": "resettlement",
+    "outcome": "resettlement_site",
+    "era": "vsb",
+    "case_study": "no",
+    "review": "edited",
+    "confidence": "reviewer",
+    "uncertain": false,
+    "source": "placed by reviewer",
+    "note": "I have this as being the same as Arrabie",
+    "reviewed": "2026-12-04T02:50:44.596Z"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -5.503344,
+     33.855722
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "boustane",
+    "name": "Boustane",
+    "role": "resettlement",
+    "outcome": "resettlement_site",
+    "era": "vsb",
+    "case_study": "no",
+    "review": "edited",
+    "confidence": "reviewer",
+    "uncertain": false,
+    "source": "placed by reviewer",
+    "note": "Called Boustane Ouislane",
+    "reviewed": "2026-12-04T02:50:40.545Z"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -5.480485,
+     33.904405
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "riad_zitoune",
+    "name": "Riad Zitoune",
+    "role": "resettlement",
+    "outcome": "resettlement_site",
+    "era": "vsb",
+    "case_study": "no",
+    "review": "edited",
+    "confidence": "reviewer",
+    "uncertain": false,
+    "source": "edited by reviewer",
+    "note": "Call this Riad Azzitoune",
+    "reviewed": "2026-12-04T03:00:37.894Z"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -5.566464,
+     33.861358
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "annaim",
+    "name": "Annaim",
+    "role": "resettlement",
+    "outcome": "resettlement_site",
+    "era": "vsb",
+    "case_study": "no",
+    "review": "edited",
+    "confidence": "reviewer",
+    "uncertain": false,
+    "source": "edited by reviewer",
+    "note": "",
+    "reviewed": "2026-12-04T02:49:09.162Z"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -5.555496,
+     33.851084
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "borj_moulay_omar",
+    "name": "Borj Moulay Omar",
+    "role": "upgraded_in_situ",
+    "outcome": "upgraded",
+    "era": "pdu",
+    "case_study": "background",
+    "review": "edited",
+    "confidence": "reviewer",
+    "uncertain": false,
+    "source": "edited by reviewer",
+    "note": "",
+    "reviewed": "2026-12-04T04:41:56.367Z"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -5.529759,
+     33.908661
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "sidi_baba",
+    "name": "Sidi Baba",
+    "role": "upgraded_in_situ",
+    "outcome": "upgraded",
+    "era": "pdu",
+    "case_study": "background",
+    "review": "edited",
+    "confidence": "reviewer",
+    "uncertain": false,
+    "source": "edited by reviewer",
+    "note": "",
+    "reviewed": "2026-12-04T03:39:58.655Z"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -5.57882,
+     33.909617
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "marjane",
+    "name": "Marjane 1-5",
+    "role": "resettlement",
+    "outcome": "resettlement_site",
+    "era": "marjane",
+    "case_study": "background",
+    "review": "edited",
+    "confidence": "high",
+    "uncertain": false,
+    "source": "traced: Traced from Mechkouri et al",
+    "note": "",
+    "reviewed": "2026-12-04T02:48:56.863Z"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -5.574434,
+     33.86083
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "sidi_bouzekri",
+    "name": "Sidi Bouzekri",
+    "role": "bidonville",
+    "outcome": "TBC",
+    "era": "vsb",
+    "case_study": "no",
+    "review": "edited",
+    "confidence": "reviewer",
+    "uncertain": false,
+    "source": "edited by reviewer",
+    "note": "Wait found it. this is actually still looking it it exists today... ",
+    "reviewed": "2026-12-04T03:12:43.426Z"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -5.529131,
+     33.852926
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "carrianne_saida",
+    "name": "Carrianne Saïda",
+    "role": "upgraded_in_situ",
+    "outcome": "upgraded",
+    "era": "pdu",
+    "case_study": "no",
+    "review": "edited",
+    "confidence": "reviewer",
+    "uncertain": false,
+    "source": "placed by reviewer",
+    "note": "",
+    "reviewed": "2026-12-04T03:20:07.690Z"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -5.557603,
+     33.908247
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "douar_soussi",
+    "name": "Douar Soussi",
+    "role": "informal_growth",
+    "outcome": "TBC",
+    "era": "vsb",
+    "case_study": "no",
+    "review": "edited",
+    "confidence": "wikimapia",
+    "uncertain": false,
+    "source": "Wikimapia polygon 28210404 \"Dowar Soussi\"",
+    "note": "",
+    "reviewed": "2026-12-04T02:57:56.745Z"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -5.489503,
+     33.912347
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "riad_toulal",
+    "name": "Riad Toulal",
+    "role": "resettlement",
+    "outcome": "resettlement_site",
+    "era": "vsb",
+    "case_study": "no",
+    "review": "edited",
+    "confidence": "reviewer",
+    "uncertain": false,
+    "source": "edited by reviewer",
+    "note": "",
+    "reviewed": "2026-12-04T03:35:18.339Z"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -5.599777,
+     33.902081
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "attanmia",
+    "name": "Attanmia (Ouislane)",
+    "role": "resettlement",
+    "outcome": "resettlement_site",
+    "era": "vsb",
+    "case_study": "no",
+    "review": "edited",
+    "confidence": "wikimapia",
+    "uncertain": false,
+    "source": "Wikimapia polygon 17573756 \"تجزئة التنمية\" (Lotissement Attanmia)",
+    "note": "",
+    "reviewed": "2026-12-04T02:58:11.228Z"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -5.496892,
+     33.924141
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "mjatte",
+    "name": "M'jatte",
+    "role": "informal_growth",
+    "outcome": "still_informal",
+    "era": "vsb",
+    "case_study": "no",
+    "review": "edited",
+    "confidence": "reviewer",
+    "uncertain": false,
+    "source": "edited by reviewer",
+    "note": "",
+    "reviewed": "2026-12-04T03:23:03.808Z"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -5.513416,
+     33.818508
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "zoualeth_dkhissa",
+    "name": "Zoualeth Dkhissa",
+    "role": "informal_growth",
+    "outcome": "still_informal",
+    "era": "vsb",
+    "case_study": "no",
+    "review": "edited",
+    "confidence": "reviewer",
+    "uncertain": false,
+    "source": "edited by reviewer",
+    "note": "",
+    "reviewed": "2026-12-04T04:42:01.934Z"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -5.466128,
+     33.936527
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "alem_6",
+    "name": "ALEM 6 (unconfirmed)",
+    "role": "resettlement",
+    "outcome": "resettlement_site",
+    "era": "vsb",
+    "case_study": "no",
+    "review": "edited",
+    "confidence": "reviewer",
+    "uncertain": true,
+    "source": "placed by reviewer",
+    "note": "",
+    "reviewed": "2026-12-04T02:48:53.329Z"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -5.512916,
+     33.889624
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "hay_zitoune",
+    "name": "Hay Zitoune (district)",
+    "role": "district",
+    "outcome": "",
+    "era": "",
+    "case_study": "no",
+    "review": "edited",
+    "confidence": "wikimapia",
+    "uncertain": false,
+    "source": "Wikimapia polygon 30734005 \"Hay Zitoune\"",
+    "note": "i think this already existed in 2004, dont include for now. see Riad azzaitoune",
+    "reviewed": "2026-12-04T02:59:04.579Z"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -5.553782,
+     33.868275
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "riad_ouislane_new",
+    "name": "Riad Ouislane new town (recent)",
+    "role": "new_development",
+    "outcome": "",
+    "era": "post-vsb",
+    "case_study": "no",
+    "review": "edited",
+    "confidence": "reviewer",
+    "uncertain": false,
+    "source": "placed by reviewer",
+    "note": "",
+    "reviewed": "2026-12-04T03:01:47.077Z"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -5.466738,
+     33.902634
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "medina",
+    "name": "Medina (historic city)",
+    "role": "context",
+    "outcome": "",
+    "era": "",
+    "case_study": "no",
+    "review": "edited",
+    "confidence": "reviewer",
+    "uncertain": false,
+    "source": "edited by reviewer",
+    "note": "",
+    "reviewed": "2026-12-04T04:26:18.269Z"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -5.565273,
+     33.896821
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "ville_nouvelle",
+    "name": "Ville nouvelle (French plan)",
+    "role": "context",
+    "outcome": "",
+    "era": "",
+    "case_study": "no",
+    "review": "edited",
+    "confidence": "reviewer",
+    "uncertain": false,
+    "source": "edited by reviewer",
+    "note": "",
+    "reviewed": "2026-12-04T04:23:34.286Z"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -5.54122,
+     33.899352
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "quartier_militaire",
+    "name": "Quartier militaire",
+    "role": "context",
+    "outcome": "",
+    "era": "",
+    "case_study": "no",
+    "review": "edited",
+    "confidence": "reviewer",
+    "uncertain": false,
+    "source": "edited by reviewer",
+    "note": "",
+    "reviewed": "2026-12-04T04:25:02.319Z"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -5.539433,
+     33.8907
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "imperial_city",
+    "name": "Imperial city (Kasbah of Moulay Ismail)",
+    "role": "context",
+    "outcome": "",
+    "era": "",
+    "case_study": "no",
+    "review": "edited",
+    "confidence": "reviewer",
+    "uncertain": false,
+    "source": "edited by reviewer",
+    "note": "",
+    "reviewed": "2026-12-04T04:40:36.352Z"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -5.560476,
+     33.886889
+    ]
+   }
+  }
+ ]
+}
