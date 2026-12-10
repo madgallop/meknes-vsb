@@ -50,6 +50,7 @@ const SLIDES = [
         <h1>Declared<br>Slum-Free?</h1>
         <p class="sub">In 2004, a national newspaper predicted Meknes would be Morocco's first city without bidonvilles. Twenty-two years later, it still hasn't been declared slum-free.</p>
         <p class="sub">This interactive map documents the city's informality site by site, combining satellite imagery, historic maps, and media reports.</p>
+        <p class="terms-link-row"><button class="terms-link" type="button">A note on terms: bidonville, karyan, dour as-safih</button></p>
         <p class="byline">Madeleine Gallop · Columbia GSAPP</p>
       </div>`,
     notes: `0:30. Open on the color image. "In 2004 the national press called Meknes the first Moroccan city on track to rid itself of slums." Pause on the question. Then the thesis: "VSB didn't eliminate informality. It pushed it past the city's edge, and carried it into the new neighborhoods that were supposed to replace it."`
@@ -71,14 +72,14 @@ const SLIDES = [
     timeline: [
       { yrs: '1672–1727', short: '1672', name: 'Imperial capital', text: 'Sultan Moulay Ismail makes Meknes his capital. In 1908, the city still looks as he left it: the walled medina, the palace and the Agdal reservoir, all west of the river ravine.',
         map: { historic: '1912', center: [-5.5565, 33.8905], zoom: 13.15, color: true }, label: '1908', src: 'De Roquevaire, 1908' },
-      { yrs: '1912–1956', short: '1912', name: 'French Protectorate', text: 'The French lay out a European city on the plateau across the ravine, with a military quarter as a buffer. The city’s divide, and its unequal services, start here.',
-        map: { historic: 'prost', center: [-5.5565, 33.8905], zoom: 13.15, color: true }, label: '1915', src: 'Prost, 1915' },
+      { yrs: '1912–1956', short: '1912', name: 'French Protectorate', text: 'Henri Prost’s plan lays out a European “ville projetée” on the plateau across the ravine, with military land as a buffer. The city’s divide, and its unequal services, start here.',
+        map: { historic: '1918', center: [-5.553, 33.8955], zoom: 13.0, color: true }, label: '1918', src: 'Service Topographique du Maroc, Plan de Meknès, c. 1918, after Henri Prost' },
       { yrs: '1930s–1950s', short: '1930s', name: 'The first bidonvilles', text: 'Rural migrants settle at the city’s edges. In 1935, the city moves scattered shacks to one site beside the railway, Bordj Moulay Omar.',
         map: { historic: '1942', center: [-5.5575, 33.889], zoom: 13.3, color: true }, label: '1942', src: 'US Army Map Service, Plan de Meknès, 1942' },
       { yrs: '1956–1970s', short: '1956', name: 'Independence', text: 'Europeans leave, the elite move into the ville nouvelle, and Hassan II’s state polices working-class neighborhoods.',
         map: { center: [-5.552, 33.895], zoom: 12.6, color: false }, pending: 'CORONA satellite photo (1960s)' },
       { yrs: '1980s–1990s', short: '1980s', name: 'Structural adjustment', text: 'Morocco adopts structural adjustment in 1983. The city upgrades Bordj Moulay Omar and Sidi Baba in place, and UNESCO lists the historic city in 1996.',
-        map: { center: [-5.552, 33.895], zoom: 12.6, color: false }, pending: 'Topographic map or Hexagon satellite photo (1980s)' },
+        map: { historic: '1982', center: [-5.548, 33.888], zoom: 12.7, color: true }, label: '1982', src: 'Division de la Cartographie, Plan urbain de Meknès, 1982. Colored zones mark the World Heritage site.' },
       { yrs: '2004–today', short: '2004', name: 'Villes Sans Bidonvilles', text: 'Morocco launches a national program to clear its bidonvilles, the focus of this story.',
         map: { center: [-5.54, 33.885], zoom: 12.3, color: false }, pending: 'Google Earth imagery (2004)' },
       { yrs: 'Looking ahead', short: '2030', name: 'Mega-events', text: 'Morocco prepares for the 2030 World Cup amid fragmented governance, a growing population and water stress.',
@@ -94,22 +95,6 @@ const SLIDES = [
 0:20. In the decade after independence in 1956, Europeans left and Meknes's elite moved into the ville nouvelle. Hassan II, who took the throne in 1961, adopted a policy of urbanisme sécuritaire, using planning largely to monitor working-class populations. After an economic crisis in the early 1980s, Morocco adopted an IMF and World Bank structural adjustment program and turned toward neoliberal urban policy. UNESCO listed the historic city in 1996, and the state redirected funding toward restoring the imperial city for tourism while neglecting the medina.
 
 0:05. This is the period I'll focus on in depth shortly. Looking ahead, Morocco is preparing to co-host the 2030 World Cup. Meknes will have to reckon with fragmented governance, a growing urban population, and increasing water scarcity.`
-  },
-
-  /* ---------------- TERMS (over the city) ---------------- */
-  {
-    id: 'terms', chapter: 'Returning to informality', tick: 2, type: 'map',
-    map: { center: [-5.5480, 33.8843], zoom: 13.15, color: true, show: [], legend: false },
-    html: `
-      <div class="card terms-card">
-        <div class="terms">
-          <div class="term"><p class="w">bidonville</p><p class="lang">French</p><p>From <i>bidon</i>, a metal can. First used in Casablanca in the 1930s for shacks built from scrap.</p></div>
-          <div class="term"><p class="w">karyan <span lang="ar">كاريان</span></p><p class="lang">Darija</p><p>From French <i>carrière</i>, quarry, after Casablanca’s first bidonville, Carrières Centrales.</p></div>
-          <div class="term"><p class="w">dour as-safih <span lang="ar">دور الصفيح</span></p><p class="lang">Arabic</p><p>“Tin houses.” The official term, as in VSB’s Arabic name, <span lang="ar">مدن بدون صفيح</span>.</p></div>
-        </div>
-        <p class="src">Larousse, “Bidonville”; Benkirane, <i>Bidonville et recasement</i>, cited in Aujourd’hui le Maroc, “Lexique de la misère.”</p>
-      </div>`,
-    notes: `0:40. So let's return to informality, starting with a note on terms. Bidonville is French, from bidon, a metal can, since early shacks were built from flattened cans and drums; it was first used in Casablanca in the 1930s. In Darija, people say karyan, from the French carrière, or quarry, after Casablanca's Carrières Centrales. Official Arabic uses dour as-safih, tin houses, which is where VSB's Arabic name, mudun bidun safih, comes from.`
   },
 
   /* ---------------- 2. MEKNES IN CONTEXT ---------------- */
@@ -484,6 +469,7 @@ Morocco's deadline is now 2030. If success is still counted in shacks demolished
           <li>CODI. Baan Mankong Collective Housing Program. Community Organizations Development Institute, Thailand.</li>
           <li>De Roquevaire, R. de F. (1908). <i>Maroc</i> [Map]. Henry Barrère.</li>
           <li>Esri. World Imagery and World Imagery Wayback.</li>
+          <li>Division de la Cartographie. (1982). <i>Plan urbain de Meknès</i> [Map, 1:10,000]. UNESCO World Heritage Centre, document 100887.</li>
           <li>Fes News. (2025). Article on illegal construction in Meknes.</li>
           <li>Franchi, J. (1959). Urbanisation d’un bidonville : Bordj Moulay Omar (Meknès). <i>Bulletin économique et social du Maroc</i>.</li>
           <li>Global Energy Monitor. LafargeHolcim Meknès cement plant.</li>
@@ -496,6 +482,7 @@ Morocco's deadline is now 2030. If success is still counted in shacks demolished
           <li>Mechkouri et al. (2011). <i>Évaluation des politiques publiques en matière de résorption de l’habitat insalubre : le cas de Meknès</i>. Université Moulay Ismaïl / ONDH.</li>
           <li>Médias24. (2013, 2016). Coverage of the Meknes landfill.</li>
           <li>OECD. (2025). <i>National Urban Policy Review of Morocco</i>. OECD Publishing.</li>
+          <li>Service Topographique du Maroc. (c. 1918). <i>Meknès</i> [Plan, ca. 1:30,000]. Bibliothèque nationale de France, GeD-7428.</li>
           <li>Prost, H. (1915). <i>Aménagement de la ville de Meknès : plan d’aménagement</i> [Plan]. Fonds Henri Prost, HP-DES-020-01-01. FranceArchives.</li>
           <li>Royaume du Maroc. (2011). <i>Constitution</i>, Article 31.</li>
           <li>TelQuel. (2026, October 21). Bidonvilles : le gouvernement vise une éradication définitive à l’horizon 2030.</li>
@@ -529,6 +516,19 @@ const CAPS = {
 SLIDES.forEach((s) => { if (CAPS[s.id]) s.cap = CAPS[s.id]; });
 
 /* Summary cards at the turning points, over a dimmed map */
+
+// What the map shows behind each summary card
+const SUMMARY_MAPS = [
+  // 1 · before Marjane: the bidonvilles along the river in the 1990s
+  { center: [-5.548, 33.879], zoom: 13.0, bounds: [[-5.5306, 33.8701], [-5.4708, 33.9078]], color: false, show: ['bougraa', 'genie', 'douar_jbala'], solid: ['bougraa', 'genie', 'douar_jbala'], legendOnly: ['informal'], legendLabels: { informal: 'Bidonville, 1990s' } },
+  // 2 · before VSB: the national scale
+  { center: [-6.3, 33.6], zoom: 5.6, color: true, show: [], context: 'country', legend: false, shade: false, dim: true },
+  // 3 · before the case studies: the three places
+  { center: MEKNES, zoom: 12.0, bounds: [[-5.600, 33.862], [-5.470, 33.930]], color: false, show: ['bougraa', 'genie', 'el_bassatine', 'riad_ouislane', 'boustane', 'al_amal', 'nzala_raddaya'], legendOnly: ['informal', 'resettle'] },
+  // 4 · before Findings: the city line, and what sits past it
+  { center: MEKNES, zoom: 12.0, bounds: [[-5.612, 33.815], [-5.452, 33.945]], color: false, show: ['nzala_raddaya', 'zoualeth_dkhissa', 'douar_soussi', 'mjatte'], perimeter: [2011], legendOnly: ['informal', 'perimeter'] },
+];
+
 [
   ['marjane', 'By 1992, Meknes had 38 bidonvilles. The state promised to clear them all.'],
   ['vsb', 'In 2004, Morocco tried again to eliminate informality, this time on a national scale.'],
@@ -539,8 +539,15 @@ SLIDES.forEach((s) => { if (CAPS[s.id]) s.cap = CAPS[s.id]; });
   const next = SLIDES[i];
   SLIDES.splice(i, 0, {
     id: 'summary' + (k + 1), chapter: next.chapter, tick: next.tick, type: 'map',
-    map: { center: MEKNES, zoom: 12.2, color: false, show: [], legend: false, dim: true },
+    map: SUMMARY_MAPS[k] || { center: MEKNES, zoom: 12.2, color: false, show: [], legend: false, dim: true },
     html: `<div class="summary-card"><p>${text}</p></div>`,
     notes: '',
   });
 });
+
+const TERMS_HTML = `<div class="terms">
+          <div class="term"><p class="w">bidonville</p><p class="lang">French</p><p>From <i>bidon</i>, a metal can. First used in Casablanca in the 1930s for shacks built from scrap.</p></div>
+          <div class="term"><p class="w">karyan <span lang="ar">كاريان</span></p><p class="lang">Darija</p><p>From French <i>carrière</i>, quarry, after Casablanca’s first bidonville, Carrières Centrales.</p></div>
+          <div class="term"><p class="w">dour as-safih <span lang="ar">دور الصفيح</span></p><p class="lang">Arabic</p><p>“Tin houses.” The official term, as in VSB’s Arabic name, <span lang="ar">مدن بدون صفيح</span>.</p></div>
+        </div>
+        <p class="src">Larousse, “Bidonville”; Benkirane, <i>Bidonville et recasement</i>, cited in Aujourd’hui le Maroc, “Lexique de la misère.”</p>`;

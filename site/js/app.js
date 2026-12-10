@@ -60,6 +60,8 @@
   const HISTORIC = {
     '1912':  { url: 'img/historic/meknes_1912.png',  coords: [[-5.577886, 33.912722], [-5.524736, 33.909169], [-5.517685, 33.859989], [-5.570835, 33.863544]] },
     'prost': { url: 'img/historic/meknes_prost.png', coords: [[-5.576456, 33.910777], [-5.522870, 33.912689], [-5.523007, 33.869683], [-5.576593, 33.867769]] },
+    '1918':  { url: 'img/historic/meknes_1918.jpg', coords: [[-5.570955, 33.922891], [-5.529828, 33.918951], [-5.536816, 33.868297], [-5.577943, 33.872237]] },
+    '1982':  { url: 'img/historic/meknes_1982.jpg', coords: [[-5.597664, 33.920299], [-5.489592, 33.920038], [-5.489828, 33.852357], [-5.597899, 33.852618]] },
     '1942':  { url: 'img/historic/meknes_1942.jpg', coords: [[-5.58076, 33.912907], [-5.530802, 33.912957], [-5.530531, 33.859023], [-5.580489, 33.858973]] },
     'ge2026': { url: 'img/bougraa_ge_2026.jpg', gray: true, coords: [[-5.520916, 33.892213], [-5.491307, 33.892188], [-5.491326, 33.876815], [-5.520935, 33.87684]] },
   };
@@ -219,6 +221,17 @@
     }));
     sc.addEventListener('keydown', (e) => { if (['ArrowUp', 'ArrowDown'].includes(e.key)) e.stopPropagation(); });
   }
+
+  // "A note on terms" overlay (replaces the old terms slide)
+  const termsBox = document.createElement('div');
+  termsBox.id = 'terms-overlay'; termsBox.className = 'hidden';
+  termsBox.innerHTML = `<div class="terms-pop" role="dialog" aria-label="A note on terms"><button class="terms-close" type="button" aria-label="Close">×</button><p class="kicker">A note on terms</p>${typeof TERMS_HTML !== 'undefined' ? TERMS_HTML : ''}</div>`;
+  document.body.appendChild(termsBox);
+  document.addEventListener('click', (e) => {
+    if (e.target.closest('.terms-link')) { termsBox.classList.remove('hidden'); return; }
+    if (e.target.closest('.terms-close') || e.target === termsBox) termsBox.classList.add('hidden');
+  });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') termsBox.classList.add('hidden'); });
 
   function setSoundBtn(v) {
     const b = v.parentElement.querySelector('.vid-sound'); if (!b) return;

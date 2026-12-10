@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Georeference adjuster · Meknes</title>
+  <link href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css" rel="stylesheet">
+  <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root { --bg: #1C1D21; --text: #F2F2EE; --muted: #A7AAB0; --rule: #34353A; --lime: #C8EA1F; --pink: #FF5FA2; }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; height: 100%; background: var(--bg); color: var(--text); font: 400 14px/1.45 'Schibsted Grotesk', system-ui, sans-serif; overflow: hidden; }
+    #panel { position: fixed; left: 0; top: 0; bottom: 0; width: 340px; padding: 20px 22px 18px; overflow-y: auto; border-right: 1px solid var(--rule); z-index: 5; background: var(--bg); }
+    #stage { position: fixed; left: 340px; right: 0; top: 0; bottom: 0; display: flex; }
+    #imgpane { position: relative; flex: 0 0 0; overflow: hidden; background: #111214; border-right: 1px solid var(--rule); cursor: crosshair; }
+    body.pins #imgpane { flex-basis: 50%; }
+    #imgwrap { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
+    #imgwrap img { display: block; user-select: none; -webkit-user-drag: none; }
+    #map { position: relative; flex: 1; }
+    .panetag { position: absolute; top: 10px; left: 10px; z-index: 3; font-size: 11px; letter-spacing: .1em; text-transform: uppercase; background: rgba(17,18,20,.85); padding: 4px 8px; color: var(--muted); pointer-events: none; }
+    h1 { font-size: 18px; font-weight: 600; margin: 0 0 4px; }
+    .sub { color: var(--muted); margin: 0 0 14px; font-size: 13px; }
+    label { display: block; font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); margin: 16px 0 6px; }
+    select, button, textarea { font: inherit; color: var(--text); background: #26272C; border: 1px solid #45474D; }
+    select { width: 100%; padding: 7px 8px; }
+    input[type=range] { width: 100%; accent-color: var(--lime); }
+    .row { display: flex; gap: 6px; flex-wrap: wrap; }
+    .row button { flex: 1; padding: 6px 4px; cursor: pointer; min-width: 44px; }
+    button:hover { border-color: var(--lime); }
+    .tabs { display: flex; margin: 4px 0 2px; }
+    .tabs button { flex: 1; padding: 7px; cursor: pointer; }
+    .tabs button.on { background: var(--lime); color: #1C1D21; border-color: var(--lime); font-weight: 600; }
+    button.primary { background: var(--lime); color: #1C1D21; border-color: var(--lime); font-weight: 600; width: 100%; padding: 9px; margin-top: 8px; cursor: pointer; }
+    textarea { width: 100%; height: 96px; padding: 8px; font: 12px/1.4 ui-monospace, Menlo, monospace; resize: vertical; }
+    .help { color: var(--muted); font-size: 12.5px; margin: 8px 0 0; }
+    .help b { color: var(--text); font-weight: 500; }
+    .status { color: var(--lime); font-size: 12px; min-height: 16px; margin-top: 6px; }
+    .mode { display: none; } body.pins .mode.pins, body:not(.pins) .mode.corners { display: block; }
+    #pinlist { list-style: none; margin: 8px 0 0; padding: 0; font-size: 12.5px; }
+    #pinlist li { display: flex; align-items: center; gap: 8px; padding: 4px 0; border-bottom: 1px solid var(--rule); }
+    #pinlist li .n { width: 20px; height: 20px; border-radius: 50%; background: var(--pink); color: #111; font-weight: 600; font-size: 11px; display: flex; align-items: center; justify-content: center; flex: none; }
+    #pinlist li .r { margin-left: auto; color: var(--muted); font-variant-numeric: tabular-nums; }
+    #pinlist li .r.bad { color: #FF8A5B; }
+    #pinlist li button { padding: 1px 7px; cursor: pointer; }
+    .waiting { color: var(--pink); }
+    .handle { width: 16px; height: 16px; border-radius: 50%; background: var(--lime); border: 2px solid #1C1D21; box-shadow: 0 0 0 2px var(--lime); cursor: grab; }
+    .handle.mid { width: 22px; height: 22px; background: #1C1D21; border: 2px solid var(--lime); box-shadow: none; display: flex; align-items: center; justify-content: center; }
+    .handle.mid::after { content: '✥'; color: var(--lime); font-size: 13px; line-height: 1; }
+    .handle span { position: absolute; left: 20px; top: -2px; font-size: 11px; color: var(--lime); text-shadow: 0 1px 3px #000; white-space: nowrap; pointer-events: none; }
+    body.pins .handle { display: none; }
+    .pin { width: 22px; height: 22px; border-radius: 50%; background: var(--pink); border: 2px solid #111; color: #111; font: 600 11px 'Schibsted Grotesk', sans-serif; display: flex; align-items: center; justify-content: center; cursor: grab; box-shadow: 0 1px 6px rgba(0,0,0,.6); }
+    .pin.pending { background: #fff; }
+    #imgwrap .pin { position: absolute; transform: translate(-50%, -50%); }
+  </style>
+</head>
+<body>
+  <div id="panel">
+    <h1>Georeference adjuster</h1>
+    <p class="sub">Line up a historic map with today's imagery. Edits are kept in this browser until you reset.</p>
+
+    <label for="pick">Map</label>
+    <select id="pick"></select>
+
+    <div class="tabs"><button id="t-pins">Pins</button><button id="t-corners">Corners</button></div>
+
+    <div class="mode pins">
+      <p class="help">1. Click a spot on the <b>old map</b> (left), such as a gate, a wall corner or a road junction.<br>2. Click the <b>same spot</b> on the imagery (right).<br>Repeat for at least <b>4</b> spots spread across the map. The fit updates with each pair. Drag any pin to refine it. Scroll to zoom, drag to pan.</p>
+      <ul id="pinlist"></ul>
+      <div class="row" style="margin-top:8px"><button id="clearpins">Clear all pins</button></div>
+      <p class="help" id="fitinfo"></p>
+    </div>
+
+    <div class="mode corners">
+      <label>Move / rotate / scale</label>
+      <div class="row">
+        <button data-act="rot" data-v="-0.25">⟲ 0.25°</button>
+        <button data-act="rot" data-v="0.25">⟳ 0.25°</button>
+        <button data-act="scale" data-v="0.995">− 0.5%</button>
+        <button data-act="scale" data-v="1.005">+ 0.5%</button>
+      </div>
+      <div class="row" style="margin-top:6px">
+        <button data-act="nudge" data-dx="-10" data-dy="0">← 10 m</button>
+        <button data-act="nudge" data-dx="10" data-dy="0">10 m →</button>
+        <button data-act="nudge" data-dx="0" data-dy="10">↑ 10 m</button>
+        <button data-act="nudge" data-dx="0" data-dy="-10">↓ 10 m</button>
+      </div>
+      <p class="help"><b>Drag a lime dot</b> to move a corner. <b>Drag the centre ✥</b> to move the whole map.</p>
+    </div>
+
+    <label for="op">Map opacity</label>
+    <input id="op" type="range" min="0" max="100" value="60">
+    <p class="help">Hold <b>Space</b> to hide the map for a moment.</p>
+
+    <label>Result</label>
+    <textarea id="out" readonly></textarea>
+    <button class="primary" id="copy">Copy for Claude</button>
+    <div class="row" style="margin-top:8px">
+      <button id="undo">Undo</button>
+      <button id="reset">Reset to site</button>
+    </div>
+    <div class="status" id="status"></div>
+  </div>
+
+  <div id="stage">
+    <div id="imgpane"><div class="panetag">Old map · click to pin</div><div id="imgwrap"><img id="img" alt=""></div></div>
+    <div id="map"><div class="panetag" id="maptag" style="display:none">Today · click the same spot</div></div>
+  </div>
+
+<script>
+(async function () {
+  const src = await (await fetch('../js/app.js', { cache: 'no-store' })).text();
+  const MAPS = {};
+  const re = /'([\w-]+)':\s*\{\s*url:\s*'([^']+)'[^}]*?coords:\s*(\[\[[^\]]*\](?:,\s*\[[^\]]*\]){3}\])\s*\}/g;
+  let m; while ((m = re.exec(src))) MAPS[m[1]] = { url: '../' + m[2], coords: JSON.parse(m[3]) };
+  const NAMES = { '1912': '1908 · Roquevaire', prost: '1915 · Prost plan', '1918': 'c. 1918 · Service Topographique', '1942': '1942 · US Army Map Service', '1982': '1982 · Plan urbain', ge2026: 'Bougrâa 2026 (Google Earth)' };
+  const pick = document.getElementById('pick');
+  Object.keys(MAPS).forEach((k) => { const o = document.createElement('option'); o.value = k; o.textContent = NAMES[k] || k; pick.appendChild(o); });
+  pick.value = MAPS['1918'] ? '1918' : Object.keys(MAPS)[0];
+
+  const map = new maplibregl.Map({
+    container: 'map',
+    style: { version: 8, sources: { esri: { type: 'raster', tileSize: 256, maxzoom: 19, attribution: 'Imagery: Esri, Maxar, Earthstar Geographics',
+      tiles: ['https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}'] } },
+      layers: [{ id: 'esri', type: 'raster', source: 'esri', paint: { 'raster-saturation': -0.6 } }] },
+    center: [-5.553, 33.893], zoom: 13.4, maxZoom: 19, doubleClickZoom: false,
+  });
+
+  let key = null, coords = null, history = [], handles = [], mid = null;
+  let pins = [], pending = null, IW = 1, IH = 1;
+  const out = document.getElementById('out'), status = document.getElementById('status'), op = document.getElementById('op');
+  const KX = 111320 * Math.cos(33.89 * Math.PI / 180), KY = 110900, LON0 = -5.55, LAT0 = 33.89;
+  const toM = ([lo, la]) => [(lo - LON0) * KX, (la - LAT0) * KY];
+  const toLL = ([x, y]) => [x / KX + LON0, y / KY + LAT0];
+
+  /* ---------- result ---------- */
+  function write() {
+    const r = coords.map((c) => [+c[0].toFixed(6), +c[1].toFixed(6)]);
+    const pinTxt = pins.filter((p) => p.ll).map((p) => [Math.round(p.px[0]), Math.round(p.px[1]), +p.ll[0].toFixed(6), +p.ll[1].toFixed(6)]);
+    out.value = `'${key}': coords: ${JSON.stringify(r)}` + (pinTxt.length ? `\npins [img x, img y, lon, lat]: ${JSON.stringify(pinTxt)}` : '');
+    localStorage.setItem('georef:' + key, JSON.stringify(r));
+    localStorage.setItem('georef-pins:' + key, JSON.stringify(pins.filter((p) => p.ll).map((p) => ({ px: p.px, ll: p.ll }))));
+  }
+  function centre() { return [coords.reduce((s, c) => s + c[0], 0) / 4, coords.reduce((s, c) => s + c[1], 0) / 4]; }
+  function apply(pushHistory) {
+    if (pushHistory) history.push(JSON.stringify(coords));
+    if (map.getSource('hist')) map.getSource('hist').setCoordinates(coords);
+    handles.forEach((h, i) => h.setLngLat(coords[i]));
+    if (mid) mid.setLngLat(centre());
+    write();
+  }
+
+  /* ---------- pins: least-squares affine fit (image pixels -> metres) ---------- */
+  function solve(A, b) { // normal equations, small systems
+    const n = A[0].length, M = Array.from({ length: n }, () => Array(n + 1).fill(0));
+    A.forEach((row, i) => { for (let r = 0; r < n; r++) { for (let c = 0; c < n; c++) M[r][c] += row[r] * row[c]; M[r][n] += row[r] * b[i]; } });
+    for (let c = 0; c < n; c++) { let p = c; for (let r = c + 1; r < n; r++) if (Math.abs(M[r][c]) > Math.abs(M[p][c])) p = r; [M[c], M[p]] = [M[p], M[c]];
+      for (let r = 0; r < n; r++) if (r !== c) { const f = M[r][c] / M[c][c]; for (let k = c; k <= n; k++) M[r][k] -= f * M[c][k]; } }
+    return M.map((row, i) => row[n] / row[i]);
+  }
+  function fitPins() {
+    const done = pins.filter((p) => p.ll);
+    const info = document.getElementById('fitinfo');
+    if (done.length < 3) { info.textContent = done.length ? `Add ${3 - done.length} more pair${done.length === 2 ? '' : 's'} to fit (4 or more is better).` : ''; renderList(); return; }
+    const A = done.map((p) => [p.px[0], p.px[1], 1]);
+    const P = done.map((p) => toM(p.ll));
+    const cx = solve(A, P.map((q) => q[0])), cy = solve(A, P.map((q) => q[1]));
+    const f = (x, y) => [cx[0] * x + cx[1] * y + cx[2], cy[0] * x + cy[1] * y + cy[2]];
+    done.forEach((p, i) => { const q = f(...p.px); p.res = Math.hypot(q[0] - P[i][0], q[1] - P[i][1]); });
+    history.push(JSON.stringify(coords));
+    coords = [[0, 0], [IW, 0], [IW, IH], [0, IH]].map(([x, y]) => toLL(f(x, y)));
+    apply(false);
+    const rms = Math.sqrt(done.reduce((s, p) => s + p.res * p.res, 0) / done.length);
+    info.innerHTML = done.length === 3 ? `Fitted from 3 pins: exact, so there's no error check yet. Add a 4th to see residuals.` : `Fitted from ${done.length} pins. Average error <b>${rms.toFixed(0)} m</b>. A pin far above the rest is probably misplaced.`;
+    renderList();
+  }
+  function renderList() {
+    const ul = document.getElementById('pinlist'); ul.innerHTML = '';
+    pins.forEach((p, i) => {
+      const li = document.createElement('li');
+      const r = p.ll ? (p.res != null && pins.filter((q) => q.ll).length > 3 ? `${p.res.toFixed(0)} m` : 'placed') : '<span class="waiting">now click the imagery →</span>';
+      li.innerHTML = `<span class="n">${i + 1}</span><span>${p.ll ? 'pair' : 'old map only'}</span><span class="r ${p.res > 60 ? 'bad' : ''}">${r}</span><button title="Delete pin">×</button>`;
+      li.querySelector('button').onclick = () => { removePin(p); };
+      ul.appendChild(li);
+    });
+  }
+  function removePin(p) {
+    p.imgEl && p.imgEl.remove(); p.mk && p.mk.remove();
+    pins = pins.filter((q) => q !== p); if (pending === p) pending = null;
+    relabel(); fitPins(); write();
+  }
+  function relabel() { pins.forEach((p, i) => { if (p.imgEl) p.imgEl.textContent = i + 1; if (p.mk) p.mk.getElement().textContent = i + 1; }); }
+
+  /* ---------- old-map pane: zoom / pan / click ---------- */
+  const pane = document.getElementById('imgpane'), wrap = document.getElementById('imgwrap'), img = document.getElementById('img');
+  let view = { s: 1, x: 0, y: 0 };
+  const setView = () => { wrap.style.transform = `translate(${view.x}px,${view.y}px) scale(${view.s})`; pins.forEach((p) => p.imgEl && (p.imgEl.style.transform = `translate(-50%,-50%) scale(${1 / view.s})`)); };
+  function fitImg() { const r = pane.getBoundingClientRect(); const s = Math.min(r.width / IW, r.height / IH) * 0.95; view = { s, x: (r.width - IW * s) / 2, y: (r.height - IH * s) / 2 }; setView(); }
+  pane.addEventListener('wheel', (e) => { e.preventDefault(); const r = pane.getBoundingClientRect(); const mx = e.clientX - r.left, my = e.clientY - r.top; const k = Math.exp(-e.deltaY * 0.0015); const ns = Math.min(Math.max(view.s * k, 0.05), 12);
+    view.x = mx - (mx - view.x) * (ns / view.s); view.y = my - (my - view.y) * (ns / view.s); view.s = ns; setView(); }, { passive: false });
+  let drag = null;
+  pane.addEventListener('mousedown', (e) => { if (e.target.classList.contains('pin')) return; drag = { x: e.clientX, y: e.clientY, vx: view.x, vy: view.y, moved: false }; });
+  window.addEventListener('mousemove', (e) => { if (!drag) return; const dx = e.clientX - drag.x, dy = e.clientY - drag.y; if (Math.abs(dx) + Math.abs(dy) > 3) drag.moved = true; view.x = drag.vx + dx; view.y = drag.vy + dy; setView(); });
+  window.addEventListener('mouseup', (e) => {
+    if (!drag) return; const d = drag; drag = null; if (d.moved || !document.body.classList.contains('pins')) return;
+    const r = pane.getBoundingClientRect(); const px = [(e.clientX - r.left - view.x) / view.s, (e.clientY - r.top - view.y) / view.s];
+    if (px[0] < 0 || px[1] < 0 || px[0] > IW || px[1] > IH) return;
+    if (pending) { pending.px = px; placeImgPin(pending); return; }
+    const p = { px, ll: null }; pins.push(p); pending = p; placeImgPin(p); relabel(); renderList();
+    status.textContent = 'Now click the same spot on the imagery.';
+  });
+  function placeImgPin(p) {
+    if (!p.imgEl) {
+      const el = document.createElement('div'); el.className = 'pin' + (p.ll ? '' : ' pending'); wrap.appendChild(el); p.imgEl = el;
+      el.addEventListener('mousedown', (e) => { e.stopPropagation(); const sx = e.clientX, sy = e.clientY, ox = p.px[0], oy = p.px[1];
+        const mv = (ev) => { p.px = [ox + (ev.clientX - sx) / view.s, oy + (ev.clientY - sy) / view.s]; placeImgPin(p); };
+        const up = () => { window.removeEventListener('mousemove', mv); window.removeEventListener('mouseup', up); fitPins(); };
+        window.addEventListener('mousemove', mv); window.addEventListener('mouseup', up); });
+    }
+    p.imgEl.style.left = p.px[0] + 'px'; p.imgEl.style.top = p.px[1] + 'px';
+    p.imgEl.style.transform = `translate(-50%,-50%) scale(${1 / view.s})`;
+    p.imgEl.classList.toggle('pending', !p.ll);
+    relabel();
+  }
+  function placeMapPin(p) {
+    if (!p.mk) {
+      const el = document.createElement('div'); el.className = 'pin';
+      p.mk = new maplibregl.Marker({ element: el, draggable: true }).setLngLat(p.ll).addTo(map);
+      p.mk.on('dragend', () => { const q = p.mk.getLngLat(); p.ll = [q.lng, q.lat]; fitPins(); });
+    } else p.mk.setLngLat(p.ll);
+    relabel();
+  }
+  map.on('click', (e) => {
+    if (!document.body.classList.contains('pins') || !pending) return;
+    pending.ll = [e.lngLat.lng, e.lngLat.lat]; placeMapPin(pending); placeImgPin(pending); pending = null;
+    status.textContent = ''; fitPins();
+  });
+
+  /* ---------- load a map ---------- */
+  function clearPins() { pins.forEach((p) => { p.imgEl && p.imgEl.remove(); p.mk && p.mk.remove(); }); pins = []; pending = null; renderList(); document.getElementById('fitinfo').textContent = ''; }
+  function load(k) {
+    key = k; history = []; clearPins();
+    const saved = localStorage.getItem('georef:' + k);
+    coords = saved ? JSON.parse(saved) : MAPS[k].coords.map((c) => c.slice());
+    if (map.getLayer('hist')) map.removeLayer('hist');
+    if (map.getSource('hist')) map.removeSource('hist');
+    map.addSource('hist', { type: 'image', url: MAPS[k].url, coordinates: coords });
+    map.addLayer({ id: 'hist', type: 'raster', source: 'hist', paint: { 'raster-opacity': op.value / 100, 'raster-fade-duration': 0 } });
+    handles.forEach((h) => h.remove()); if (mid) mid.remove();
+    handles = coords.map((c, i) => {
+      const el = document.createElement('div'); el.className = 'handle'; el.innerHTML = `<span>${['top-left', 'top-right', 'bottom-right', 'bottom-left'][i]}</span>`;
+      const mk = new maplibregl.Marker({ element: el, draggable: true }).setLngLat(c).addTo(map);
+      mk.on('dragstart', () => history.push(JSON.stringify(coords)));
+      mk.on('drag', () => { const p = mk.getLngLat(); coords[i] = [p.lng, p.lat]; apply(false); });
+      return mk;
+    });
+    const el = document.createElement('div'); el.className = 'handle mid';
+    mid = new maplibregl.Marker({ element: el, draggable: true }).setLngLat(centre()).addTo(map);
+    let last = null;
+    mid.on('dragstart', () => { history.push(JSON.stringify(coords)); last = centre(); });
+    mid.on('drag', () => { const p = mid.getLngLat(); const dx = p.lng - last[0], dy = p.lat - last[1]; coords = coords.map((c) => [c[0] + dx, c[1] + dy]); last = [p.lng, p.lat]; apply(false); });
+    const b = coords.reduce((bb, c) => [[Math.min(bb[0][0], c[0]), Math.min(bb[0][1], c[1])], [Math.max(bb[1][0], c[0]), Math.max(bb[1][1], c[1])]], [[180, 90], [-180, -90]]);
+    map.fitBounds(b, { padding: 30, duration: 0 });
+    img.onload = () => {
+      IW = img.naturalWidth; IH = img.naturalHeight; fitImg();
+      const sp = JSON.parse(localStorage.getItem('georef-pins:' + k) || '[]');
+      sp.forEach((q) => { const p = { px: q.px, ll: q.ll }; pins.push(p); placeImgPin(p); placeMapPin(p); });
+      if (sp.length) fitPins(); else renderList();
+    };
+    img.src = MAPS[k].url;
+    write();
+    status.textContent = saved ? 'Loaded your saved edits for this map.' : '';
+  }
+
+  function setMode(pinsMode) {
+    document.body.classList.toggle('pins', pinsMode);
+    document.getElementById('t-pins').classList.toggle('on', pinsMode);
+    document.getElementById('t-corners').classList.toggle('on', !pinsMode);
+    document.getElementById('maptag').style.display = pinsMode ? 'block' : 'none';
+    setTimeout(() => { map.resize(); if (IW > 1) fitImg(); }, 30);
+  }
+  document.getElementById('t-pins').onclick = () => setMode(true);
+  document.getElementById('t-corners').onclick = () => setMode(false);
+
+  function transform(fn) {
+    const [cx, cy] = centre();
+    coords = coords.map(([x, y]) => { const [u, v] = fn((x - cx) * KX, (y - cy) * KY); return [cx + u / KX, cy + v / KY]; });
+    apply(true);
+  }
+  document.querySelectorAll('[data-act]').forEach((b) => b.addEventListener('click', () => {
+    const a = b.dataset.act;
+    if (a === 'rot') { const t = -(+b.dataset.v) * Math.PI / 180; transform((u, v) => [u * Math.cos(t) - v * Math.sin(t), u * Math.sin(t) + v * Math.cos(t)]); }
+    if (a === 'scale') { const s = +b.dataset.v; transform((u, v) => [u * s, v * s]); }
+    if (a === 'nudge') { const dx = +b.dataset.dx, dy = +b.dataset.dy; transform((u, v) => [u + dx, v + dy]); }
+  }));
+  op.addEventListener('input', () => map.getLayer('hist') && map.setPaintProperty('hist', 'raster-opacity', op.value / 100));
+  document.addEventListener('keydown', (e) => { if (e.code === 'Space' && e.target === document.body) { e.preventDefault(); map.setPaintProperty('hist', 'raster-opacity', 0); } });
+  document.addEventListener('keyup', (e) => { if (e.code === 'Space') map.setPaintProperty('hist', 'raster-opacity', op.value / 100); });
+  document.getElementById('undo').onclick = () => { if (history.length) { coords = JSON.parse(history.pop()); apply(false); } };
+  document.getElementById('reset').onclick = () => { localStorage.removeItem('georef:' + key); localStorage.removeItem('georef-pins:' + key); load(key); status.textContent = 'Back to the corners the site uses now.'; };
+  document.getElementById('clearpins').onclick = () => { clearPins(); write(); };
+  document.getElementById('copy').onclick = async () => { try { await navigator.clipboard.writeText(out.value); status.textContent = 'Copied. Paste it into the chat.'; } catch (e) { out.select(); status.textContent = 'Select the text above and copy it.'; } };
+  pick.addEventListener('change', () => load(pick.value));
+  window.addEventListener('resize', () => { map.resize(); if (IW > 1) fitImg(); });
+  map.on('load', () => { load(pick.value); setMode(true); });
+})();
+</script>
+</body>
+</html>

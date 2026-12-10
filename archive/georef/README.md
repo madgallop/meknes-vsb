@@ -36,3 +36,9 @@ Corners (TL, TR, BR, BL): [-5.576456, 33.910777], [-5.522870, 33.912689], [-5.52
 Source: Princeton University Library, https://arks.princeton.edu/ark:/88435/x346d568b (public, downloadable).
 Control: graticule lines in grads (lon west of Paris, lat), traced automatically; affine fit, residual ~1 m.
 Datum: map is on Merchich / Clarke 1880. Shifted +149 m E, -342 m N to match Esri imagery, checked on the Agdal reservoir and Jardin des Sultans walls (~10 m).
+
+## c. 1918 Service Topographique du Maroc, Meknès (after Prost), ca. 1:30,000
+Source: BnF GeD-7428 (screenshot copy, 1024 px). Schematic plan; similarity fit on medina, Jardin des Sultanes, Agdal reservoir. Residuals 40-80 m.
+
+## 1982 Division de la Cartographie, Plan urbain de Meknès, 1:10,000
+Source: UNESCO WHC document 100887 (790 px preview). Similarity fit on medina centroid (from the 1942 map) and Agdal reservoir. ~15 m/px; accuracy ~50-100 m. Coloured zones are the World Heritage overlay, not 1982 land use.
