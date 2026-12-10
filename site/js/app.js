@@ -133,7 +133,6 @@
       el.innerHTML = `
       <div class="card tl-card">
         <div class="tl-scroll">
-          <p class="kicker">How Meknes got here</p>
           <h2>A brief history of a divided city</h2>
           <p class="cap">Scroll through Meknes’s history. Each period brings up a map of the city at the time.</p>
           ${s.timeline.map((e, k) => `
@@ -462,6 +461,8 @@
       (TICKS[s.tick] ? TICKS[s.tick] + '  ·  ' : '') + String(current + 1).padStart(2, '0') + ' / ' + String(SLIDES.length).padStart(2, '0');
     document.body.classList.toggle('dim', !!(s.map && s.map.dim));
     document.body.classList.toggle('on-refs', s.id === 'sources');
+    document.body.classList.toggle('on-last', current === SLIDES.length - 1);
+    document.getElementById('next').innerHTML = current === SLIDES.length - 1 ? 'Start over \u21BA' : '&rarr;';
     document.body.classList.toggle('no-labels', !!(s.map && s.map.noLabels));
     document.querySelectorAll('.slide video').forEach((v) => {
       if (v.closest('.slide').classList.contains('active')) {
@@ -482,7 +483,7 @@
   }
 
   document.getElementById('prev').addEventListener('click', () => go(current - 1));
-  document.getElementById('next').addEventListener('click', () => go(current + 1));
+  document.getElementById('next').addEventListener('click', () => go(current === SLIDES.length - 1 ? 0 : current + 1));
   document.addEventListener('keydown', (e) => {
     if (['ArrowRight', 'PageDown', ' '].includes(e.key)) { e.preventDefault(); go(current + 1); }
     else if (['ArrowLeft', 'PageUp'].includes(e.key)) { e.preventDefault(); go(current - 1); }
@@ -755,7 +756,8 @@
       const card = (cEl && cEl.offsetWidth) || Math.min(400, window.innerWidth * 0.30);
       map.fitBounds(m.bounds, { padding: Object.assign(SPLIT ? { left: 50, top: 50, right: 190, bottom: 50 } : { left: card + 48 + 50, top: 30, right: 150, bottom: 30 }, m.pad || {}), speed: 0.8, curve: 1.4, essential: true });
     } else {
-      map.flyTo({ center: m.center, zoom: m.zoom, speed: 0.8, curve: 1.4, essential: true });
+      if (m.instant) map.jumpTo({ center: m.center, zoom: m.zoom });
+      else map.flyTo({ center: m.center, zoom: m.zoom, speed: 0.8, curve: 1.4, essential: true });
     }
     // Preserve the subdued grayscale look on summary slides, but apply it to
     // the raster tiles only. Vector evidence (including the amber VSB glow)

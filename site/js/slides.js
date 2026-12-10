@@ -27,7 +27,6 @@ function eraHTML(k) {
   const last = Math.max(...ks);
   return `
       <div class="full era-slide bg-blue">
-        <p class="kicker">How Meknes got here</p>
         <h2>A brief timeline of urban change in Meknes</h2>
         <div class="eras">${ERAS.map((e, i) => `
           <div class="era${ks.includes(i) ? ' on' : ''}${i < Math.min(...ks) ? ' past' : ''}${i === 4 ? ' vsb' : ''}">
@@ -68,7 +67,7 @@ const SLIDES = [
   /* ---------------- TIMELINE (scroll; each era brings up its map) ---------------- */
   {
     id: 'timeline', chapter: 'How Meknes got here', tick: 0, type: 'map',
-    map: { center: [-5.5535, 33.8905], zoom: 13.1, color: false, show: [], legend: false },
+    map: { center: [-5.5535, 33.8905], zoom: 13.1, color: false, show: [], legend: false, instant: true },
     timeline: [
       { yrs: '1672–1727', short: '1672', name: 'Imperial capital', text: 'Sultan Moulay Ismail makes Meknes his capital. In 1908, the city still looks as he left it: the walled medina, the palace and the Agdal reservoir, all west of the river ravine.',
         map: { historic: '1912', center: [-5.5535, 33.8905], zoom: 13.1, color: false }, label: '1908', src: 'De Roquevaire, 1908' },
@@ -109,14 +108,14 @@ const SLIDES = [
   /* ---------------- 3a2. BMO FROM THE AIR (geolocated) ---------------- */
   {
     id: 'bmo_aerial', chapter: 'Returning to informality', tick: 2, type: 'map',
-    map: { center: [-5.5345, 33.906], zoom: 13.6, color: false, show: ['borj_moulay_omar'], hazards: ['railway'], hideHazardLabels: true,
-           cone: [[-5.5638, 33.8952], [-5.52382, 33.93796], [-5.52034, 33.93553], [-5.51708, 33.9329], [-5.51405, 33.93008], [-5.51126, 33.9271], [-5.50872, 33.92396], [-5.50646, 33.92068], [-5.50447, 33.91727], [-5.50277, 33.91376], [-5.50137, 33.91016], [-5.50027, 33.90648], [-5.49949, 33.90275], [-5.5638, 33.8952]], legendOnly: ['upgraded', 'railway'] },
+    map: { center: [-5.5345, 33.906], zoom: 13.6, bounds: [[-5.552, 33.896], [-5.510, 33.922]], color: false, show: ['borj_moulay_omar'], hazards: ['railway'], hideHazardLabels: true, legendOnly: ['upgraded', 'railway'] },
     html: `
       <div class="card photo-card">
-        <img src="img/franchi_1959_bmo_aerial.jpg" style="max-height:min(250px,32vh);width:auto;max-width:100%;display:block;margin:0 auto" alt="Oblique aerial photograph of Bordj Moulay Omar, late 1950s">
-        <p class="kicker">Bordj Moulay Omar from the air, circa 1959</p>
+        <p class="kicker"><span class="era">1935 \u2013 1959</span></p>
+        <h2>Out of sight</h2>
         <p class="cap">In 1935, the city moved its scattered shacks to one site beside the railway, just out of sight of the European city. In the 1980s, it upgraded them in place.</p>
-        <p>Looking northeast. The <span style="color:#B8461C;font-weight:500">railway</span> curves around the settlement\u2019s western and northern edges, the line that marked the edge of the city.</p>
+        <img src="img/franchi_1959_bmo_aerial.jpg" style="max-height:min(230px,28vh);width:auto;max-width:100%;display:block;margin:0 auto" alt="Oblique aerial photograph of Bordj Moulay Omar, late 1950s">
+        <p class="photo-cap">Borj Moulay Omar from the air, c. 1959, looking northeast. The <span class="rail-ink">railway</span> curves around its western and northern edges.</p>
         <p class="src">Photo: Franchi, J. (1959). Urbanisation d\u2019un bidonville : Bordj Moulay Omar (Mekn\u00e8s). <i>Bulletin \u00e9conomique et social du Maroc</i>. Geolocated by the author by matching the railway curve; camera position approximate.</p>
       </div>`,
     notes: `0:30. Bidonvilles spread along the edges of Meknes in the 1930s as Protectorate policies restricted the medina's growth. In 1935, the municipality moved these scattered settlements to a single site, Borj Moulay Omar, along the rail line just out of sight of the ville nouvelle. It became the city's first official attempt to contain informality. (This aerial photo, published in 1959, looks northeast; I located it by matching the railway curve.)`
@@ -125,7 +124,7 @@ const SLIDES = [
   /* ---------------- 3a. PDU: UPGRADING IN PLACE ---------------- */
   {
     id: 'history', chapter: 'Returning to informality', tick: 2, type: 'map',
-    map: { center: [-5.572, 33.904], zoom: 13.0, color: false, show: ['borj_moulay_omar', 'sidi_baba'], hazards: ['railway'], hideHazardLabels: true, legendOnly: ['upgraded', 'core', 'railway'] },
+    map: { center: [-5.572, 33.904], zoom: 13.0, bounds: [[-5.588, 33.892], [-5.518, 33.920]], color: false, show: ['borj_moulay_omar', 'sidi_baba'], hazards: ['railway'], hideHazardLabels: true, legendOnly: ['upgraded', 'core', 'railway'] },
     html: `
       <div class="card">
         <p class="kicker"><span class="era">1935 \u2013 1980s</span></p>
@@ -145,7 +144,7 @@ const SLIDES = [
   /* ---------------- 3b. MARJANE: CLEARANCE TO THE EDGE ---------------- */
   {
     id: 'marjane', chapter: 'Returning to informality', tick: 5, type: 'map',
-    map: { center: [-5.548, 33.883], zoom: 12.9, color: false, show: ['marjane'],
+    map: { center: [-5.557, 33.872], zoom: 13.2, bounds: [[-5.592, 33.852], [-5.523, 33.892]], color: false, show: ['marjane'],
       legendOnly: ['resettle', 'core'] },
     html: `
       <div class="card">
@@ -169,7 +168,14 @@ const SLIDES = [
     id: 'aftermarjane', chapter: 'Returning to informality', tick: 5, type: 'map',
     map: { center: [-5.50, 33.889], zoom: 13.2, bounds: [[-5.5306, 33.8701], [-5.4708, 33.9078]], color: false, show: ['marjane', 'bougraa', 'genie', 'douar_jbala'], legendOnly: ['resettle', 'informal', 'core'], solid: ['bougraa', 'genie', 'douar_jbala'], legendLabels: { informal: 'Bidonville, 1990s' } },
     html: `
-      <div class="card cap-only"><h2>Left behind</h2></div>`,
+      <div class="card photo-card">
+        <h2>Left behind</h2>
+        <figure class="ph-fig">
+          <img src="data/dar_jbala_image.png" alt="Close-up of Douar Jbala" onerror="if(!this.dataset.t){this.dataset.t=1;this.src='data/dar_jbala_image.jpg'}else{this.parentNode.classList.add('ph-empty');this.remove()}">
+          <div class="ph-box">Image to come: close-up of Douar Jbala</div>
+        </figure>
+        <p class="photo-cap">Douar Jbala, along the river.</p>
+      </div>`,
     notes: `0:25. But Marjane reached only 19 of the 38 bidonvilles, and 29% of recipients sold their plots, many moving into other bidonvilles or the medina. Meanwhile, settlements like Bougrâa, Génie and Mazilla kept growing. By the early 2000s, Meknès had tried both upgrading in place and relocation, and each time informality shifted rather than disappeared. Villes Sans Bidonvilles, launched in 2004, would be the state's third attempt.`
   },
 
@@ -390,10 +396,8 @@ Drag the slider. Before VSB, about 100 herding families lived here. By around 20
     map: { center: MEKNES, zoom: 12.0, bounds: [[-5.612, 33.815], [-5.452, 33.945]], color: false, show: 'all', perimeter: [2011], hazards: true },
     html: `
       <div class="card">
-        <p class="kicker">Findings</p>
         <h2>Slum-free depends on where you draw the line</h2>
         <ul class="pts">
-          <li>VSB counts only bidonvilles inside the <span class="hl-perim">urban perimeter</span>.</li>
           <li>Nzala Raddaya sits just outside it, in a rural commune.</li>
           <li>Today, bidonvilles are more common in the rural communes around Meknes than in the city.</li>
         </ul>
@@ -425,7 +429,6 @@ So whether Meknes is slum-free depends on where you draw the line. VSB didn't el
     },
     html: `
       <div class="card">
-        <p class="kicker">Today</p>
         <h2>Bordj Moulay Omar, after the fire</h2>
         <p>When fire swept through the neighborhood’s market, residents say firefighters were slow to arrive and officials left them on their own.</p>
         <p>Upgrading brought roads, water and sewers in the 1980s. It didn’t bring lasting attention from the state.</p>
@@ -440,7 +443,6 @@ So whether Meknes is slum-free depends on where you draw the line. VSB didn't el
     map: { center: MEKNES, zoom: 12.0, bounds: [[-5.612, 33.815], [-5.452, 33.945]], color: false, show: 'all', perimeter: [2011] },
     html: `
       <div class="card">
-        <p class="kicker">What could change</p>
         <h2>Housing as a right, not a debt</h2>
         <ul class="pts">
           <li>Upgrade neighborhoods in place, with residents in charge, as Thailand’s Baan Mankong program does.</li>
@@ -455,51 +457,51 @@ So whether Meknes is slum-free depends on where you draw the line. VSB didn't el
 Morocco's deadline is now 2030. If success is still counted in shacks demolished and cities declared, informality will keep moving past the line. To get different results, Morocco has to start counting families housed. Thank you.`
   },
 
-  /* ---------------- 15. SOURCES ---------------- */
-  {
-    id: 'sources', chapter: 'References', tick: 9, type: 'full',
-    map: { center: MEKNES, zoom: 12, color: false, show: [] },
-    html: `
-      <div class="full refs-slide">
-        <h2>References</h2>
-        <ol class="refs">
-          <li>Agudal, J. (2025). Ethnographie des pratiques de vulnérabilisation dans les bidonvilles au Maroc. <i>Espace populations sociétés</i>.</li>
-          <li>Al Omrane. (2011, July). <i>Habitat Info</i>, 1.</li>
-          <li>Aujourd’hui le Maroc. (2004–2013). Articles on Villes Sans Bidonvilles in Meknes.</li>
-          <li>Ben Tahami, H. (c. 2021). <span lang="ar">نزالة الرداية بمكناس… تهميش وعزلة</span>. <i>Assabah</i>.</li>
-          <li>Benkirane. <i>Bidonville et recasement</i>. Cited in Aujourd’hui le Maroc, “Lexique de la misère.”</li>
-          <li>CODI. Baan Mankong Collective Housing Program. Community Organizations Development Institute, Thailand.</li>
-          <li>De Roquevaire, R. de F. (1908). <i>Maroc</i> [Map]. Henry Barrère.</li>
-          <li>Esri. World Imagery and World Imagery Wayback.</li>
-          <li>Division de la Cartographie. (1982). <i>Plan urbain de Meknès</i> [Map, 1:10,000]. UNESCO World Heritage Centre, document 100887.</li>
-          <li>Fes News. (2025). Article on illegal construction in Meknes.</li>
-          <li>Franchi, J. (1959). Urbanisation d’un bidonville : Bordj Moulay Omar (Meknès). <i>Bulletin économique et social du Maroc</i>.</li>
-          <li>Global Energy Monitor. LafargeHolcim Meknès cement plant.</li>
-          <li>Google Earth. Historical imagery, 2004–2026.</li>
-          <li>Hanchane & El Khazzan. Région Fès-Meknès [Book chapter].</li>
-          <li>Larousse. Bidonville. In <i>Dictionnaire de français</i>.</li>
-          <li>Lucci, P., Bhatkal, T., & Khan, A. (2016). <i>What works in improving the living conditions of slum dwellers: A review of the evidence across four programmes</i>. Overseas Development Institute.</li>
-          <li>Le Matin. (2013). Entretien avec Mohamed Alj, DG d’Al Omrane Meknès.</li>
-          <li>Le Tellier, J., & Guérin, I. (2009). Participation, accompagnement social et microcrédit logement. <i>Revue d’Économie Régionale & Urbaine</i>.</li>
-          <li>Mechkouri et al. (2011). <i>Évaluation des politiques publiques en matière de résorption de l’habitat insalubre : le cas de Meknès</i>. Université Moulay Ismaïl / ONDH.</li>
-          <li>Médias24. (2013, 2016). Coverage of the Meknes landfill.</li>
-          <li>OECD. (2025). <i>National Urban Policy Review of Morocco</i>. OECD Publishing.</li>
-          <li>Service Topographique du Maroc. (c. 1918). <i>Meknès</i> [Plan, ca. 1:30,000]. Bibliothèque nationale de France, GeD-7428.</li>
-          <li>Prost, H. (1915). <i>Aménagement de la ville de Meknès : plan d’aménagement</i> [Plan]. Fonds Henri Prost, HP-DES-020-01-01. FranceArchives.</li>
-          <li>Royaume du Maroc. (2011). <i>Constitution</i>, Article 31.</li>
-          <li>TelQuel. (2026, October 21). Bidonvilles : le gouvernement vise une éradication définitive à l’horizon 2030.</li>
-          <li>Toutain. (2012). <i>La résorption des bidonvilles de Karyan Thomas et Douar Skouila</i>. GRET.</li>
-          <li>US Army Map Service. (1942). <i>Plan de Meknès</i> [Map, 1:10,000]. G.S.G.S. 4241. Princeton University Library.</li>
-          <li>UN-Habitat. (2011). <i>Évaluation du Programme national « Villes sans bidonvilles »</i>. UN-Habitat and Ministry of Housing.</li>
-          <li>UN Special Rapporteur on adequate housing. (2018). Report to the Human Rights Council.</li>
-          <li>Wikimapia. Douar Soussi, Ouislane.</li>
-          <li>Wislane News. (c. 2025). Residents of Diour Génie appeal to officials [Video]. YouTube.</li>
-          <li>Wislane News. (n.d.). Statements from victims of the fire at the Bordj Moulay Omar souika [Video]. YouTube.</li>
-          <li>World Bank. (2006). <i>Morocco: Poverty and Social Impact Analysis of the Villes Sans Bidonvilles Program</i>.</li>
-        </ol>
-      </div>`,
-    notes: `Not presented; for the web version.`
-  },
+  // /* ---------------- 15. SOURCES ---------------- */
+  // {
+  //   id: 'sources', chapter: 'References', tick: 9, type: 'full',
+  //   map: { center: MEKNES, zoom: 12, color: false, show: [] },
+  //   html: `
+  //     <div class="full refs-slide">
+  //       <h2>References</h2>
+  //       <ol class="refs">
+  //         <li>Agudal, J. (2025). Ethnographie des pratiques de vulnérabilisation dans les bidonvilles au Maroc. <i>Espace populations sociétés</i>.</li>
+  //         <li>Al Omrane. (2011, July). <i>Habitat Info</i>, 1.</li>
+  //         <li>Aujourd’hui le Maroc. (2004–2013). Articles on Villes Sans Bidonvilles in Meknes.</li>
+  //         <li>Ben Tahami, H. (c. 2021). <span lang="ar">نزالة الرداية بمكناس… تهميش وعزلة</span>. <i>Assabah</i>.</li>
+  //         <li>Benkirane. <i>Bidonville et recasement</i>. Cited in Aujourd’hui le Maroc, “Lexique de la misère.”</li>
+  //         <li>CODI. Baan Mankong Collective Housing Program. Community Organizations Development Institute, Thailand.</li>
+  //         <li>De Roquevaire, R. de F. (1908). <i>Maroc</i> [Map]. Henry Barrère.</li>
+  //         <li>Esri. World Imagery and World Imagery Wayback.</li>
+  //         <li>Division de la Cartographie. (1982). <i>Plan urbain de Meknès</i> [Map, 1:10,000]. UNESCO World Heritage Centre, document 100887.</li>
+  //         <li>Fes News. (2025). Article on illegal construction in Meknes.</li>
+  //         <li>Franchi, J. (1959). Urbanisation d’un bidonville : Bordj Moulay Omar (Meknès). <i>Bulletin économique et social du Maroc</i>.</li>
+  //         <li>Global Energy Monitor. LafargeHolcim Meknès cement plant.</li>
+  //         <li>Google Earth. Historical imagery, 2004–2026.</li>
+  //         <li>Hanchane & El Khazzan. Région Fès-Meknès [Book chapter].</li>
+  //         <li>Larousse. Bidonville. In <i>Dictionnaire de français</i>.</li>
+  //         <li>Lucci, P., Bhatkal, T., & Khan, A. (2016). <i>What works in improving the living conditions of slum dwellers: A review of the evidence across four programmes</i>. Overseas Development Institute.</li>
+  //         <li>Le Matin. (2013). Entretien avec Mohamed Alj, DG d’Al Omrane Meknès.</li>
+  //         <li>Le Tellier, J., & Guérin, I. (2009). Participation, accompagnement social et microcrédit logement. <i>Revue d’Économie Régionale & Urbaine</i>.</li>
+  //         <li>Mechkouri et al. (2011). <i>Évaluation des politiques publiques en matière de résorption de l’habitat insalubre : le cas de Meknès</i>. Université Moulay Ismaïl / ONDH.</li>
+  //         <li>Médias24. (2013, 2016). Coverage of the Meknes landfill.</li>
+  //         <li>OECD. (2025). <i>National Urban Policy Review of Morocco</i>. OECD Publishing.</li>
+  //         <li>Service Topographique du Maroc. (c. 1918). <i>Meknès</i> [Plan, ca. 1:30,000]. Bibliothèque nationale de France, GeD-7428.</li>
+  //         <li>Prost, H. (1915). <i>Aménagement de la ville de Meknès : plan d’aménagement</i> [Plan]. Fonds Henri Prost, HP-DES-020-01-01. FranceArchives.</li>
+  //         <li>Royaume du Maroc. (2011). <i>Constitution</i>, Article 31.</li>
+  //         <li>TelQuel. (2026, October 21). Bidonvilles : le gouvernement vise une éradication définitive à l’horizon 2030.</li>
+  //         <li>Toutain. (2012). <i>La résorption des bidonvilles de Karyan Thomas et Douar Skouila</i>. GRET.</li>
+  //         <li>US Army Map Service. (1942). <i>Plan de Meknès</i> [Map, 1:10,000]. G.S.G.S. 4241. Princeton University Library.</li>
+  //         <li>UN-Habitat. (2011). <i>Évaluation du Programme national « Villes sans bidonvilles »</i>. UN-Habitat and Ministry of Housing.</li>
+  //         <li>UN Special Rapporteur on adequate housing. (2018). Report to the Human Rights Council.</li>
+  //         <li>Wikimapia. Douar Soussi, Ouislane.</li>
+  //         <li>Wislane News. (c. 2025). Residents of Diour Génie appeal to officials [Video]. YouTube.</li>
+  //         <li>Wislane News. (n.d.). Statements from victims of the fire at the Bordj Moulay Omar souika [Video]. YouTube.</li>
+  //         <li>World Bank. (2006). <i>Morocco: Poverty and Social Impact Analysis of the Villes Sans Bidonvilles Program</i>.</li>
+  //       </ol>
+  //     </div>`,
+  //   notes: `Not presented; for the web version.`
+  // },
 ];
 
 /* ---------- Web version: on-screen captions (read without a speaker) ---------- */
@@ -529,7 +531,7 @@ const SUMMARY_MAPS = [
   { center: [-6.3, 33.6], zoom: 5.6, color: true, show: [], context: 'country', legendOnly: ['vsb'],
     vsbCities: true, shade: false, dim: true, noSaiss: true },
   // 3 · before the case studies: the three places
-  { center: MEKNES, zoom: 12.0, bounds: [[-5.600, 33.862], [-5.470, 33.930]], color: false, show: ['bougraa', 'genie', 'el_bassatine', 'riad_ouislane', 'boustane', 'al_amal', 'nzala_raddaya'], legendOnly: ['informal', 'resettle'] },
+  { center: MEKNES, zoom: 12.0, bounds: [[-5.612, 33.815], [-5.452, 33.945]], color: false, show: ['nzala_raddaya', 'zoualeth_dkhissa', 'douar_soussi', 'douar_jbala', 'genie', 'bougraa', 'sidi_bouzekri', 'mjatte'], legendOnly: ['informal'] },
   // 4 · before Findings: the city line, and what sits past it
   { center: MEKNES, zoom: 12.0, bounds: [[-5.612, 33.815], [-5.452, 33.945]], color: false, show: ['nzala_raddaya', 'zoualeth_dkhissa', 'douar_soussi', 'mjatte'], perimeter: [2011], legendOnly: ['informal', 'perimeter'] },
 ];

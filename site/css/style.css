@@ -879,3 +879,18 @@ body.no-labels .ctx-label, body.no-labels .maplibregl-marker { display: none !im
   padding: 6px 12px; text-decoration: none; }
 .card .end-link:hover { background: #C8EA1F; color: #1C1D21; }
 .terms-link { font-style: italic; }
+
+/* photo captions and the railway colour in text */
+.card .rail-ink { color: #D67854; font-weight: 500; }
+.card.photo-card img { margin: 4px 0 8px; }
+.card.photo-card .photo-cap { font: 400 13px/1.45 var(--f-body); color: var(--muted, #A7AAB0); margin: 0; }
+
+/* image placeholder: shows a dashed box until the file exists */
+.card .ph-fig { margin: 4px 0 8px; }
+.card .ph-fig img { width: 100%; height: auto; display: block; }
+.card .ph-fig .ph-box { display: none; }
+.card .ph-fig.ph-empty .ph-box { display: flex; align-items: center; justify-content: center; aspect-ratio: 4 / 3;
+  border: 1px dashed #45474D; color: #A7AAB0; font: 400 13px var(--f-body); text-align: center; padding: 16px; }
+
+/* last slide: Next becomes Start over */
+body.on-last #next::before { content: none; }

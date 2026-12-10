@@ -511,45 +511,4 @@ Morocco's deadline is now 2030. If success is still counted in shacks demolished
   },
 
 
-  /* ---------------- 15. SOURCES ---------------- */
-  {
-    id: 'sources', chapter: 'References', tick: 9, type: 'full',
-    map: { center: MEKNES, zoom: 12, color: false, show: [] },
-    html: `
-      <div class="full refs-slide">
-        <h2>References</h2>
-        <ol class="refs">
-          <li>Agudal, J. (2025). Ethnographie des pratiques de vulnérabilisation dans les bidonvilles au Maroc. <i>Espace populations sociétés</i>.</li>
-          <li>Al Omrane. (2011, July). <i>Habitat Info</i>, 1.</li>
-          <li>Aujourd’hui le Maroc. (2004–2013). Articles on Villes Sans Bidonvilles in Meknes.</li>
-          <li>Ben Tahami, H. (c. 2021). <span lang="ar">نزالة الرداية بمكناس… تهميش وعزلة</span>. <i>Assabah</i>.</li>
-          <li>Benkirane. <i>Bidonville et recasement</i>. Cited in Aujourd’hui le Maroc, “Lexique de la misère.”</li>
-          <li>CODI. Baan Mankong Collective Housing Program. Community Organizations Development Institute, Thailand.</li>
-          <li>De Roquevaire, R. de F. (1908). <i>Maroc</i> [Map]. Henry Barrère.</li>
-          <li>Esri. World Imagery and World Imagery Wayback.</li>
-          <li>Fes News. (2025). Article on illegal construction in Meknes.</li>
-          <li>Franchi, J. (1959). Urbanisation d’un bidonville : Bordj Moulay Omar (Meknès). <i>Bulletin économique et social du Maroc</i>.</li>
-          <li>Global Energy Monitor. LafargeHolcim Meknès cement plant.</li>
-          <li>Google Earth. Historical imagery, 2004–2026.</li>
-          <li>Hanchane & El Khazzan. Région Fès-Meknès [Book chapter].</li>
-          <li>Larousse. Bidonville. In <i>Dictionnaire de français</i>.</li>
-          <li>Lucci, P., Bhatkal, T., & Khan, A. (2016). <i>What works in improving the living conditions of slum dwellers: A review of the evidence across four programmes</i>. Overseas Development Institute.</li>
-          <li>Le Matin. (2013). Entretien avec Mohamed Alj, DG d’Al Omrane Meknès.</li>
-          <li>Le Tellier, J., & Guérin, I. (2009). Participation, accompagnement social et microcrédit logement. <i>Revue d’Économie Régionale & Urbaine</i>.</li>
-          <li>Mechkouri et al. (2011). <i>Évaluation des politiques publiques en matière de résorption de l’habitat insalubre : le cas de Meknès</i>. Université Moulay Ismaïl / ONDH.</li>
-          <li>Médias24. (2013, 2016). Coverage of the Meknes landfill.</li>
-          <li>OECD. (2025). <i>National Urban Policy Review of Morocco</i>. OECD Publishing.</li>
-          <li>Prost, H. (1915). <i>Aménagement de la ville de Meknès : plan d’aménagement</i> [Plan]. Fonds Henri Prost, HP-DES-020-01-01. FranceArchives.</li>
-          <li>Royaume du Maroc. (2011). <i>Constitution</i>, Article 31.</li>
-          <li>TelQuel. (2026, October 21). Bidonvilles : le gouvernement vise une éradication définitive à l’horizon 2030.</li>
-          <li>Toutain. (2012). <i>La résorption des bidonvilles de Karyan Thomas et Douar Skouila</i>. GRET.</li>
-          <li>UN-Habitat. (2011). <i>Évaluation du Programme national « Villes sans bidonvilles »</i>. UN-Habitat and Ministry of Housing.</li>
-          <li>UN Special Rapporteur on adequate housing. (2018). Report to the Human Rights Council.</li>
-          <li>Wikimapia. Douar Soussi, Ouislane.</li>
-          <li>Wislane News. (c. 2025). Residents of Diour Génie appeal to officials [Video]. YouTube.</li>
-          <li>World Bank. (2006). <i>Morocco: Poverty and Social Impact Analysis of the Villes Sans Bidonvilles Program</i>.</li>
-        </ol>
-      </div>`,
-    notes: `Not presented; for the web version.`
-  },
-];
+
