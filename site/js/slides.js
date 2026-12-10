@@ -60,7 +60,14 @@ const SLIDES = [
     id: 'morocco', chapter: 'Meknes in context', tick: 8, type: 'map',
     map: { center: [-6.3, 33.6], zoom: 6.1, color: true, show: [], context: 'country', legend: false, shade: false },
     html: `
-      <div class="card cap-only"><h2>Meknes</h2></div>`,
+      <div class="card photo-card">
+        <h2>Meknes</h2>
+        <figure class="ph-fig">
+          <img src="img/meknes_photo.jpg" alt="Meknes" onerror="if(!this.dataset.t){this.dataset.t=1;this.src='img/meknes_photo.png'}else{this.parentNode.classList.add('ph-empty');this.remove()}">
+          <div class="ph-box">Photo to come: Meknes</div>
+        </figure>
+        <p class="photo-cap">Caption to come.</p>
+      </div>`,
     notes: `0:20. Meknes sits in north-central Morocco, about two hours inland from the capital, Rabat. It is Morocco's sixth-largest city, with just over 563,000 residents [verify: HCP 2024 census]. It lies on the Saïss plain, one of the country's most fertile farming regions, with rich, if increasingly strained, groundwater.`
   },
 
@@ -72,8 +79,8 @@ const SLIDES = [
       { yrs: '1672–1727', short: '1672', name: 'Imperial capital', text: 'Sultan Moulay Ismail makes Meknes his capital. In 1908, the city still looks as he left it: the walled medina, the palace and the Agdal reservoir, all west of the river ravine.',
         map: { historic: '1912', center: [-5.5535, 33.8905], zoom: 13.1, color: false }, label: '1908', src: 'De Roquevaire, 1908' },
       { yrs: '1912–1956', short: '1912', name: 'French Protectorate', text: 'Henri Prost’s plan lays out a European “ville projetée” on the plateau across the ravine, with military land as a buffer. The city’s divide, and its unequal services, start here.',
-        map: { historic: '1918', center: [-5.5535, 33.8905], zoom: 13.1, color: false }, label: '1918', src: 'Service Topographique du Maroc, Plan de Meknès, c. 1918, after Henri Prost' },
-      { yrs: '1930s–1950s', short: '1930s', name: 'The first bidonvilles', text: 'Rural migrants settle at the city’s edges. In 1935, the city moves scattered shacks to one site beside the railway, Bordj Moulay Omar.',
+        map: { historic: '1918', center: [-5.5535, 33.8905], zoom: 13.1, color: false, context: true }, label: '1918', src: 'Service Topographique du Maroc, Plan de Meknès, c. 1918, after Henri Prost' },
+      { yrs: '1930s–1950s', short: '1930s', name: 'The first bidonvilles', text: 'Rural migrants settle at the city’s edges. In 1935, the city moves scattered shacks to one site beside the railway, Borj Moulay Omar.',
         map: { historic: '1942', center: [-5.5535, 33.8905], zoom: 13.1, color: false }, label: '1942', src: 'US Army Map Service, Plan de Meknès, 1942' },
       { yrs: '1956–1970s', short: '1956', name: 'Independence', text: 'Europeans leave, the elite move into the ville nouvelle, and Hassan II’s state polices working-class neighborhoods.',
         map: { center: [-5.5535, 33.8905], zoom: 13.1, color: false }, pending: 'CORONA satellite photo (1960s)' },
@@ -97,13 +104,6 @@ const SLIDES = [
   },
 
   /* ---------------- 2. MEKNES IN CONTEXT ---------------- */
-  {
-    id: 'context', chapter: 'Returning to informality', tick: 2, type: 'map',
-    map: { center: [-5.5480, 33.8843], zoom: 13.15, color: false, show: [], context: true, legend: false },
-    html: `
-      <div class="card cap-only"><h2>A divided city</h2></div>`,
-    notes: `0:15 (optional). You can still see that split today: the medina and imperial city on one side of the ravine, the ville nouvelle and military quarter on the other.`
-  },
 
   /* ---------------- 3a2. BMO FROM THE AIR (geolocated) ---------------- */
   {
@@ -114,7 +114,7 @@ const SLIDES = [
         <p class="kicker"><span class="era">1935 \u2013 1959</span></p>
         <h2>Out of sight</h2>
         <p class="cap">In 1935, the city moved its scattered shacks to one site beside the railway, just out of sight of the European city. In the 1980s, it upgraded them in place.</p>
-        <img src="img/franchi_1959_bmo_aerial.jpg" style="max-height:min(230px,28vh);width:auto;max-width:100%;display:block;margin:0 auto" alt="Oblique aerial photograph of Bordj Moulay Omar, late 1950s">
+        <img src="img/franchi_1959_bmo_aerial.jpg" style="max-height:min(230px,28vh);width:auto;max-width:100%;display:block;margin:0 auto" alt="Oblique aerial photograph of Borj Moulay Omar, late 1950s">
         <p class="photo-cap">Borj Moulay Omar from the air, c. 1959, looking northeast. The <span class="rail-ink">railway</span> curves around its western and northern edges.</p>
         <p class="src">Photo: Franchi, J. (1959). Urbanisation d\u2019un bidonville : Bordj Moulay Omar (Mekn\u00e8s). <i>Bulletin \u00e9conomique et social du Maroc</i>. Geolocated by the author by matching the railway curve; camera position approximate.</p>
       </div>`,
@@ -182,7 +182,7 @@ const SLIDES = [
   /* ---------------- 4. WHAT VSB IS (bullets left, charts over the map) ---------------- */
   {
     id: 'vsb', chapter: 'The program', tick: 6, type: 'map',
-    map: { center: [-5.54, 33.885], zoom: 12.4, color: false, show: [], legend: false, dim: true, noLabels: true },
+    map: { center: [-6.3, 33.6], zoom: 5.6, color: true, show: [], legend: false, dim: true, noLabels: true, instant: true },
     html: `
       <div class="card">
         <h2>Villes Sans Bidonvilles</h2>
@@ -218,7 +218,7 @@ VSB had three methods: upgrading a bidonville in place, moving families onto ser
   /* ---------------- 6. WHO DECIDED, WHO PAID (bullets left, charts over the map) ---------------- */
   {
     id: 'money', chapter: 'The program', tick: 6, type: 'map',
-    map: { center: [-5.54, 33.885], zoom: 12.4, color: false, show: [], legend: false, dim: true, noLabels: true },
+    map: { center: [-6.3, 33.6], zoom: 5.6, color: true, show: [], legend: false, dim: true, noLabels: true, instant: true },
     html: `
       <div class="card">
         <h2>Who decided, and who paid</h2>
@@ -268,7 +268,7 @@ That share was the hardest part. To be relocated, families had to demolish their
   /* ---------------- 6b. VSB IN MEKNES ---------------- */
   {
     id: 'meknes', chapter: 'VSB in Meknes', tick: 6, type: 'map',
-    map: { center: [-5.566, 33.889], zoom: 12.15, bounds: [[-5.61, 33.842], [-5.452, 33.945]], color: false, show: ['el_bassatine', 'al_amal', 'riad_ouislane', 'boustane', 'attanmia', 'amine', 'annaim', 'riad_zitoune', 'riad_toulal', 'alem_6'], legendOnly: ['resettle', 'core'] },
+    map: { center: [-5.566, 33.889], zoom: 12.15, bounds: [[-5.61, 33.842], [-5.452, 33.945]], instant: true, color: false, show: ['el_bassatine', 'al_amal', 'riad_ouislane', 'boustane', 'attanmia', 'amine', 'annaim', 'riad_zitoune', 'riad_toulal', 'alem_6'], legendOnly: ['resettle', 'core'] },
     html: `
       <div class="card promise-card meknes-card">
         <p class="kicker"><span class="era">2004 – 2013</span></p>
@@ -390,26 +390,7 @@ But look inside El Bassatine. More family members had to go to work, families cu
 Drag the slider. Before VSB, about 100 herding families lived here. By around 2021, there were more than 1,000 households. Some were families who sold their VSB plots and rebuilt here. Because the land in Dkhissa is collective, tribal right-holders informally sold plots to outsiders, which made it easy to settle here. Others came because of how VSB decided who qualified. Only households counted in a census got a number, a namra, that entitled them to a plot. So once the program was announced, new families moved into bidonvilles hoping to be on the next list. That's part of why the target kept growing. As people arrived, the price of a shack here rose from 500 to 10,000 dirhams. Residents have been counted again and again, more recently with drones and a national household registry, but never rehoused.`
   },
 
-  /* ---------------- 11. THE LINE ---------------- */
-  {
-    id: 'line', chapter: 'Findings', tick: 8, type: 'map',
-    map: { center: MEKNES, zoom: 12.0, bounds: [[-5.612, 33.815], [-5.452, 33.945]], color: false, show: 'all', perimeter: [2011], hazards: true },
-    html: `
-      <div class="card">
-        <h2>Slum-free depends on where you draw the line</h2>
-        <ul class="pts">
-          <li>Nzala Raddaya sits just outside it, in a rural commune.</li>
-          <li>Today, bidonvilles are more common in the rural communes around Meknes than in the city.</li>
-        </ul>
-        <p class="concl-thesis">VSB didn’t eliminate informality. It pushed it past the city’s edge, and carried it into the new neighborhoods that were supposed to replace it.</p>
-        <p class="src">Mechkouri et al. 2011; Hanchane & El Khazzan.</p>
-      </div>`,
-    notes: `1:00. Back to color. That brings us back to the line. VSB was an urban program, so it only counted bidonvilles inside the urban perimeter, the official boundary of the city. Morocco is divided into urban and rural communes, which are separate municipalities with their own councils and budgets. Nzala Raddaya sits just outside the perimeter, in the rural commune of Dkhissa, so it never counted against Meknes's target. Today, bidonvilles are more common in the rural communes around Meknes than in the city itself.
-
-So whether Meknes is slum-free depends on where you draw the line. VSB didn't eliminate informality. It pushed it past the city's edge, and carried it into the new neighborhoods that were supposed to replace it.`
-  },
-
-  /* ---------------- 3a+. BORDJ MOULAY OMAR TODAY (video) ---------------- */
+  /* ---------------- 3a+. BORJ MOULAY OMAR TODAY (video) ---------------- */
   {
     id: 'bmo_fire', chapter: 'Findings', tick: 8, type: 'map',
     map: { center: [-5.5345, 33.906], zoom: 14.2, color: false, show: ['borj_moulay_omar'], legend: false, dim: true },
@@ -429,13 +410,33 @@ So whether Meknes is slum-free depends on where you draw the line. VSB didn't el
     },
     html: `
       <div class="card">
-        <h2>Bordj Moulay Omar, after the fire</h2>
+        <h2>Borj Moulay Omar, after the fire</h2>
+        <p class="cap">The state gathered the city’s shacks here in 1935 and upgraded them in place in the 1980s. Residents still say they are neglected.</p>
         <p>When fire swept through the neighborhood’s market, residents say firefighters were slow to arrive and officials left them on their own.</p>
-        <p>Upgrading brought roads, water and sewers in the 1980s. It didn’t bring lasting attention from the state.</p>
         <p class="src">Wislane News.</p>
       </div>`,
     notes: ``
   },
+
+  /* ---------------- 11. THE LINE ---------------- */
+  {
+    id: 'line', chapter: 'Findings', tick: 8, type: 'map',
+    map: { center: MEKNES, zoom: 12.0, bounds: [[-5.612, 33.815], [-5.452, 33.945]], color: false, show: 'all', perimeter: [2011], hazards: true },
+    html: `
+      <div class="card">
+        <h2>Slum-free depends on where you draw the line</h2>
+        <ul class="pts">
+          <li>Nzala Raddaya sits just outside it, in a rural commune.</li>
+          <li>Today, bidonvilles are more common in the rural communes around Meknes than in the city.</li>
+        </ul>
+        <p class="concl-thesis">VSB didn’t eliminate informality. It pushed it past the city’s edge, and carried it into the new neighborhoods that were supposed to replace it.</p>
+        <p class="src">Mechkouri et al. 2011; Hanchane & El Khazzan.</p>
+      </div>`,
+    notes: `1:00. Back to color. That brings us back to the line. VSB was an urban program, so it only counted bidonvilles inside the urban perimeter, the official boundary of the city. Morocco is divided into urban and rural communes, which are separate municipalities with their own councils and budgets. Nzala Raddaya sits just outside the perimeter, in the rural commune of Dkhissa, so it never counted against Meknes's target. Today, bidonvilles are more common in the rural communes around Meknes than in the city itself.
+
+So whether Meknes is slum-free depends on where you draw the line. VSB didn't eliminate informality. It pushed it past the city's edge, and carried it into the new neighborhoods that were supposed to replace it.`
+  },
+
 
   /* ---------------- 13. WHAT COULD CHANGE ---------------- */
   {
@@ -529,7 +530,7 @@ const SUMMARY_MAPS = [
     legendOnly: ['pre-marjane'] },
   // 2 · before VSB: national scale + 2004 contract locations
   { center: [-6.3, 33.6], zoom: 5.6, color: true, show: [], context: 'country', legendOnly: ['vsb'],
-    vsbCities: true, shade: false, dim: true, noSaiss: true },
+    vsbCities: true, shade: false, dim: true, noSaiss: true, instant: true },
   // 3 · before the case studies: the three places
   { center: MEKNES, zoom: 12.0, bounds: [[-5.612, 33.815], [-5.452, 33.945]], color: false, show: ['nzala_raddaya', 'zoualeth_dkhissa', 'douar_soussi', 'douar_jbala', 'genie', 'bougraa', 'sidi_bouzekri', 'mjatte'], legendOnly: ['informal'] },
   // 4 · before Findings: the city line, and what sits past it
@@ -540,7 +541,7 @@ const SUMMARY_MAPS = [
   ['marjane', 'By 1992, Meknes had 38 bidonvilles. The state promised to clear them all.'],
   ['vsb', 'In 2004, Morocco tried again to eliminate informality, this time on a national scale.'],
   ['bougraa', 'Meknes\u2019s target kept growing. Three places show why.'],
-  ['line', 'Informality didn\u2019t disappear. The state <span class="acc">reorganized</span> it.'],
+  ['bmo_fire', 'Informality didn\u2019t disappear. The state <span class="acc">reorganized</span> it.'],
 ].forEach(([before, text], k) => {
   const i = SLIDES.findIndex((s) => s.id === before);
   const next = SLIDES[i];

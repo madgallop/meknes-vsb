@@ -894,3 +894,7 @@ body.no-labels .ctx-label, body.no-labels .maplibregl-marker { display: none !im
 
 /* last slide: Next becomes Start over */
 body.on-last #next::before { content: none; }
+
+/* georeference shortcut: local / ?dev only */
+#georef-corner { display: none; }
+body.dev #georef-corner { display: block; }

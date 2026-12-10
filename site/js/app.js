@@ -5,7 +5,9 @@
   'use strict';
 
   // Trial layout: ?layout=split puts the text in a fixed panel on the left and the map on the right.
-  if (new URLSearchParams(location.search).get('layout') === 'split') document.body.classList.add('split', 'dark-cards');
+  // Show working tools (georeference button) only when running locally or with ?dev
+if (['localhost', '127.0.0.1', ''].includes(location.hostname) || new URLSearchParams(location.search).has('dev')) document.body.classList.add('dev');
+if (new URLSearchParams(location.search).get('layout') === 'split') document.body.classList.add('split', 'dark-cards');
   const SPLIT = document.body.classList.contains('split');
 
   // Dim only the raster imagery, not the whole map container. A CSS filter on
@@ -754,7 +756,7 @@
     if (m.bounds) {
       const cEl = document.querySelector('#slide-' + s.id + ' .card');
       const card = (cEl && cEl.offsetWidth) || Math.min(400, window.innerWidth * 0.30);
-      map.fitBounds(m.bounds, { padding: Object.assign(SPLIT ? { left: 50, top: 50, right: 190, bottom: 50 } : { left: card + 48 + 50, top: 30, right: 150, bottom: 30 }, m.pad || {}), speed: 0.8, curve: 1.4, essential: true });
+      map.fitBounds(m.bounds, { padding: Object.assign(SPLIT ? { left: 50, top: 50, right: 190, bottom: 50 } : { left: card + 48 + 50, top: 30, right: 150, bottom: 30 }, m.pad || {}), speed: 0.8, curve: 1.4, essential: true, ...(m.instant ? { duration: 0, animate: false } : {}) });
     } else {
       if (m.instant) map.jumpTo({ center: m.center, zoom: m.zoom });
       else map.flyTo({ center: m.center, zoom: m.zoom, speed: 0.8, curve: 1.4, essential: true });
@@ -804,7 +806,7 @@
     const lm = document.getElementById('legend-military'); if (lm) lm.style.display = m.hazards ? '' : 'none';
     // context: true | 'city' | 'region' | 'country'
     // After the dual-city slide, keep the medina / ville nouvelle / river faintly visible on every map slide
-    const ctxIdx = SLIDES.findIndex((x) => x.id === 'context');
+    const ctxIdx = SLIDES.findIndex((x) => x.id === 'timeline');
     const faint = !m.context && ctxIdx >= 0 && SLIDES.indexOf(s) > ctxIdx;
     const ctx = m.context === true || faint ? 'city' : (m.context || null);
     map.setPaintProperty('ctx-river', 'line-opacity', faint ? 0.15 : 1);
