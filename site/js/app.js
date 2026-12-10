@@ -4,6 +4,10 @@
 (function () {
   'use strict';
 
+  // Trial layout: ?layout=split puts the text in a fixed panel on the left and the map on the right.
+  if (new URLSearchParams(location.search).get('layout') === 'split') document.body.classList.add('split', 'dark-cards');
+  const SPLIT = document.body.classList.contains('split');
+
   const COLORS = {
     informal: '#B6DB00',
     resettle: '#6338EE',
@@ -116,9 +120,59 @@
     el.className = 'slide slide-' + s.type;
     el.id = 'slide-' + s.id;
     el.innerHTML = s.html + (s.compare ? compareHTML(s.compare) : '');
+    if (s.timeline) {
+      el.innerHTML = `
+      <div class="card tl-card">
+        <div class="tl-scroll">
+          <p class="kicker">How Meknes got here</p>
+          <h2>A brief history of a divided city</h2>
+          <p class="cap">Scroll through Meknes’s history. Each period brings up a map of the city at the time.</p>
+          ${s.timeline.map((e, k) => `
+          <section class="tl-era" data-k="${k}">
+            <p class="tl-yrs">${e.yrs}</p>
+            <h3 class="tl-name">${e.name}</h3>
+            <p>${e.text}</p>
+            ${e.map.historic ? `<label class="hist-control">${e.label} <input type="range" class="hist-op" data-map="${e.map.historic}" min="0" max="100" value="0"> Today</label><p class="src">${e.src}</p>` : ''}
+            ${e.pending ? `<p class="tl-pending-note">Map to come: ${e.pending}</p>` : ''}
+          </section>`).join('')}
+          <div class="tl-end"></div>
+        </div>
+        <div class="tl-periods">${s.timeline.map((e, k) => `<button data-k="${k}"><i></i><span>${e.short || e.yrs}</span></button>`).join('')}</div>
+      </div>
+      <div class="tl-maplabel"></div>`;
+    }
+    if (s.video) {
+      const v = s.video;
+      el.insertAdjacentHTML('beforeend', `
+      <figure class="vid">
+        <div class="vid-frame">
+          <video src="${v.src}" poster="${v.poster || ''}" loop playsinline preload="none"></video>
+          <button class="vid-sound" type="button" aria-label="Turn sound off">Sound on</button>
+          <div class="vid-sub" aria-live="off"></div>
+        </div>
+        <figcaption>${v.credit || ''}</figcaption>
+      </figure>`);
+    }
+    if (s.cap) {
+      const cap = `<p class="cap">${s.cap}</p>`;
+      const h2 = el.querySelector('.card h2, .full h2');
+      const capCard = el.querySelector('.card.caption');
+      if (h2) h2.insertAdjacentHTML('afterend', cap);
+      else if (capCard) capCard.querySelector('.kicker').insertAdjacentHTML('afterend', cap);
+      else el.insertAdjacentHTML('beforeend', `<div class="card cap-card">${cap}</div>`);
+    }
     stage.appendChild(el);
     if (s.compare) {
       wireCompare(el, s.compare);
+    }
+    if (s.timeline) wireTimeline(el, s);
+    if (s.video) {
+      const vid = el.querySelector('video'), sub = el.querySelector('.vid-sub');
+      vid.addEventListener('timeupdate', () => {
+        const t = vid.currentTime, c = s.video.cues.find((q) => t >= q[0] && t < q[1]);
+        const txt = c ? c[2] : '';
+        if (sub.dataset.t !== txt) { sub.dataset.t = txt; sub.innerHTML = txt ? `<span>${txt}</span>` : ''; }
+      });
     }
   });
 
@@ -133,6 +187,50 @@
         <input type="range" min="0" max="100" value="50" aria-label="Compare ${c.l} and ${c.r}">
       </div>`;
   }
+
+  // Vertical timeline: the era nearest the top of the panel decides which map is shown.
+  function wireTimeline(el, s) {
+    const sc = el.querySelector('.tl-scroll'), eras = [...el.querySelectorAll('.tl-era')];
+    const btns = [...el.querySelectorAll('.tl-periods button')], lab = el.querySelector('.tl-maplabel');
+    s._era = -1;
+    s.setEra = (k, force) => {
+      if (k === s._era && !force) return;
+      s._era = k;
+      eras.forEach((x, j) => x.classList.toggle('on', j === k));
+      btns.forEach((b, j) => { b.classList.toggle('on', j === k); b.classList.toggle('past', j < k); });
+      const e = s.timeline[k];
+      lab.innerHTML = e.pending ? `<span>${e.yrs}</span>Map to come: ${e.pending}` : (e.label ? `<span>${e.label}</span>` : '');
+      lab.classList.toggle('pending', !!e.pending);
+      el.classList.toggle('tl-pending', !!e.pending);
+      if (el.classList.contains('active')) document.body.classList.toggle('dim', !!e.pending);
+      if (el.classList.contains('active')) applyMap({ id: s.id, map: Object.assign({}, s.map, e.map) });
+    };
+    const pick = () => {
+      const top = sc.getBoundingClientRect().top + sc.clientHeight * 0.35;
+      let k = 0;
+      eras.forEach((x, j) => { if (x.getBoundingClientRect().top <= top) k = j; });
+      s.setEra(k);
+    };
+    sc.addEventListener('scroll', () => requestAnimationFrame(pick), { passive: true });
+    btns.forEach((b) => b.addEventListener('click', () => {
+      const x = eras[+b.dataset.k];
+      sc.scrollTo({ top: x.offsetTop - eras[0].offsetTop + (+b.dataset.k ? 40 : 0), behavior: 'smooth' });
+    }));
+    sc.addEventListener('keydown', (e) => { if (['ArrowUp', 'ArrowDown'].includes(e.key)) e.stopPropagation(); });
+  }
+
+  function setSoundBtn(v) {
+    const b = v.parentElement.querySelector('.vid-sound'); if (!b) return;
+    b.textContent = v.muted ? 'Sound off' : 'Sound on';
+    b.classList.toggle('off', v.muted);
+    b.setAttribute('aria-label', v.muted ? 'Turn sound on' : 'Turn sound off');
+  }
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest('.vid-sound'); if (!b) return;
+    const v = b.parentElement.querySelector('video');
+    v.muted = !v.muted; window.__muted = v.muted; if (v.paused) v.play().catch(() => {});
+    setSoundBtn(v);
+  });
 
   function wireCompare(el, c) {
     const box = el.querySelector('.compare');
@@ -342,12 +440,23 @@
     document.getElementById('nav-count').textContent =
       (TICKS[s.tick] ? TICKS[s.tick] + '  ·  ' : '') + String(current + 1).padStart(2, '0') + ' / ' + String(SLIDES.length).padStart(2, '0');
     document.body.classList.toggle('dim', !!(s.map && s.map.dim));
+    document.body.classList.toggle('on-refs', s.id === 'sources');
+    document.querySelectorAll('.slide video').forEach((v) => {
+      if (v.closest('.slide').classList.contains('active')) {
+        v.preload = 'auto'; v.currentTime = 0; v.muted = !!window.__muted;
+        const p = v.play();
+        // Browsers can refuse sound before the reader has clicked anything: fall back to muted, with the button to turn sound on.
+        if (p) p.catch(() => { v.muted = true; v.play().catch(() => {}); }).finally(() => setSoundBtn(v));
+        setSoundBtn(v);
+      } else v.pause();
+    });
     [...ticksEl.children].forEach((t, k) => t.classList.toggle('past', k <= s.tick));
     document.getElementById('legend').classList.toggle('hidden', s.type !== 'map' || (s.map && s.map.legend === false && s.map.context !== true));
     document.body.classList.toggle('shade-off', s.map && s.map.shade === false);
     document.getElementById('notes-body').textContent = s.notes || '';
     try { history.replaceState(null, '', '#' + (current + 1)); } catch (e) { /* file:// in some browsers */ }
     applyMap(s);
+    if (s.timeline) s.setEra(Math.max(0, s._era), true);
   }
 
   document.getElementById('prev').addEventListener('click', () => go(current - 1));
@@ -567,7 +676,7 @@
     if (m.bounds) {
       const cEl = document.querySelector('#slide-' + s.id + ' .card');
       const card = (cEl && cEl.offsetWidth) || Math.min(400, window.innerWidth * 0.30);
-      map.fitBounds(m.bounds, { padding: Object.assign({ left: card + 48 + 50, top: 30, right: 150, bottom: 30 }, m.pad || {}), speed: 0.8, curve: 1.4, essential: true });
+      map.fitBounds(m.bounds, { padding: Object.assign(SPLIT ? { left: 50, top: 50, right: 190, bottom: 50 } : { left: card + 48 + 50, top: 30, right: 150, bottom: 30 }, m.pad || {}), speed: 0.8, curve: 1.4, essential: true });
     } else {
       map.flyTo({ center: m.center, zoom: m.zoom, speed: 0.8, curve: 1.4, essential: true });
     }

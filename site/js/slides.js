@@ -19,20 +19,22 @@ const ERAS = [
   { yrs: '1912–1956',      name: 'French Protectorate',                          line: 'The Protectorate builds a dual city that separates European and Moroccan populations.' },
   { yrs: '1956–1970s',     name: 'Decolonization and urbanisme sécuritaire',     line: 'Europeans leave, the elite move into the ville nouvelle, and Hassan II’s state polices working-class neighborhoods.' },
   { yrs: '1980s–1990s',    name: 'Neoliberal reform and UNESCO',                 line: 'Morocco adopts structural adjustment in 1983, and UNESCO lists the historic city in 1996.' },
-  { yrs: '2000–today',     name: 'Villes Sans Bidonvilles',                      line: 'Morocco launches a national program to clear its bidonvilles, the focus of this presentation.' },
+  { yrs: '2000–today',     name: 'Villes Sans Bidonvilles',                      line: 'Morocco launches a national program to clear its bidonvilles, the focus of this story.' },
   { yrs: 'Looking ahead',  name: 'Mega events and fragmentation',                line: 'Morocco prepares for the 2030 World Cup amid fragmented governance, a growing population and water stress.' },
 ];
 function eraHTML(k) {
+  const ks = Array.isArray(k) ? k : [k];
+  const last = Math.max(...ks);
   return `
       <div class="full era-slide bg-blue">
-        <p class="kicker">Executive summary</p>
+        <p class="kicker">How Meknes got here</p>
         <h2>A brief timeline of urban change in Meknes</h2>
         <div class="eras">${ERAS.map((e, i) => `
-          <div class="era${i === k ? ' on' : ''}${i < k ? ' past' : ''}${i === 4 ? ' vsb' : ''}">
+          <div class="era${ks.includes(i) ? ' on' : ''}${i < Math.min(...ks) ? ' past' : ''}${i === 4 ? ' vsb' : ''}">
             <span class="yrs">${e.yrs}</span><b>${e.name}</b>
           </div>`).join('')}
         </div>
-        <p class="era-line">${ERAS[k].line}</p>
+        <div class="era-lines${ks.length > 1 ? ' multi' : ''}">${ks.map((i) => `<p class="era-line"><span class="yrs">${ERAS[i].yrs}</span> ${ERAS[i].line}</p>`).join('')}</div>
       </div>`;
 }
 
@@ -46,8 +48,9 @@ const SLIDES = [
       <div class="title-block">
         <p class="kicker">Meknes, Morocco · 2004–2026</p>
         <h1>Declared<br>Slum-Free?</h1>
-        <p class="sub">In 2004, Meknes was predicted to become Morocco's first city without slums. Twenty-two years later, that promise remains unfulfilled. What happened instead?</p>
-        <p class="byline">Madeleine Gallop · International Planning · Columbia GSAPP</p>
+        <p class="sub">In 2004, a national newspaper predicted Meknes would be Morocco's first city without bidonvilles. Twenty-two years later, it still hasn't been declared slum-free.</p>
+        <p class="sub">This interactive map documents the city's informality site by site, combining satellite imagery, historic maps, and media reports.</p>
+        <p class="byline">Madeleine Gallop · Columbia GSAPP</p>
       </div>`,
     notes: `0:30. Open on the color image. "In 2004 the national press called Meknes the first Moroccan city on track to rid itself of slums." Pause on the question. Then the thesis: "VSB didn't eliminate informality. It pushed it past the city's edge, and carried it into the new neighborhoods that were supposed to replace it."`
   },
@@ -56,82 +59,41 @@ const SLIDES = [
   {
     id: 'morocco', chapter: 'Meknes in context', tick: 8, type: 'map',
     map: { center: [-6.3, 33.6], zoom: 6.1, color: true, show: [], context: 'country', legend: false, shade: false },
-    html: ``,
+    html: `
+      <div class="card cap-only"><h2>Meknes</h2></div>`,
     notes: `0:20. Meknes sits in north-central Morocco, about two hours inland from the capital, Rabat. It is Morocco's sixth-largest city, with just over 563,000 residents [verify: HCP 2024 census]. It lies on the Saïss plain, one of the country's most fertile farming regions, with rich, if increasingly strained, groundwater.`
   },
 
-  /* ---------------- EXEC SUMMARY · ERA 1 ---------------- */
+  /* ---------------- TIMELINE (scroll; each era brings up its map) ---------------- */
   {
-    id: 'era1', chapter: 'Executive summary', tick: 0, type: 'full',
-    map: { center: MEKNES, zoom: 12, color: false, show: [] },
-    html: eraHTML(0),
-    notes: `0:20. Before getting into VSB, a quick recap of how Meknes has changed, from my last presentation. Meknes has been an agricultural center since the Almoravids founded it in the 11th century. Its precolonial golden age came under Sultan Moulay Ismail, who made it his imperial capital from 1672 to 1727.`
-  },
+    id: 'timeline', chapter: 'How Meknes got here', tick: 0, type: 'map',
+    map: { center: [-5.5565, 33.8905], zoom: 13.15, color: true, show: [], legend: false },
+    timeline: [
+      { yrs: '1672–1727', short: '1672', name: 'Imperial capital', text: 'Sultan Moulay Ismail makes Meknes his capital. In 1908, the city still looks as he left it: the walled medina, the palace and the Agdal reservoir, all west of the river ravine.',
+        map: { historic: '1912', center: [-5.5565, 33.8905], zoom: 13.15, color: true }, label: '1908', src: 'De Roquevaire, 1908' },
+      { yrs: '1912–1956', short: '1912', name: 'French Protectorate', text: 'The French lay out a European city on the plateau across the ravine, with a military quarter as a buffer. The city’s divide, and its unequal services, start here.',
+        map: { historic: 'prost', center: [-5.5565, 33.8905], zoom: 13.15, color: true }, label: '1915', src: 'Prost, 1915' },
+      { yrs: '1930s–1950s', short: '1930s', name: 'The first bidonvilles', text: 'Rural migrants settle at the city’s edges. In 1935, the city moves scattered shacks to one site beside the railway, Bordj Moulay Omar.',
+        map: { center: [-5.552, 33.895], zoom: 13.0, color: false }, pending: 'US Army Map Service city plan, 1:10,000 (1940s)' },
+      { yrs: '1956–1970s', short: '1956', name: 'Independence', text: 'Europeans leave, the elite move into the ville nouvelle, and Hassan II’s state polices working-class neighborhoods.',
+        map: { center: [-5.552, 33.895], zoom: 12.6, color: false }, pending: 'CORONA satellite photo (1960s)' },
+      { yrs: '1980s–1990s', short: '1980s', name: 'Structural adjustment', text: 'Morocco adopts structural adjustment in 1983. The city upgrades Bordj Moulay Omar and Sidi Baba in place, and UNESCO lists the historic city in 1996.',
+        map: { center: [-5.552, 33.895], zoom: 12.6, color: false }, pending: 'Topographic map or Hexagon satellite photo (1980s)' },
+      { yrs: '2004–today', short: '2004', name: 'Villes Sans Bidonvilles', text: 'Morocco launches a national program to clear its bidonvilles, the focus of this story.',
+        map: { center: [-5.54, 33.885], zoom: 12.3, color: false }, pending: 'Google Earth imagery (2004)' },
+      { yrs: 'Looking ahead', short: '2030', name: 'Mega-events', text: 'Morocco prepares for the 2030 World Cup amid fragmented governance, a growing population and water stress.',
+        map: { center: [-5.54, 33.885], zoom: 12.2, color: true }, label: 'Today' }
+    ],
+    html: '',
+    notes: `0:20. Before getting into VSB, a quick recap of how Meknes has changed, from my last presentation. Meknes has been an agricultural center since the Almoravids founded it in the 11th century. Its precolonial golden age came under Sultan Moulay Ismail, who made it his imperial capital from 1672 to 1727. The next major shift came with the French Protectorate in 1912.
 
-  /* ---------------- EXEC SUMMARY · ERA 2 ---------------- */
-  {
-    id: 'era2', chapter: 'Executive summary', tick: 1, type: 'full',
-    map: { center: MEKNES, zoom: 12, color: false, show: [] },
-    html: eraHTML(1),
-    notes: `0:05. The next major shift came with the French Protectorate in 1912.`
-  },
+0:25. This 1908 French map shows Meknes as Moulay Ismail left it: the walled medina, the imperial palace complex, and the Agdal gardens and reservoir, all on the west bank of the Bou Fekrane ravine. Across the river: olive groves and open land. (Drag the slider to fade to today.)
 
-  /* ---------------- 2c. MEKNES BEFORE THE PROTECTORATE ---------------- */
-  {
-    id: 'map1912', chapter: 'Executive summary', tick: 1, type: 'map',
-    map: { center: [-5.5565, 33.8905], zoom: 13.15, color: true, show: [], historic: '1912', histOpacity: 1, legend: false },
-    html: `
-      <div class="card caption">
-        <p class="kicker">Map of Meknès · 1908</p>
-        <label class="hist-control">1908 <input type="range" class="hist-op" data-map="1912" min="0" max="100" value="0"> Today</label>
-        <p class="src">De Roquevaire, R. de F. (1908). <i>Maroc</i> [Map]. Henry Barrère.</p>
-      </div>`,
-    notes: `0:25. This 1908 French map shows Meknes as Moulay Ismail left it: the walled medina, the imperial palace complex, and the Agdal gardens and reservoir, all on the west bank of the Bou Fekrane ravine. Across the river: olive groves and open land. (Drag the slider to fade to today.)`
-  },
+0:30. Henri Prost's 1915 plan lays out a new European city on the plateau east of the river, with a military quarter between it and the old city. The medina appears as a single hatched block, shaded as an indigenous quarter. The French used planning to separate Europeans and Moroccans, building deep inequalities in infrastructure, services and land into the city.
 
-  /* ---------------- 2d. THE PROTECTORATE PLAN ---------------- */
-  {
-    id: 'mapprost', chapter: 'Executive summary', tick: 1, type: 'map',
-    map: { center: [-5.5565, 33.8905], zoom: 13.15, color: true, show: [], historic: 'prost', histOpacity: 1, legend: false },
-    html: `
-      <div class="card caption">
-        <p class="kicker">Henri Prost, plan d’aménagement · 1915</p>
-        <label class="hist-control">Plan <input type="range" class="hist-op" data-map="prost" min="0" max="100" value="0"> Today</label>
-        <p class="src">Prost, H. (1915). <i>Aménagement de la ville de Meknès : plan d’aménagement</i> [Plan, 1:20,000, ink on tracing paper]. Fonds Henri Prost, HP-DES-020-01-01. FranceArchives.</p>
-      </div>`,
-    notes: `0:30. Henri Prost's 1915 plan lays out a new European city on the plateau east of the river, with a military quarter between it and the old city. The medina appears as a single hatched block, shaded as an indigenous quarter. The French used planning to separate Europeans and Moroccans, building deep inequalities in infrastructure, services and land into the city.`
-  },
+0:20. In the decade after independence in 1956, Europeans left and Meknes's elite moved into the ville nouvelle. Hassan II, who took the throne in 1961, adopted a policy of urbanisme sécuritaire, using planning largely to monitor working-class populations. After an economic crisis in the early 1980s, Morocco adopted an IMF and World Bank structural adjustment program and turned toward neoliberal urban policy. UNESCO listed the historic city in 1996, and the state redirected funding toward restoring the imperial city for tourism while neglecting the medina.
 
-  /* ---------------- EXEC SUMMARY · ERA 3 ---------------- */
-  {
-    id: 'era3', chapter: 'Executive summary', tick: 3, type: 'full',
-    map: { center: MEKNES, zoom: 12, color: false, show: [] },
-    html: eraHTML(2),
-    notes: `0:20. In the decade after independence in 1956, Europeans left and Meknes's elite moved into the ville nouvelle. Hassan II, who took the throne in 1961, adopted a policy of urbanisme sécuritaire, using planning largely to monitor working-class populations.`
-  },
-
-  /* ---------------- EXEC SUMMARY · ERA 4 ---------------- */
-  {
-    id: 'era4', chapter: 'Executive summary', tick: 4, type: 'full',
-    map: { center: MEKNES, zoom: 12, color: false, show: [] },
-    html: eraHTML(3),
-    notes: `0:20. After an economic crisis in the early 1980s, Morocco adopted an IMF and World Bank structural adjustment program and turned toward neoliberal urban policy. UNESCO listed the historic city in 1996, and the state redirected funding toward restoring the imperial city for tourism while neglecting the medina.`
-  },
-
-  /* ---------------- EXEC SUMMARY · ERA 5 ---------------- */
-  {
-    id: 'era5', chapter: 'Executive summary', tick: 6, type: 'full',
-    map: { center: MEKNES, zoom: 12, color: false, show: [] },
-    html: eraHTML(4),
-    notes: `0:05. This is the period I'll focus on in depth shortly.`
-  },
-
-  /* ---------------- EXEC SUMMARY · ERA 6 ---------------- */
-  {
-    id: 'era6', chapter: 'Executive summary', tick: 9, type: 'full',
-    map: { center: MEKNES, zoom: 12, color: false, show: [] },
-    html: eraHTML(5),
-    notes: `0:15. Looking ahead, Morocco is preparing to co-host the 2030 World Cup. Meknes will have to reckon with fragmented governance, a growing urban population, and increasing water scarcity.`
+0:05. This is the period I'll focus on in depth shortly. Looking ahead, Morocco is preparing to co-host the 2030 World Cup. Meknes will have to reckon with fragmented governance, a growing urban population, and increasing water scarcity.`
   },
 
   /* ---------------- TERMS (over the city) ---------------- */
@@ -154,7 +116,8 @@ const SLIDES = [
   {
     id: 'context', chapter: 'Returning to informality', tick: 2, type: 'map',
     map: { center: [-5.5480, 33.8843], zoom: 13.15, color: false, show: [], context: true, legend: false },
-    html: ``,
+    html: `
+      <div class="card cap-only"><h2>A divided city</h2></div>`,
     notes: `0:15 (optional). You can still see that split today: the medina and imperial city on one side of the ravine, the ville nouvelle and military quarter on the other.`
   },
 
@@ -165,8 +128,9 @@ const SLIDES = [
            cone: [[-5.5638, 33.8952], [-5.52382, 33.93796], [-5.52034, 33.93553], [-5.51708, 33.9329], [-5.51405, 33.93008], [-5.51126, 33.9271], [-5.50872, 33.92396], [-5.50646, 33.92068], [-5.50447, 33.91727], [-5.50277, 33.91376], [-5.50137, 33.91016], [-5.50027, 33.90648], [-5.49949, 33.90275], [-5.5638, 33.8952]], legendOnly: ['upgraded', 'railway'] },
     html: `
       <div class="card photo-card">
-        <img src="img/franchi_1959_bmo_aerial.jpg" alt="Oblique aerial photograph of Bordj Moulay Omar, late 1950s">
+        <img src="img/franchi_1959_bmo_aerial.jpg" style="max-height:min(250px,32vh);width:auto;max-width:100%;display:block;margin:0 auto" alt="Oblique aerial photograph of Bordj Moulay Omar, late 1950s">
         <p class="kicker">Bordj Moulay Omar from the air, circa 1959</p>
+        <p class="cap">In 1935, the city moved its scattered shacks to one site beside the railway, just out of sight of the European city. In the 1980s, it upgraded them in place.</p>
         <p>Looking northeast. The <span style="color:#B8461C;font-weight:500">railway</span> curves around the settlement\u2019s western and northern edges, the line that marked the edge of the city.</p>
         <p class="src">Photo: Franchi, J. (1959). Urbanisation d\u2019un bidonville : Bordj Moulay Omar (Mekn\u00e8s). <i>Bulletin \u00e9conomique et social du Maroc</i>. Geolocated by the author by matching the railway curve; camera position approximate.</p>
       </div>`,
@@ -218,134 +182,93 @@ const SLIDES = [
   {
     id: 'aftermarjane', chapter: 'Returning to informality', tick: 5, type: 'map',
     map: { center: [-5.548, 33.876], zoom: 12.85, color: false, show: ['marjane', 'bougraa', 'genie', 'douar_jbala'], legendOnly: ['resettle', 'informal', 'core'], solid: ['bougraa', 'genie', 'douar_jbala'], legendLabels: { informal: 'Bidonville, 1990s' } },
-    html: ``,
+    html: `
+      <div class="card cap-only"><h2>Along the river</h2></div>`,
     notes: `0:25. But Marjane reached only 19 of the 38 bidonvilles, and 29% of recipients sold their plots, many moving into other bidonvilles or the medina. Meanwhile, settlements like Bougrâa, Génie and Mazilla kept growing. By the early 2000s, Meknès had tried both upgrading in place and relocation, and each time informality shifted rather than disappeared. Villes Sans Bidonvilles, launched in 2004, would be the state's third attempt.`
   },
 
-  /* ---------------- 4. WHAT VSB IS + THREE METHODS ---------------- */
+  /* ---------------- 4. WHAT VSB IS (bullets left, charts over the map) ---------------- */
   {
-    id: 'vsb', chapter: 'The program', tick: 6, type: 'full',
-    map: { center: MEKNES, zoom: 12, color: false, show: [] },
+    id: 'vsb', chapter: 'The program', tick: 6, type: 'map',
+    map: { center: [-5.54, 33.885], zoom: 12.4, color: false, show: [], legend: false, dim: true },
     html: `
-      <div class="full vsb-slide money-slide vsb-intro">
+      <div class="card">
         <h2>Villes Sans Bidonvilles</h2>
-        <div class="grid">
-          <div class="col-6">
-            <ul class="pts">
-              <li>In July 2004, King Mohammed VI launches Villes Sans Bidonvilles to clear every bidonville in Morocco’s cities by 2010.</li>
-              <li>About a third of urban households live in substandard housing.</li>
-            </ul>
-            <p class="stat"><b>100,000</b> social housing units and serviced plots planned each year</p>
-            <ul class="pts">
-              <li>In the first year, the national count grows from 212,000 to 270,000 households.</li>
-            </ul>
-          </div>
-          <div class="col-6 methods-col">
-            <div class="strips">
-              <div class="strip-row"><span class="lbl">Planned, 2004</span>
-                <div class="strip"><span class="seg-up" style="width:32%">Upgrade 32%</span><span class="seg-plot" style="width:45%">Serviced plots 45%</span><span class="seg-apt" style="width:23%">Apartments 23%</span></div></div>
-              <div class="strip-row"><span class="lbl">By 2011</span>
-                <div class="strip"><span class="seg-plot" style="width:80%">Serviced plots, nearly 80%</span><span class="seg-other" style="width:20%">Other</span></div></div>
-            </div>
-            <div class="methods">
-              <p><i class="sw seg-up"></i><b>Upgrade in place.</b> The bidonville stays and gets roads, water and land titles.</p>
-              <p><i class="sw seg-plot"></i><b>Serviced plot.</b> Families move to a small plot and build their own homes.</p>
-              <p><i class="sw seg-apt"></i><b>Apartment.</b> Families move into a low-cost unit.</p>
-            </div>
-            <ul class="pts">
-              <li>Upgrading in place becomes rare. Across Morocco, VSB becomes a relocation program.</li>
-            </ul>
+        <ul class="pts">
+          <li>King Mohammed VI launches the program in July 2004.</li>
+          <li>About a third of urban households live in substandard housing.</li>
+          <li>In the first year, the national count grows from 212,000 to 270,000 households.</li>
+          <li>Upgrading in place becomes rare. Across Morocco, VSB becomes a relocation program.</li>
+        </ul>
+        <p class="src">World Bank 2006; UN-Habitat 2011; OECD 2025.</p>
+      </div>
+      <div class="money-charts vsb-charts">
+        <div class="mc-panel">
+          <p class="mc-stat"><b>100,000</b>social housing units and serviced plots planned each year</p>
+        </div>
+        <div class="mc-panel">
+          <p class="mc-title">Planned, 2004</p>
+          <div class="strip"><span class="seg-up" style="width:32%">Upgrade 32%</span><span class="seg-plot" style="width:45%">Serviced plots 45%</span><span class="seg-apt" style="width:23%">Apartments 23%</span></div>
+          <p class="mc-title" style="margin-top:20px">By 2011</p>
+          <div class="strip"><span class="seg-plot" style="width:80%">Serviced plots, nearly 80%</span><span class="seg-other" style="width:20%">Other</span></div>
+          <div class="mc-key">
+            <p><i class="sw seg-up"></i><b>Upgrade in place.</b> The bidonville stays and gets roads, water and land titles.</p>
+            <p><i class="sw seg-plot"></i><b>Serviced plot.</b> Families move to a small plot and build their own homes.</p>
+            <p><i class="sw seg-apt"></i><b>Apartment.</b> Families move into a low-cost unit.</p>
           </div>
         </div>
-        <p class="src">World Bank 2006; UN-Habitat 2011; OECD 2025.</p>
       </div>`,
     notes: `1:00. So in July 2004, King Mohammed VI launched Villes Sans Bidonvilles, or Cities Without Slums, to eliminate every bidonville in Morocco's cities by 2010. About a third of urban households lived in substandard housing, and the state planned to build 100,000 social housing units and serviced plots a year to replace it. Marjane had tried to clear one city. VSB was the first national program to work city by city. The program's scale kept growing. Nationally, the target grew from 212,000 to 270,000 households in the first year alone, and the program sped up clearance from about 5,000 dwellings a year to more than 25,000.
 
 VSB had three methods: upgrading a bidonville in place, moving families onto serviced plots to build their own homes, and moving them into low-cost apartments. The plan aimed for a balance, but by 2011, nearly 80% of operations were serviced plots, and upgrading in place was rare. Across Morocco, VSB became a relocation program, and that put much of the burden on families.`
   },
 
-  /* ---------------- 5. WHO RUNS IT ---------------- */
+  /* ---------------- 6. WHO DECIDED, WHO PAID (bullets left, charts over the map) ---------------- */
   {
-    id: 'actors', chapter: 'The program', tick: 6, type: 'full',
-    map: { center: MEKNES, zoom: 12, color: false, show: [] },
+    id: 'money', chapter: 'The program', tick: 6, type: 'map',
+    map: { center: [-5.54, 33.885], zoom: 12.4, color: false, show: [], legend: false, dim: true },
     html: `
-      <div class="full vsb-slide actors-slide">
-        <h2>Primary Actors</h2>
-        <div class="actors-legend">
-          <span><i style="border-color:#E6E7EA"></i>National government</span>
-          <span><i style="border-color:#8C6BFF"></i>Public developer</span>
-          <span><i style="border-color:#6F87FF"></i>Appointed Interior officials</span>
-          <span><i style="border-color:#B6DB00"></i>Residents</span>
-          <span><i style="border-color:#6B6E75;border-style:dashed"></i>Little or no role</span>
+      <div class="card">
+        <h2>Who decided, and who paid</h2>
+        <h3>Who decided</h3>
+        <ul class="pts">
+          <li>The Ministry of Housing designed the program. Al Omrane, a public developer, built about 85% of it.</li>
+          <li>Appointed officials decided who qualified and oversaw demolitions.</li>
+          <li>Elected councils and residents had little say.</li>
+        </ul>
+        <h3>Who paid</h3>
+        <ul class="pts">
+          <li>Families demolished their homes, paid for their plot and rented elsewhere while they built.</li>
+          <li>Two families shared each plot, and guaranteed loans went mostly to better-off borrowers.</li>
+          <li>Many couldn’t keep up, sold their plots and moved back into informal housing.</li>
+        </ul>
+        <p class="src">UN-Habitat 2011; Toutain 2012; Al Omrane 2011; Aujourd’hui le Maroc 2004; Le Tellier & Guérin 2009.</p>
+      </div>
+      <div class="money-charts">
+        <div class="mc-panel">
+          <p class="mc-title">Estimated cost of the program</p>
+          <p class="mc-stat"><b>7 → 25 billion DH</b>2004 → 2011 (about $0.8 → $3 billion)</p>
+          <div class="strip share"><span class="seg-state" style="width:40%">State 40%</span><span class="seg-fam" style="width:30%">Families 30%</span><span class="seg-sales" style="width:30%">Plot sales 30%</span></div>
         </div>
-        <div class="tree">
-          <div class="tree-row" style="--n:4">
-            <span class="tree-level">National</span>
-            <div class="tnode state"><b>Ministry of Housing</b><span>designs the program</span></div>
-            <div class="tnode builder"><b>Al Omrane</b><span>carries out about 85% of the program</span></div>
-            <div class="tnode state"><b>Prime Minister’s committee</b><span>tracks progress</span></div>
-            <div class="tnode weak"><b>International partners</b><span>World Bank, UN-Habitat, USAID</span></div>
-          </div>
-          <div class="tree-row" style="--n:2">
-            <span class="tree-level">Local</span>
-            <div class="tnode power"><b>Governors</b><span>manage operations; stop new bidonvilles from forming</span></div>
-            <div class="tnode power"><b>Caïds</b><span>decide who qualifies, hand out plots, oversee demolitions</span></div>
-          </div>
-          <div class="tree-row" style="--n:2">
-            <span class="tree-level">Sidelined</span>
-            <div class="tnode weak"><b>Elected city councils</b><span>sign the contracts, inherit the neighborhoods</span></div>
-            <div class="tnode weak"><b>Civil society, private sector</b><span>mostly absent</span></div>
-          </div>
-          <div class="tree-row" style="--n:1">
-            <span class="tree-level">Residents</span>
-            <div class="tnode people"><b>Bidonville households</b><span>demolish their homes, pay 30% of costs, build</span></div>
+        <div class="mc-panel money-slide">
+          <p class="mc-title">Monthly loan payments</p>
+          <div class="gap">
+            <div class="axis"></div>
+            <div class="band" style="left:25%;width:33.33%"></div>
+            <div class="loan" style="left:83.33%"></div>
+            <span class="tk" style="left:0">0</span><span class="tk" style="left:25%">300</span><span class="tk" style="left:58.33%">700</span><span class="tk" style="left:83.33%">1,000 DH</span>
+            <span class="cap fam" style="left:25%">What most families could repay ($35–80)</span>
+            <span class="cap ln" style="left:83.33%">Most state-guaranteed loans ($120+)</span>
           </div>
         </div>
-        <p class="src">UN-Habitat 2011; Toutain 2012; Al Omrane 2011; OECD 2025.</p>
       </div>`,
     notes: `1:00. At the national level, the Ministry of Housing designed VSB, and Al Omrane, a new public developer, carried out about 85% of it. A committee chaired by the Prime Minister tracked its progress, and international partners like the World Bank, UN-Habitat and USAID provided technical and financial support.
 
 Locally, VSB ran through the Interior Ministry, which appoints officials in every region, city and neighborhood. Governors managed operations and had to stop new bidonvilles from forming, which the Ministry of Housing monitored by satellite. Below them, caïds, the district-level Interior officials, decided who qualified, handed out plots and oversaw demolitions.
 
-Elected city councils signed the contracts but had no real role, even though they would have to manage the new neighborhoods. The private sector and civil society were mostly absent. And at the bottom are the families themselves. They had no say in the decisions, but they had to tear down their homes, pay part of the cost and build.`
-  },
+Elected city councils signed the contracts but had no real role, even though they would have to manage the new neighborhoods. The private sector and civil society were mostly absent. And at the bottom are the families themselves. They had no say in the decisions, but they had to tear down their homes, pay part of the cost and build.
 
-  /* ---------------- 6. WHO PAYS ---------------- */
-  {
-    id: 'money', chapter: 'The program', tick: 6, type: 'full',
-    map: { center: MEKNES, zoom: 12, color: false, show: [] },
-    html: `
-      <div class="full vsb-slide money-slide">
-        <h2>Financing</h2>
-        <div class="grid">
-          <div class="col-6">
-            <p class="stat"><b>7 → 25 billion DH</b> estimated cost, 2004 → 2011 (about $800 million → $3 billion)</p>
-            <div class="strip share"><span class="seg-state" style="width:40%">State 40%</span><span class="seg-fam" style="width:30%">Families 30%</span><span class="seg-sales" style="width:30%">Plot sales 30%</span></div>
-            <ul class="pts">
-              <li>The state’s share comes mostly from a cement tax, doubled in 2004.</li>
-              <li>Operators sell some plots in each project at market price and use the profit to lower prices for bidonville families.</li>
-              <li>To be relocated, families demolish their homes, pay for their plot in full, and rent elsewhere while they build.</li>
-            </ul>
-          </div>
-          <div class="col-6">
-            <h3>Monthly loan payments</h3>
-            <div class="gap">
-              <div class="axis"></div>
-              <div class="band" style="left:25%;width:33.33%"></div>
-              <div class="loan" style="left:83.33%"></div>
-              <span class="tk" style="left:0">0</span><span class="tk" style="left:25%">300</span><span class="tk" style="left:58.33%">700</span><span class="tk" style="left:83.33%">1,000 DH</span>
-              <span class="cap fam" style="left:25%">What most families could repay ($35–80)</span>
-              <span class="cap ln" style="left:83.33%">Most FOGARIM loans ($120+)</span>
-            </div>
-            <ul class="pts">
-              <li>The state guarantees bank loans for families with irregular incomes, but most payments are out of reach.</li>
-              <li>Many families sell their plots and move into other informal housing.</li>
-            </ul>
-          </div>
-        </div>
-        <p class="src">Aujourd’hui le Maroc 2004; UN-Habitat 2011; Le Tellier & Guérin 2009.</p>
-      </div>`,
-    notes: `1:00. VSB was very expensive. In 2004, the official estimate was 7 billion dirhams, about $800 million. By 2011, it had grown to 25 billion, about $3 billion. The state paid about 40%, mostly through a tax on cement that it doubled in 2004. Plot sales covered about 30%: operators sold some plots in each project at market price and used the profit to lower prices for bidonville families. Families paid the other 30%.
+1:00. VSB was very expensive. In 2004, the official estimate was 7 billion dirhams, about $800 million. By 2011, it had grown to 25 billion, about $3 billion. The state paid about 40%, mostly through a tax on cement that it doubled in 2004. Plot sales covered about 30%: operators sold some plots in each project at market price and used the profit to lower prices for bidonville families. Families paid the other 30%.
 
 That share was the hardest part. To be relocated, families had to demolish their homes, pay for their plot in full, and rent somewhere else while they got a permit and built. Many couldn't. Instead of shifting toward upgrading in place, as Meknes had done in Borj Moulay Omar in the 1980s, the state created FOGARIM, a fund that guaranteed bank loans for families with irregular incomes. But most of these loans required monthly payments over 1,000 dirhams, about $120, and most families could repay only 300 to 700, about $35 to $80. So many families sold their plots and moved into other informal housing.`
   },
@@ -369,7 +292,7 @@ That share was the hardest part. To be relocated, families had to demolish their
           <div class="step"><div class="yr">2011</div><div class="n">10,187</div><div class="d">households; city still not declared</div></div>
           <div class="step"><div class="yr">2013</div><div class="n">87%</div><div class="d">cleared, new slums forming</div></div>
         </div>
-        <p class="deadlines">Deadlines announced: <b>2006</b>, then “before next March,” then “soon” (2013). Meknes was never declared slum-free.</p>
+        <p class="deadlines">Deadlines announced: <b>2006</b>, then “before next March,” then “soon” (2013). Meknes was never declared slum-free. The national deadline is now 2030.</p>
         <p class="src">Mechkouri et al. 2011; UN-Habitat 2011, Annex 2; Agudal 2025; Aujourd’hui le Maroc; Le Matin 2013.</p>
       </div>`,
     notes: `1:20. So what did this look like in Meknes? The city signed its contract in 2004 and promised to clear its bidonvilles by 2006. Families here carried even more of the cost: 42.8%, compared with about 30% nationally. Three operators built the resettlement sites you see in purple: ERAC, the regional public developer, which Al Omrane later absorbed; Al Omrane; and ALEM, the army's housing agency, since several bidonvilles sat on military land. Almost all of these sites are at the edges of the city.
@@ -404,6 +327,32 @@ To see why, let's briefly look at three case studies.`
 But look inside El Bassatine. More family members had to go to work, families cut back on food, and loan repayments took up nearly a third of household budgets. A plot and a house cost one family about 95,000 to 155,000 dirhams. So even in the success story, families traded a shack for debt.`
   },
 
+  /* ---------------- 9b. GÉNIE TODAY (video) ---------------- */
+  {
+    id: 'genie_video', chapter: 'Inside the new neighborhoods', tick: 8, type: 'map',
+    map: { center: [-5.5046, 33.8846], zoom: 15, color: false, show: ['genie'], legend: false, dim: true },
+    video: {
+      src: 'media/genie.mp4', poster: 'media/genie.jpg',
+      credit: 'Video: Wislane News, c. 2025. Translation by the author.',
+      cues: [
+        [0.1, 1.7, 'Where will I go?'],
+        [1.7, 6.1, 'Where will I go to live? Where will I go?'],
+        [6.1, 8.8, 'I don’t even make 1,000 dirhams a month.'],
+        [8.8, 11.9, 'I can’t even earn 1,000 dirhams. Where will I go? They’ll make me share,'],
+        [11.9, 15.5, 'you and someone else. Two families on 80 square meters,'],
+        [15.5, 18.0, 'and wait until who knows when.']
+      ]
+    },
+    html: `
+      <div class="card">
+        <p class="kicker">Génie, c. 2025</p>
+        <h2>Still waiting in Génie</h2>
+        <p>Families still living in Génie say they have waited for plots since 2010. Now, they say, officials offer two households per plot and 9,000 dirhams to rent elsewhere while they wait.</p>
+        <p class="src">Wislane News, c. 2025.</p>
+      </div>`,
+    notes: ``
+  },
+
   /* ---------------- 9. CASE: OUISLANE ---------------- */
   {
     id: 'ouislane', chapter: 'Past the line', tick: 6, type: 'compare',
@@ -432,20 +381,21 @@ But look inside El Bassatine. More family members had to go to work, families cu
       <div class="card">
         <p class="kicker"><span class="era">2002 – today</span></p>
         <h2>Nzala Raddaya</h2>
-        <ul class="pts">
-          <li>Since 2002, household waste from Meknes goes to a <span class="hl-h">landfill</span> just outside the city.</li>
-        </ul>
         <p class="stat stat-inf"><b>~100 → 1,000+</b> households, before 2004 → c. 2021</p>
         <ul class="pts">
-          <li>Some families sell their VSB plots and rebuild here.</li>
-          <li>Others arrive hoping to be counted for a plot, and shack prices rise from 500 to 10,000 DH.</li>
-          <li>Residents are counted again and again, but never rehoused.</li>
+          <li>Some families sell their VSB plots and rebuild here. Others arrive hoping to be counted, and shack prices rise from 500 to 10,000 DH.</li>
+          <li>Residents are counted again and again, later by drone, but never rehoused.</li>
         </ul>
+        <div class="clip-mini">
+          <p class="clip-src">Assabah · c. 2021 · Translated by the author</p>
+          <p class="clip-ar" lang="ar" dir="rtl">«تهميش وعزلة»</p>
+          <p class="clip-en">“Marginalized and isolated”</p>
+        </div>
         <p class="src">Mechkouri et al. 2011; Agudal 2025; Assabah c.2021; Médias24 2013.</p>
       </div>`,
     notes: `1:10. Our third case is Nzala Raddaya, just outside the city's perimeter. Since 2002, household waste from Meknes has gone to a landfill here. By 2013, about 2 million tonnes had piled up, and the settlement sits about 200 meters downhill.
 
-Drag the slider. Before VSB, about 100 herding families lived here. By around 2021, there were more than 1,000 households. Some were families who sold their VSB plots and rebuilt here. Because the land in Dkhissa is collective, tribal right-holders informally sold plots to outsiders, which made it easy to settle here. Others came because of how VSB decided who qualified. Only households counted in a census got a number, a namra, that entitled them to a plot. So once the program was announced, new families moved into bidonvilles hoping to be on the next list. That's part of why the target kept growing. As people arrived, the price of a shack here rose from 500 to 10,000 dirhams. Residents have been counted again and again, but never rehoused.`
+Drag the slider. Before VSB, about 100 herding families lived here. By around 2021, there were more than 1,000 households. Some were families who sold their VSB plots and rebuilt here. Because the land in Dkhissa is collective, tribal right-holders informally sold plots to outsiders, which made it easy to settle here. Others came because of how VSB decided who qualified. Only households counted in a census got a number, a namra, that entitled them to a plot. So once the program was announced, new families moved into bidonvilles hoping to be on the next list. That's part of why the target kept growing. As people arrived, the price of a shack here rose from 500 to 10,000 dirhams. Residents have been counted again and again, more recently with drones and a national household registry, but never rehoused.`
   },
 
   /* ---------------- 11. THE LINE ---------------- */
@@ -469,47 +419,54 @@ Drag the slider. Before VSB, about 100 herding families lived here. By around 20
 So whether Meknes is slum-free depends on where you draw the line. VSB didn't eliminate informality. It pushed it past the city's edge, and carried it into the new neighborhoods that were supposed to replace it.`
   },
 
-  /* ---------------- 12. WHY ---------------- */
+  /* ---------------- 3a+. BORDJ MOULAY OMAR TODAY (video) ---------------- */
   {
-    id: 'why', chapter: 'Challenges', tick: 8, type: 'full',
-    map: { center: MEKNES, zoom: 12, color: false, show: [] },
+    id: 'bmo_fire', chapter: 'Findings', tick: 8, type: 'map',
+    map: { center: [-5.5345, 33.906], zoom: 14.2, color: false, show: ['borj_moulay_omar'], legend: false, dim: true },
+    video: {
+      src: 'media/bmo_fire.mp4', poster: 'media/bmo_fire.jpg',
+      credit: 'Video: Wislane News. Translation by the author.',
+      cues: [
+        [0.4, 4.5, 'Look at the state of these people. Look at them.'],
+        [4.5, 9.8, 'Give them their rights. Give them their places.'],
+        [11.0, 13.6, 'Their rights.'],
+        [14.3, 19.4, 'We’ve been here since 5:15 this morning, dying in this fire.'],
+        [19.4, 23.0, 'We kept calling the firefighters, and they wouldn’t come.'],
+        [23.0, 27.4, 'Not until the last moment, when people went to the station'],
+        [27.4, 32.1, 'screaming. Local officials, everyone, screaming.'],
+        [32.1, 34.5, 'Only then did the fire trucks come.']
+      ]
+    },
     html: `
-      <div class="full vsb-slide resp-slide">
-        <h2>Challenges and the state’s response</h2>
-        <table class="t resp">
-          <tr><th>Challenge</th><th>How the state responded</th><th>What happened</th></tr>
-          <tr><td>Families can’t afford their share</td><td>Loan guarantees through FOGARIM; two families per plot</td><td>Loans go to better-off borrowers; many families sell their plots</td></tr>
-          <tr><td>New families keep arriving, and the target grows</td><td>Repeated censuses, satellite monitoring, then drones and a national household registry</td><td>More surveillance, not more housing; Nzala Raddaya is counted again and again, never rehoused</td></tr>
-          <tr><td>No state land left inside the city</td><td>Sites on peripheral and tribal land; contract amended with new sites in 2013</td><td>Families move “far away,” some next to a cement plant</td></tr>
-          <tr><td>Deadlines missed</td><td>Deadline moved: 2006 in Meknes, 2010 nationally, now 2030</td><td>Meknes is still not declared slum-free</td></tr>
-          <tr><td>New informality past the perimeter</td><td>Officials look away</td><td>Bidonvilles grow in the rural communes around the city</td></tr>
-        </table>
-        <p class="src">Le Tellier & Guérin 2009; Mechkouri et al. 2011; UN-Habitat 2011; Le Matin 2013; Agudal 2025; TelQuel 2026.</p>
+      <div class="card">
+        <p class="kicker">Today</p>
+        <h2>Bordj Moulay Omar, after the fire</h2>
+        <p>When fire swept through the neighborhood’s market, residents say firefighters were slow to arrive and officials left them on their own.</p>
+        <p>Upgrading brought roads, water and sewers in the 1980s. It didn’t bring lasting attention from the state.</p>
+        <p class="src">Wislane News.</p>
       </div>`,
-    notes: `0:50. So why did informality persist, and how did the state respond? When families couldn't afford their share, the state guaranteed bank loans, but the loans went to better-off borrowers, and families sold their plots. When new families kept arriving to be counted, the state counted them again and again, and later added drones and a national household registry. That's more surveillance, not more housing. When it ran out of land in the city, it built on the periphery, far from jobs and, in Ouislane, next to a cement plant. When it missed deadlines, it moved them, most recently to 2030. And past the perimeter, officials looked away. Almost every response added control or moved the deadline. Very few gave families more security.`
+    notes: ``
   },
 
-
-  /* ---------------- 13. WHAT I'D DO DIFFERENTLY ---------------- */
+  /* ---------------- 13. WHAT COULD CHANGE ---------------- */
   {
-    id: 'different', chapter: 'What could change', tick: 9, type: 'full',
-    map: { center: MEKNES, zoom: 12, color: false, show: [] },
+    id: 'different', chapter: 'What could change', tick: 9, type: 'map',
+    map: { center: MEKNES, zoom: 12.0, bounds: [[-5.612, 33.815], [-5.452, 33.945]], color: false, show: 'all', perimeter: [2011] },
     html: `
-      <div class="full bg-lime vsb-slide">
+      <div class="card">
+        <p class="kicker">What could change</p>
         <h2>Housing as a right, not a debt</h2>
-        <ul class="pts recs">
-          <li><b>Upgrade in place, led by residents.</b> Fund community cooperatives directly to plan their own upgrades, as Thailand’s Baan Mankong program does.</li>
-          <li><b>Grants, not loans.</b> Fund the poorest families directly, with no demolish-first or pay-first rules.</li>
-          <li><b>Take housing off the market.</b> Use collective titles that can’t be resold, put public and military land toward housing, and tax vacant land.</li>
-          <li><b>Shift power to residents.</b> Elected councils and residents decide, not appointed officials, and success means families housed, not shacks demolished.</li>
+        <ul class="pts">
+          <li>Upgrade neighborhoods in place, with residents in charge, as Thailand’s Baan Mankong program does.</li>
+          <li>Fund the poorest families with grants, not debt.</li>
         </ul>
+        <p class="concl-thesis">Morocco’s new deadline is 2030. Unless it starts counting <span class="acc">families housed</span>, not shacks demolished, informality will keep moving past the line.</p>
         <p class="src">Morocco Constitution 2011, Art. 31; Baan Mankong (CODI, Thailand); Lucci et al. 2016; UN Special Rapporteur on adequate housing 2018.</p>
       </div>`,
     notes: `1:00. So what would I do differently? As a planner, I'd start from a different premise: housing is a right, not a debt. Morocco's own 2011 constitution recognizes a right to decent housing. First, I'd upgrade in place by default, and put residents in charge of it. Thailand's Baan Mankong program channels loans and grants directly to community cooperatives, which plan their own upgrades, and Borj Moulay Omar shows upgrading can work here too. Second, I'd fund the poorest families with grants, not loans, and drop the rule that families must demolish and pay before they get anything. Third, I'd stop treating these homes as assets to trade. Like in Baan Mankong, land could be held by a community cooperative, so families can't flip their plots and homes stay with the people they were built for. The state could also build on its own land inside the city, including the army's large holdings in Meknes, instead of on the periphery, and tax land that owners leave empty while they wait for prices to rise. And finally, I'd shift power from appointed officials to residents and elected councils.
 
 Morocco's deadline is now 2030. If success is still counted in shacks demolished and cities declared, informality will keep moving past the line. To get different results, Morocco has to start counting families housed. Thank you.`
   },
-
 
   /* ---------------- 15. SOURCES ---------------- */
   {
@@ -547,9 +504,42 @@ Morocco's deadline is now 2030. If success is still counted in shacks demolished
           <li>UN Special Rapporteur on adequate housing. (2018). Report to the Human Rights Council.</li>
           <li>Wikimapia. Douar Soussi, Ouislane.</li>
           <li>Wislane News. (c. 2025). Residents of Diour Génie appeal to officials [Video]. YouTube.</li>
+          <li>Wislane News. (n.d.). Statements from victims of the fire at the Bordj Moulay Omar souika [Video]. YouTube.</li>
           <li>World Bank. (2006). <i>Morocco: Poverty and Social Impact Analysis of the Villes Sans Bidonvilles Program</i>.</li>
         </ol>
       </div>`,
     notes: `Not presented; for the web version.`
   },
 ];
+
+/* ---------- Web version: on-screen captions (read without a speaker) ---------- */
+const CAPS = {
+  morocco: 'Meknes sits on the Sa\u00efss plain, one of Morocco\u2019s richest farming regions, about two hours inland from Rabat. Today it has about 560,000 residents.',
+  context: 'The French split the city in two: the medina and imperial city on one side of the ravine, the ville nouvelle and military quarter on the other. That split still shapes Meknes.',
+  marjane: 'Marjane moved bidonville families onto serviced plots on the southern edge of the city. It reached only half of the city\u2019s bidonvilles.',
+  aftermarjane: 'Meanwhile, bidonvilles like Bougr\u00e2a, G\u00e9nie and Douar Jbala kept growing along the river.',
+  vsb: 'Morocco promised to clear every bidonville in its cities by 2010. In practice, the program mostly moved families onto plots at the edge.',
+  meknes: 'Instead of shrinking, the count kept growing, and the deadline kept moving.',
+  bougraa: 'The program\u2019s success story. Families moved next door, to El Bassatine, but paid for their new homes with family loans, savings circles and extra work. Drag to compare.',
+  ouislane: 'With no state land left in the city, the program built on tribal land at the edge, where informal land sales were already common. Drag to compare.',
+  nzala: 'Just outside the city limit, below the landfill, a hamlet of about 100 families grew past 1,000 households. Drag to compare.',
+  line: 'VSB counted only bidonvilles inside the city\u2019s official boundary. Many families rebuilt just outside it.',
+};
+SLIDES.forEach((s) => { if (CAPS[s.id]) s.cap = CAPS[s.id]; });
+
+/* Summary cards at the turning points, over a dimmed map */
+[
+  ['marjane', 'By 1992, Meknes had 38 bidonvilles. The state promised to clear them all.'],
+  ['vsb', 'In 2004, Morocco tried again to eliminate informality, this time on a national scale.'],
+  ['bougraa', 'Meknes\u2019s target kept growing. Three places show why.'],
+  ['line', 'Informality didn\u2019t disappear. The state <span class="acc">reorganized</span> it.'],
+].forEach(([before, text], k) => {
+  const i = SLIDES.findIndex((s) => s.id === before);
+  const next = SLIDES[i];
+  SLIDES.splice(i, 0, {
+    id: 'summary' + (k + 1), chapter: next.chapter, tick: next.tick, type: 'map',
+    map: { center: MEKNES, zoom: 12.2, color: false, show: [], legend: false, dim: true },
+    html: `<div class="summary-card"><p>${text}</p></div>`,
+    notes: '',
+  });
+});
