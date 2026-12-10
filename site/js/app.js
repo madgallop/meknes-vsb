@@ -60,6 +60,7 @@
   const HISTORIC = {
     '1912':  { url: 'img/historic/meknes_1912.png',  coords: [[-5.577886, 33.912722], [-5.524736, 33.909169], [-5.517685, 33.859989], [-5.570835, 33.863544]] },
     'prost': { url: 'img/historic/meknes_prost.png', coords: [[-5.576456, 33.910777], [-5.522870, 33.912689], [-5.523007, 33.869683], [-5.576593, 33.867769]] },
+    '1942':  { url: 'img/historic/meknes_1942.jpg', coords: [[-5.58076, 33.912907], [-5.530802, 33.912957], [-5.530531, 33.859023], [-5.580489, 33.858973]] },
     'ge2026': { url: 'img/bougraa_ge_2026.jpg', gray: true, coords: [[-5.520916, 33.892213], [-5.491307, 33.892188], [-5.491326, 33.876815], [-5.520935, 33.87684]] },
   };
   const contextMarkers = [];
@@ -239,7 +240,8 @@
     const range = box.querySelector('input');
     const set = (v) => { after.style.clipPath = `inset(0 0 0 ${v}%)`; handle.style.left = v + '%'; };
     range.addEventListener('input', () => set(range.value));
-    range.addEventListener('keydown', (e) => e.stopPropagation());
+    range.tabIndex = -1;
+    range.addEventListener('keydown', (e) => e.preventDefault());  // sliders are mouse/touch only; arrow keys still change slides
     set(50);
     if (c.corners) { box.classList.add('geo'); GEO.push({ box, c }); }
     if (c.alts) {
@@ -441,6 +443,7 @@
       (TICKS[s.tick] ? TICKS[s.tick] + '  ·  ' : '') + String(current + 1).padStart(2, '0') + ' / ' + String(SLIDES.length).padStart(2, '0');
     document.body.classList.toggle('dim', !!(s.map && s.map.dim));
     document.body.classList.toggle('on-refs', s.id === 'sources');
+    document.body.classList.toggle('no-labels', !!(s.map && s.map.noLabels));
     document.querySelectorAll('.slide video').forEach((v) => {
       if (v.closest('.slide').classList.contains('active')) {
         v.preload = 'auto'; v.currentTime = 0; v.muted = !!window.__muted;
@@ -688,7 +691,7 @@
       map.setLayoutProperty('hist-' + k, 'visibility', on ? 'visible' : 'none');
       if (on) map.setPaintProperty('hist-' + k, 'raster-opacity', m.histOpacity ?? 1);
     });
-    document.querySelectorAll('.hist-op').forEach((el) => { el.value = Math.round((1 - (m.histOpacity ?? 1)) * 100); });
+    document.querySelectorAll('.hist-op').forEach((el) => { el.value = Math.round((1 - (m.histOpacity ?? 1)) * 100); el.style.setProperty('--p', el.value + '%'); });
 
     const show = m.show === 'all' ? null : (m.show || []);
     const idFilter = show ? ['in', ['get', 'id'], ['literal', show]] : null;
@@ -761,8 +764,10 @@
   document.addEventListener('input', (e) => {
     if (!e.target.classList.contains('hist-op') || !map) return;
     map.setPaintProperty('hist-' + e.target.dataset.map, 'raster-opacity', 1 - e.target.value / 100);
+    e.target.style.setProperty('--p', e.target.value + '%');
   });
-  document.addEventListener('keydown', (e) => { if (e.target.classList && e.target.classList.contains('hist-op')) e.stopPropagation(); }, true);
+  document.addEventListener('keydown', (e) => { if (e.target.classList && e.target.classList.contains('hist-op')) e.preventDefault(); }, true);
+  document.addEventListener('pointerup', (e) => { if (e.target.matches && e.target.matches('input[type=range]')) e.target.blur(); });
 
   window.addEventListener('hashchange', () => {
     const n = parseInt(location.hash.replace('#', ''), 10);

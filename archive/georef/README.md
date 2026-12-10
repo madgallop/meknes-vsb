@@ -31,3 +31,8 @@ Crop of original (px): x 18–438, y 18–470.
 | 5 | 430, 184 | Railway line, east edge (N–S control only) | -5.52395 | 33.89699 | 14 m |
 
 Corners (TL, TR, BR, BL): [-5.576456, 33.910777], [-5.522870, 33.912689], [-5.523007, 33.869683], [-5.576593, 33.867769]
+
+## 1942 US Army Map Service, Plan de Meknès (G.S.G.S. 4241), 1:10,000
+Source: Princeton University Library, https://arks.princeton.edu/ark:/88435/x346d568b (public, downloadable).
+Control: graticule lines in grads (lon west of Paris, lat), traced automatically; affine fit, residual ~1 m.
+Datum: map is on Merchich / Clarke 1880. Shifted +149 m E, -342 m N to match Esri imagery, checked on the Agdal reservoir and Jardin des Sultans walls (~10 m).

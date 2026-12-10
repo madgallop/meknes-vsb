@@ -74,7 +74,7 @@ const SLIDES = [
       { yrs: '1912–1956', short: '1912', name: 'French Protectorate', text: 'The French lay out a European city on the plateau across the ravine, with a military quarter as a buffer. The city’s divide, and its unequal services, start here.',
         map: { historic: 'prost', center: [-5.5565, 33.8905], zoom: 13.15, color: true }, label: '1915', src: 'Prost, 1915' },
       { yrs: '1930s–1950s', short: '1930s', name: 'The first bidonvilles', text: 'Rural migrants settle at the city’s edges. In 1935, the city moves scattered shacks to one site beside the railway, Bordj Moulay Omar.',
-        map: { center: [-5.552, 33.895], zoom: 13.0, color: false }, pending: 'US Army Map Service city plan, 1:10,000 (1940s)' },
+        map: { historic: '1942', center: [-5.5575, 33.889], zoom: 13.3, color: true }, label: '1942', src: 'US Army Map Service, Plan de Meknès, 1942' },
       { yrs: '1956–1970s', short: '1956', name: 'Independence', text: 'Europeans leave, the elite move into the ville nouvelle, and Hassan II’s state polices working-class neighborhoods.',
         map: { center: [-5.552, 33.895], zoom: 12.6, color: false }, pending: 'CORONA satellite photo (1960s)' },
       { yrs: '1980s–1990s', short: '1980s', name: 'Structural adjustment', text: 'Morocco adopts structural adjustment in 1983. The city upgrades Bordj Moulay Omar and Sidi Baba in place, and UNESCO lists the historic city in 1996.',
@@ -190,7 +190,7 @@ const SLIDES = [
   /* ---------------- 4. WHAT VSB IS (bullets left, charts over the map) ---------------- */
   {
     id: 'vsb', chapter: 'The program', tick: 6, type: 'map',
-    map: { center: [-5.54, 33.885], zoom: 12.4, color: false, show: [], legend: false, dim: true },
+    map: { center: [-5.54, 33.885], zoom: 12.4, color: false, show: [], legend: false, dim: true, noLabels: true },
     html: `
       <div class="card">
         <h2>Villes Sans Bidonvilles</h2>
@@ -226,7 +226,7 @@ VSB had three methods: upgrading a bidonville in place, moving families onto ser
   /* ---------------- 6. WHO DECIDED, WHO PAID (bullets left, charts over the map) ---------------- */
   {
     id: 'money', chapter: 'The program', tick: 6, type: 'map',
-    map: { center: [-5.54, 33.885], zoom: 12.4, color: false, show: [], legend: false, dim: true },
+    map: { center: [-5.54, 33.885], zoom: 12.4, color: false, show: [], legend: false, dim: true, noLabels: true },
     html: `
       <div class="card">
         <h2>Who decided, and who paid</h2>
@@ -500,6 +500,7 @@ Morocco's deadline is now 2030. If success is still counted in shacks demolished
           <li>Royaume du Maroc. (2011). <i>Constitution</i>, Article 31.</li>
           <li>TelQuel. (2026, October 21). Bidonvilles : le gouvernement vise une éradication définitive à l’horizon 2030.</li>
           <li>Toutain. (2012). <i>La résorption des bidonvilles de Karyan Thomas et Douar Skouila</i>. GRET.</li>
+          <li>US Army Map Service. (1942). <i>Plan de Meknès</i> [Map, 1:10,000]. G.S.G.S. 4241. Princeton University Library.</li>
           <li>UN-Habitat. (2011). <i>Évaluation du Programme national « Villes sans bidonvilles »</i>. UN-Habitat and Ministry of Housing.</li>
           <li>UN Special Rapporteur on adequate housing. (2018). Report to the Human Rights Council.</li>
           <li>Wikimapia. Douar Soussi, Ouislane.</li>
