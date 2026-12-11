@@ -41,7 +41,7 @@ const SLIDES = [
   /* ---------------- 0. TITLE ---------------- */
   {
     id: 'title', chapter: 'Introduction', tick: 8, type: 'title',
-    map: { center: MEKNES, zoom: 12.2, color: true, show: [], shade: false },
+    map: { center: MEKNES, zoom: 12.2, color: false, show: [], shade: false },
     html: `
       <div class="title-shade"></div>
       <div class="title-block">
@@ -52,7 +52,7 @@ const SLIDES = [
         <p class="terms-link-row"><button class="terms-link" type="button">A note on terminology</button></p>
         <p class="byline">Madeleine Gallop · Columbia GSAPP</p>
       </div>`,
-    notes: `0:30. Open on the color image. "In 2004 the national press called Meknes the first Moroccan city on track to rid itself of slums." Pause on the question. Then the thesis: "VSB didn't eliminate informality. It pushed it past the city's edge, and carried it into the new neighborhoods that were supposed to replace it."`
+    notes: `0:30. Open on the black-and-white image. "In 2004 the national press called Meknes the first Moroccan city on track to rid itself of slums." Pause on the question. Then the thesis: "VSB didn't eliminate informality. It pushed it past the city's edge, and carried it into the new neighborhoods that were supposed to replace it."`
   },
 
   /* ---------------- 1. WHERE IS MEKNES (country + Saïss) ---------------- */
@@ -63,7 +63,7 @@ const SLIDES = [
       <div class="card photo-card">
         <h2>Meknes</h2>
         <figure class="ph-fig">
-          <img src="img/meknes.png" alt="Bab Mansour gate, Meknes" onerror="this.parentNode.classList.add('ph-empty');this.remove()">
+          <img src="data/meknes.png" alt="Bab Mansour gate, Meknes" onerror="this.parentNode.classList.add('ph-empty');this.remove()">
           <div class="ph-box">Photo to come: Bab Mansour</div>
         </figure>
         <p class="photo-cap">Bab Mansour, the gate to Moulay Ismail’s imperial city.</p>
@@ -79,7 +79,7 @@ const SLIDES = [
       { yrs: '1672–1727', short: '1672', name: 'Imperial capital', text: 'Sultan Moulay Ismail makes Meknes his capital. In 1908, the city still looks as he left it: the walled medina, the palace and the Agdal reservoir, all west of the river ravine.',
         map: { historic: '1912', center: [-5.5535, 33.8905], zoom: 13.1, color: false }, label: '1908', src: 'De Roquevaire, 1908' },
       { yrs: '1912–1956', short: '1912', name: 'French Protectorate', text: 'Henri Prost’s plan lays out a European “ville projetée” on the plateau across the ravine, with military land as a buffer. The city’s divide, and its unequal services, start here.',
-        map: { historic: '1918', center: [-5.5535, 33.8905], zoom: 13.1, color: false, context: true }, label: '1918', src: 'Service Topographique du Maroc, Plan de Meknès, c. 1918, after Henri Prost' },
+        map: { historic: 'prost', center: [-5.5535, 33.8905], zoom: 13.1, color: false }, label: '1915', src: 'Henri Prost, Aménagement de la ville de Meknès : plan d’aménagement, 1915. Fonds Henri Prost, FranceArchives.' },
       { yrs: '1930s–1950s', short: '1930s', name: 'The first bidonvilles', text: 'Rural migrants settle at the city’s edges. In 1935, the city moves scattered shacks to one site beside the railway, Borj Moulay Omar.',
         map: { historic: '1942', center: [-5.5535, 33.8905], zoom: 13.1, color: false }, label: '1942', src: 'US Army Map Service, Plan de Meknès, 1942' },
       { yrs: '1956–1970s', short: '1956', name: 'Independence', text: 'Europeans leave, the elite move into the ville nouvelle, and Hassan II’s state polices working-class neighborhoods.',
@@ -290,7 +290,7 @@ That share was the hardest part. To be relocated, families had to demolish their
 
 Meknes's target kept growing too. The contract identified 5,302 households in 2004. A year later, after a recount and the addition of bidonvilles on military land, the number became 7,110. By 2011, it had reached 10,187. By 2013, officials said 87% of bidonville shacks had been cleared, but new ones were already forming. The deadline moved from 2006, to "before next March," to "soon." Meknes has never been declared slum-free.
 
-To see why, let's briefly look at three case studies.`
+To see how the program produced informality, let's briefly look at three case studies.`
   },
 
 
@@ -303,19 +303,20 @@ To see why, let's briefly look at three case studies.`
       <div class="card">
         <p class="kicker"><span class="era">2004 – today</span></p>
         <h2>Bougrâa and Génie</h2>
+        <p class="cap">Families moved into formal homes, then struggled with loan payments. By 2013, new bidonvilles were forming in Bougrâa again.</p>
         <ul class="pts">
           <li>ALEM moves families from Bougrâa and Génie, two bidonvilles on military land, to <span class="hl-p">El Bassatine</span> next door.</li>
           <li>Bougrâa is cleared. Génie is never fully cleared.</li>
         </ul>
         <p class="stat"><b>95,000–155,000 DH</b> for one family’s plot and house (about $11,000–18,000)</p>
         <ul class="pts">
-          <li>To keep up with loan payments, more family members go to work and families cut back on food.</li>
+          <li>To keep up, more family members go to work and families cut back on food.</li>
         </ul>
-        <p class="src">Mechkouri et al. 2011; Aujourd’hui le Maroc; Wislane News 2025.</p>
+        <p class="src">Mechkouri et al. 2011; Aujourd’hui le Maroc; Wislane News 2025; Agudal 2025.</p>
       </div>`,
     notes: `0:50. Drag the slider. Our first case is the program's success story. Bougrâa and Génie were two bidonvilles on military land, with about 1,700 households between them. ALEM moved families next door, to El Bassatine. Bougrâa's last shack came down with the wali and the housing minister there to watch. Génie was never fully cleared, and a 2025 video suggests people still live there.
 
-But look inside El Bassatine. More family members had to go to work, families cut back on food, and loan repayments took up nearly a third of household budgets. A plot and a house cost one family about 95,000 to 155,000 dirhams. So even in the success story, families traded a shack for debt.`
+But look inside El Bassatine. More family members had to go to work, families cut back on food, and loan repayments took up nearly a third of household budgets. A plot and a house cost one family about 95,000 to 155,000 dirhams. So even in the success story, families traded a shack for debt, and by 2013 new bidonvilles were forming in Bougrâa again.`
   },
 
   /* ---------------- 9b. GÉNIE TODAY (video) ---------------- */
@@ -353,14 +354,15 @@ But look inside El Bassatine. More family members had to go to work, families cu
       <div class="card">
         <p class="kicker"><span class="era">2004 – today</span></p>
         <h2>Ouislane</h2>
+        <p class="cap">The state relied on informal processes. It bought tribal land at the edge of the city, outside the formal land market, then built resettlement sites, one beside a cement plant.</p>
         <ul class="pts">
-          <li>With no state land left in the city, ERAC builds <span class="hl-p">Riad Ouislane</span>, <span class="hl-p">Boustane</span> and <span class="hl-p">Al Amal</span> on tribal land at the edge.</li>
-          <li>Al Amal sits less than 100 m from a <span class="hl-h">cement plant</span>.</li>
+          <li>With no state land left in the city, ERAC builds <span class="hl-p">Riad Ouislane</span>, <span class="hl-p">Boustane</span> and <span class="hl-p">Al Amal</span> at the edge.</li>
+          <li>Al Amal sits less than 100 m from a <span class="hl-h">cement plant</span>. By UN-Habitat’s slum definition, housing this close to heavy industry could count as slum housing.</li>
           <li><span class="hl">Douar Soussi</span>, an informal neighborhood, grows up nearby.</li>
         </ul>
-        <p class="src">Mechkouri et al. 2011; Agudal 2025; Global Energy Monitor; Wikimapia.</p>
+        <p class="src">Mechkouri et al. 2011; Agudal 2025; Global Energy Monitor; Wikimapia; UN-Habitat slum household definition.</p>
       </div>`,
-    notes: `0:45. Our second case is Ouislane, a separate commune northeast of the city. By the mid-2000s there was no state land left inside Meknes, so ERAC bought tribal land here. In Morocco, much rural land is collective land, held by tribal communities under the oversight of the Interior Ministry, and the state can acquire it cheaply. Collective land like this was the largest source of land for VSB in Meknes, about a third of the total. ERAC built Riad Ouislane, Boustane and Al Amal on it. Al Amal sits less than 100 meters from a cement plant. And nearby, a new informal neighborhood, Douar Soussi, grew up. By 2013, new bidonvilles were forming in Ouislane. The program built the formal city and the informal one side by side.`
+    notes: `0:45. Our second case is Ouislane, a separate commune northeast of the city. Here, the state itself relied on informal processes. By the mid-2000s there was no state land left inside Meknes, so ERAC bought tribal land here. In Morocco, much rural land is collective land, held by tribal communities under the oversight of the Interior Ministry, and the state can acquire it cheaply, outside the formal land market. Collective land like this was the largest source of land for VSB in Meknes, about a third of the total. ERAC built Riad Ouislane, Boustane and Al Amal on it. Al Amal sits less than 100 meters from a cement plant. By UN-Habitat's definition of a slum household, housing near heavy industrial pollution counts as hazardous, so Al Amal could count as slum housing by that measure, even though the state built it to replace slums. And nearby, a new informal neighborhood, Douar Soussi, grew up. By 2013, new bidonvilles were forming in Ouislane. The program built the formal city and the informal one side by side.`
   },
 
   /* ---------------- 10. CASE: NZALA RADDAYA ---------------- */
@@ -372,9 +374,10 @@ But look inside El Bassatine. More family members had to go to work, families cu
       <div class="card">
         <p class="kicker"><span class="era">2002 – today</span></p>
         <h2>Nzala Raddaya</h2>
+        <p class="cap">The rules of the program rewarded informality. Being counted in an informal neighborhood meant a claim to a new plot, so families moved in before each census.</p>
         <p class="stat stat-inf"><b>~100 → 1,000+</b> households, before 2004 → c. 2021</p>
         <ul class="pts">
-          <li>Some families sell their VSB plots and rebuild here. Others arrive hoping to be counted, and shack prices rise from 500 to 10,000 DH.</li>
+          <li>Some families sell their VSB plots and rebuild here. Others arrive, and shack prices rise from 500 to 10,000 DH.</li>
           <li>Residents are counted again and again, later by drone, but never rehoused.</li>
         </ul>
         <div class="clip-mini">
@@ -386,10 +389,30 @@ But look inside El Bassatine. More family members had to go to work, families cu
       </div>`,
     notes: `1:10. Our third case is Nzala Raddaya, just outside the city's perimeter. Since 2002, household waste from Meknes has gone to a landfill here. By 2013, about 2 million tonnes had piled up, and the settlement sits about 200 meters downhill.
 
-Drag the slider. Before VSB, about 100 herding families lived here. By around 2021, there were more than 1,000 households. Some were families who sold their VSB plots and rebuilt here. Because the land in Dkhissa is collective, tribal right-holders informally sold plots to outsiders, which made it easy to settle here. Others came because of how VSB decided who qualified. Only households counted in a census got a number, a namra, that entitled them to a plot. So once the program was announced, new families moved into bidonvilles hoping to be on the next list. That's part of why the target kept growing. As people arrived, the price of a shack here rose from 500 to 10,000 dirhams. Residents have been counted again and again, more recently with drones and a national household registry, but never rehoused.`
+Drag the slider. Before VSB, about 100 herding families lived here. By around 2021, there were more than 1,000 households. Some were families who sold their VSB plots and rebuilt here. Because the land in Dkhissa is collective, tribal right-holders informally sold plots to outsiders, which made it easy to settle here. Others came because of how VSB decided who qualified. Only households counted in a census got a number, a namra, that entitled them to a plot. So once the program was announced, new families moved into bidonvilles hoping to be on the next list. In other words, the rules of the program rewarded informality. That's part of why the target kept growing. As people arrived, the price of a shack here rose from 500 to 10,000 dirhams. Residents have been counted again and again, more recently with drones and a national household registry, but never rehoused.`
   },
 
-  /* ---------------- 3a+. BORJ MOULAY OMAR TODAY (video) ---------------- */
+  /* ---------------- 11. THE LINE ---------------- */
+  {
+    id: 'line', chapter: 'Findings', tick: 8, type: 'map',
+    map: { center: MEKNES, zoom: 12.0, bounds: [[-5.612, 33.815], [-5.452, 33.945]], color: false, show: 'all', perimeter: [2011], hazards: true },
+    html: `
+      <div class="card">
+        <h2>Slum-free depends on where you draw the line</h2>
+        <ul class="pts">
+          <li>Nzala Raddaya sits just outside it, in a rural commune.</li>
+          <li>Today, bidonvilles are more common in the rural communes around Meknes than in the city.</li>
+        </ul>
+        <p class="concl-thesis">VSB didn’t eliminate informality. It pushed it past the city’s edge, and carried it into the new neighborhoods that were supposed to replace it.</p>
+        <p class="src">Mechkouri et al. 2011; Hanchane & El Khazzan.</p>
+      </div>`,
+    notes: `1:00. That brings us back to the line. VSB was an urban program, so it only counted bidonvilles inside the urban perimeter, the official boundary of the city. Morocco is divided into urban and rural communes, which are separate municipalities with their own councils and budgets. Nzala Raddaya sits just outside the perimeter, in the rural commune of Dkhissa, so it never counted against Meknes's target. Today, bidonvilles are more common in the rural communes around Meknes than in the city itself.
+
+So whether Meknes is slum-free depends on where you draw the line. VSB didn't eliminate informality. It pushed it past the city's edge, and carried it into the new neighborhoods that were supposed to replace it.`
+  },
+
+
+  /* ---------------- 12. BORJ MOULAY OMAR TODAY (video) ---------------- */
   {
     id: 'bmo_fire', chapter: 'Findings', tick: 8, type: 'map',
     map: { center: [-5.5345, 33.906], zoom: 14.2, color: false, show: ['borj_moulay_omar'], legend: false, dim: true },
@@ -410,32 +433,12 @@ Drag the slider. Before VSB, about 100 herding families lived here. By around 20
     html: `
       <div class="card">
         <h2>Borj Moulay Omar, after the fire</h2>
-        <p class="cap">The state gathered the city’s shacks here in 1935 and upgraded them in place in the 1980s. Residents still say they are neglected.</p>
+        <p class="cap">The state gathered the city’s shacks here in 1935, then upgraded them in place, from the top down, in the 1980s. Residents still say they are neglected.</p>
         <p>When fire swept through the neighborhood’s market, residents say firefighters were slow to arrive and officials left them on their own.</p>
         <p class="src">Wislane News.</p>
       </div>`,
-    notes: ``
+    notes: `0:30. One last look at Borj Moulay Omar, where the city upgraded in place in the 1980s. That is the approach I'd start from, but the state did it from the top down. Decades later, residents still say they are neglected. When fire swept through the market, they say firefighters were slow to arrive and officials left them on their own. Upgrading in place isn't enough by itself. The difference is who is in charge.`
   },
-
-  /* ---------------- 11. THE LINE ---------------- */
-  {
-    id: 'line', chapter: 'Findings', tick: 8, type: 'map',
-    map: { center: MEKNES, zoom: 12.0, bounds: [[-5.612, 33.815], [-5.452, 33.945]], color: false, show: 'all', perimeter: [2011], hazards: true },
-    html: `
-      <div class="card">
-        <h2>Slum-free depends on where you draw the line</h2>
-        <ul class="pts">
-          <li>Nzala Raddaya sits just outside it, in a rural commune.</li>
-          <li>Today, bidonvilles are more common in the rural communes around Meknes than in the city.</li>
-        </ul>
-        <p class="concl-thesis">VSB didn’t eliminate informality. It pushed it past the city’s edge, and carried it into the new neighborhoods that were supposed to replace it.</p>
-        <p class="src">Mechkouri et al. 2011; Hanchane & El Khazzan.</p>
-      </div>`,
-    notes: `1:00. Back to color. That brings us back to the line. VSB was an urban program, so it only counted bidonvilles inside the urban perimeter, the official boundary of the city. Morocco is divided into urban and rural communes, which are separate municipalities with their own councils and budgets. Nzala Raddaya sits just outside the perimeter, in the rural commune of Dkhissa, so it never counted against Meknes's target. Today, bidonvilles are more common in the rural communes around Meknes than in the city itself.
-
-So whether Meknes is slum-free depends on where you draw the line. VSB didn't eliminate informality. It pushed it past the city's edge, and carried it into the new neighborhoods that were supposed to replace it.`
-  },
-
 
   /* ---------------- 13. WHAT COULD CHANGE ---------------- */
   {
@@ -452,7 +455,7 @@ So whether Meknes is slum-free depends on where you draw the line. VSB didn't el
         <p class="src">Morocco Constitution 2011, Art. 31; Baan Mankong (CODI, Thailand); Lucci et al. 2016; UN Special Rapporteur on adequate housing 2018.</p>
         <p class="end-links"><a class="end-link" href="methods.html" target="_blank" rel="noopener">How this was made</a><a class="end-link" href="references.html" target="_blank" rel="noopener">References</a></p>
       </div>`,
-    notes: `1:00. So what would I do differently? As a planner, I'd start from a different premise: housing is a right, not a debt. Morocco's own 2011 constitution recognizes a right to decent housing. First, I'd upgrade in place by default, and put residents in charge of it. Thailand's Baan Mankong program channels loans and grants directly to community cooperatives, which plan their own upgrades, and Borj Moulay Omar shows upgrading can work here too. Second, I'd fund the poorest families with grants, not loans, and drop the rule that families must demolish and pay before they get anything. Third, I'd stop treating these homes as assets to trade. Like in Baan Mankong, land could be held by a community cooperative, so families can't flip their plots and homes stay with the people they were built for. The state could also build on its own land inside the city, including the army's large holdings in Meknes, instead of on the periphery, and tax land that owners leave empty while they wait for prices to rise. And finally, I'd shift power from appointed officials to residents and elected councils.
+    notes: `1:00. So what would I do differently? As a planner, I'd start from a different premise: housing is a right, not a debt. Morocco's own 2011 constitution recognizes a right to decent housing. First, I'd upgrade in place by default, and put residents in charge of it. Thailand's Baan Mankong program channels loans and grants directly to community cooperatives, which plan their own upgrades, and Borj Moulay Omar shows upgrading in place is possible here. But the state did it from the top down, and residents there still say they are neglected. The difference is putting residents in charge. Second, I'd fund the poorest families with grants, not loans, and drop the rule that families must demolish and pay before they get anything. Third, I'd stop treating these homes as assets to trade. Like in Baan Mankong, land could be held by a community cooperative, so families can't flip their plots and homes stay with the people they were built for. The state could also build on its own land inside the city, including the army's large holdings in Meknes, instead of on the periphery, and tax land that owners leave empty while they wait for prices to rise. And finally, I'd shift power from appointed officials to residents and elected councils.
 
 Morocco's deadline is now 2030. If success is still counted in shacks demolished and cities declared, informality will keep moving past the line. To get different results, Morocco has to start counting families housed. Thank you.`
   },
@@ -539,8 +542,8 @@ const SUMMARY_MAPS = [
 [
   ['marjane', 'By 1992, Meknes had 38 bidonvilles. The state promised to clear them all.'],
   ['vsb', 'In 2004, Morocco tried again to eliminate informality, this time on a national scale.'],
-  ['bougraa', 'Meknes\u2019s target kept growing. Three places show why.'],
-  ['bmo_fire', 'Informality didn\u2019t disappear. The state <span class="acc">reorganized</span> it.'],
+  ['bougraa', 'Three places show how the program produced informality.'],
+  ['line', 'The state didn\u2019t eliminate informality. It <span class="acc">produced</span> it.'],
 ].forEach(([before, text], k) => {
   const i = SLIDES.findIndex((s) => s.id === before);
   const next = SLIDES[i];

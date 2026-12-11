@@ -1,0 +1,93 @@
+{
+  "maps": {
+    "1912": {
+      "label": "1912",
+      "url": "img/historic/meknes_1912.png",
+      "coords": [
+        [
+          -5.576196,
+          33.914535
+        ],
+        [
+          -5.52694,
+          33.909173
+        ],
+        [
+          -5.522241,
+          33.857789
+        ],
+        [
+          -5.571498,
+          33.863151
+        ]
+      ]
+    },
+    "1982": {
+      "label": "1982",
+      "url": "img/historic/meknes_1982.jpg",
+      "coords": [
+        [
+          -5.594111,
+          33.915852
+        ],
+        [
+          -5.496725,
+          33.915832
+        ],
+        [
+          -5.4969,
+          33.85492
+        ],
+        [
+          -5.594285,
+          33.854941
+        ]
+      ]
+    },
+    "pre_marjane": {
+      "label": "Pre-Marjane bidonvilles · historic map scan",
+      "url": "img/historic/bidonvilles_pre_marjane.png",
+      "coords": [
+        [
+          -5.625,
+          33.915
+        ],
+        [
+          -5.485,
+          33.915
+        ],
+        [
+          -5.485,
+          33.855
+        ],
+        [
+          -5.625,
+          33.855
+        ]
+      ],
+      "alignment_status": "Provisional starting placement only. Refine in tools/georef.html with at least four well-spread ground-control point pairs."
+    },
+    "prost": {
+      "label": "prost",
+      "url": "img/historic/meknes_prost.png",
+      "coords": [
+        [
+          -5.575213,
+          33.912144
+        ],
+        [
+          -5.526259,
+          33.912249
+        ],
+        [
+          -5.52569,
+          33.867867
+        ],
+        [
+          -5.574644,
+          33.867761
+        ]
+      ]
+    }
+  }
+}

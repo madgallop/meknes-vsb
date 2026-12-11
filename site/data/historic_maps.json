@@ -1,5 +1,49 @@
 {
   "maps": {
+    "1912": {
+      "label": "1912",
+      "url": "img/historic/meknes_1912.png",
+      "coords": [
+        [
+          -5.576196,
+          33.914535
+        ],
+        [
+          -5.52694,
+          33.909173
+        ],
+        [
+          -5.522241,
+          33.857789
+        ],
+        [
+          -5.571498,
+          33.863151
+        ]
+      ]
+    },
+    "1982": {
+      "label": "1982",
+      "url": "img/historic/meknes_1982.jpg",
+      "coords": [
+        [
+          -5.595316,
+          33.917107
+        ],
+        [
+          -5.494853,
+          33.913117
+        ],
+        [
+          -5.494483,
+          33.852032
+        ],
+        [
+          -5.594946,
+          33.856023
+        ]
+      ]
+    },
     "pre_marjane": {
       "label": "Pre-Marjane bidonvilles · historic map scan",
       "url": "img/historic/bidonvilles_pre_marjane.png",
