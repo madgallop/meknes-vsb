@@ -754,8 +754,8 @@ if (new URLSearchParams(location.search).get('layout') === 'split') document.bod
         paint: { 'circle-radius': 4.5, 'circle-color': '#DFFF55', 'circle-opacity': 0.4, 'circle-blur': 0.4 } });
       map.addLayer({ id: 'pre-marjane-points', type: 'circle', source: 'pre-marjane-sites',
         layout: { visibility: 'none' },
-        paint: { 'circle-radius': 2.6, 'circle-color': '#B6DB00', 'circle-opacity': 1,
-          'circle-stroke-color': '#F1FFAF', 'circle-stroke-width': 0.8 } });
+        paint: { 'circle-radius': 3.8, 'circle-color': '#C6F000', 'circle-opacity': 1,
+          'circle-stroke-color': '#14161C', 'circle-stroke-width': 1.3 } });
 
       // Labels as HTML markers (no font server needed)
       pointData.features.forEach((f) => {
@@ -837,10 +837,10 @@ if (new URLSearchParams(location.search).get('layout') === 'split') document.bod
     // map.noPolys: hide polygon outlines, keep the site dots; map.smallDots: draw those dots like the pre-Marjane points
     ['poly-fill', 'poly-halo', 'poly-line', 'poly-cleared', 'poly-uncertain'].forEach((id) => map.setLayoutProperty(id, 'visibility', m.noPolys ? 'none' : 'visible'));
     const sd = !!m.smallDots;
-    map.setPaintProperty('pts', 'circle-radius', sd ? 2.6 : 6);
-    map.setPaintProperty('pts', 'circle-color', sd ? '#B6DB00' : catColorExpr);
-    map.setPaintProperty('pts', 'circle-stroke-color', sd ? '#F1FFAF' : ptsStrokeExpr);
-    map.setPaintProperty('pts', 'circle-stroke-width', sd ? 0.8 : 1.5);
+    map.setPaintProperty('pts', 'circle-radius', sd ? 3.8 : 6);
+    map.setPaintProperty('pts', 'circle-color', sd ? '#C6F000' : catColorExpr);
+    map.setPaintProperty('pts', 'circle-stroke-color', sd ? '#14161C' : ptsStrokeExpr);
+    map.setPaintProperty('pts', 'circle-stroke-width', sd ? 1.3 : 1.5);
     const py = m.perimeter || [];
     map.setFilter('perimeter', ['all', ['==', ['get', 'year'], 2011], ['in', 2011, ['literal', py]]]);
     map.setFilter('perimeter-today', ['all', ['==', ['get', 'year'], 2026], ['in', 2026, ['literal', py]]]);

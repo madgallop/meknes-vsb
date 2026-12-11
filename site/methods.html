@@ -30,9 +30,9 @@
     <h1>How this was made</h1>
     <ul>
       <li><b>Reports and press</b>I read materials from two decades of Moroccan news coverage, government evaluations and academic studies, and translated the French and Arabic sources.</li>
-      <li><b>Historic maps</b>I georeferenced four maps of Meknes, from 1908, 1918, 1942 and 1982, so they line up with today’s satellite imagery. I also placed the city’s pre-1992 bidonvilles from a scanned map.</li>
+      <li><b>Historic maps</b>I georeferenced four maps of Meknes, from 1908, 1915, 1942 and 1952, so they line up with today’s satellite imagery. The 1952 map came as nine scanned sheets, which I re-placed one by one on its printed grid before aligning the whole. I also placed the city’s pre-1992 bidonvilles from a scanned map.</li>
       <li><b>A 1959 aerial photo</b>I geolocated an aerial photo of Bordj Moulay Omar by matching streets and landmarks that still stand.</li>
-      <li><b>Satellite imagery</b>I aligned historical Google Earth imagery to Esri basemaps.</li>
+      <li><b>Satellite imagery</b>I aligned historical Google Earth imagery to Esri basemaps. I also wrote <a href="https://github.com/madgallop/meknes-vsb/tree/main/gee">scripts in Google Earth Engine</a> to build cloud-free Landsat composites of the city for 1985–1989 and 2004. Landsat’s 30 m resolution shows the city’s extent, not individual shacks.</li>
       <li><b>Site outlines</b>I traced each bidonville and resettlement site from historical imagery, and checked names and dates against reports and news coverage.</li>
     </ul>
     <p class="kicker">Tools</p>
@@ -40,7 +40,7 @@
       <li><b>Georeferencing and digitizing tool</b>Pins old maps to today’s imagery and records points on them. I used it to align the historic maps and to map the bidonvilles of the early 1990s. <a href="tools/georef.html">Open the tool</a> · <a href="https://github.com/madgallop/meknes-vsb/blob/main/site/tools/georef.html">Code on GitHub</a></li>
       <li><b>Site tracing tool</b>Steps through each site one at a time to trace its outline over current and archival imagery, with reference maps laid on top. <a href="https://github.com/madgallop/meknes-vsb/tree/main/tools/site-review">Code and instructions on GitHub</a></li>
     </ul>
-    <p class="tools">Built with MapLibre GL, Esri World Imagery and Wayback, Google Earth historical imagery, and OpenCV.</p>
+    <p class="tools">Built with MapLibre GL, Esri World Imagery and Wayback, Google Earth historical imagery, OpenCV and Google Earth Engine (Landsat).</p>
   </main>
 </body>
 </html>
