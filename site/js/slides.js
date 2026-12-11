@@ -63,10 +63,10 @@ const SLIDES = [
       <div class="card photo-card">
         <h2>Meknes</h2>
         <figure class="ph-fig">
-          <img src="img/meknes_photo.jpg" alt="Meknes" onerror="if(!this.dataset.t){this.dataset.t=1;this.src='img/meknes_photo.png'}else{this.parentNode.classList.add('ph-empty');this.remove()}">
-          <div class="ph-box">Photo to come: Meknes</div>
+          <img src="img/meknes.png" alt="Bab Mansour gate, Meknes" onerror="this.parentNode.classList.add('ph-empty');this.remove()">
+          <div class="ph-box">Photo to come: Bab Mansour</div>
         </figure>
-        <p class="photo-cap">Caption to come.</p>
+        <p class="photo-cap">Bab Mansour, the gate to Moulay Ismail’s imperial city.</p>
       </div>`,
     notes: `0:20. Meknes sits in north-central Morocco, about two hours inland from the capital, Rabat. It is Morocco's sixth-largest city, with just over 563,000 residents [verify: HCP 2024 census]. It lies on the Saïss plain, one of the country's most fertile farming regions, with rich, if increasingly strained, groundwater.`
   },
@@ -84,7 +84,7 @@ const SLIDES = [
         map: { historic: '1942', center: [-5.5535, 33.8905], zoom: 13.1, color: false }, label: '1942', src: 'US Army Map Service, Plan de Meknès, 1942' },
       { yrs: '1956–1970s', short: '1956', name: 'Independence', text: 'Europeans leave, the elite move into the ville nouvelle, and Hassan II’s state polices working-class neighborhoods.',
         map: { center: [-5.5535, 33.8905], zoom: 13.1, color: false }, pending: 'CORONA satellite photo (1960s)' },
-      { yrs: '1980s–1990s', short: '1980s', name: 'Structural adjustment', text: 'Morocco adopts structural adjustment in 1983. The city upgrades Bordj Moulay Omar and Sidi Baba in place, and UNESCO lists the historic city in 1996.',
+      { yrs: '1980s–1990s', short: '1980s', name: 'Structural adjustment', text: 'Morocco adopts structural adjustment in 1983. The city upgrades Borj Moulay Omar and Sidi Baba in place, and UNESCO lists the historic city in 1996.',
         map: { historic: '1982', center: [-5.5535, 33.8905], zoom: 13.1, color: false }, label: '1982', src: 'Division de la Cartographie, Plan urbain de Meknès, 1982. Colored zones mark the World Heritage site.' },
       { yrs: '2004–today', short: '2004', name: 'Villes Sans Bidonvilles', text: 'Morocco launches a national program to clear its bidonvilles, the focus of this story.',
         map: { center: [-5.5535, 33.8905], zoom: 13.1, color: false }, pending: 'Google Earth imagery (2004)' },
@@ -113,7 +113,7 @@ const SLIDES = [
       <div class="card photo-card">
         <p class="kicker"><span class="era">1935 \u2013 1959</span></p>
         <h2>Out of sight</h2>
-        <p class="cap">In 1935, the city moved its scattered shacks to one site beside the railway, just out of sight of the European city. In the 1980s, it upgraded them in place.</p>
+        <p class="cap">In 1935, the city moved its scattered shacks to one site beside the railway, just out of sight of the European city.</p>
         <img src="img/franchi_1959_bmo_aerial.jpg" style="max-height:min(230px,28vh);width:auto;max-width:100%;display:block;margin:0 auto" alt="Oblique aerial photograph of Borj Moulay Omar, late 1950s">
         <p class="photo-cap">Borj Moulay Omar from the air, c. 1959, looking northeast. The <span class="rail-ink">railway</span> curves around its western and northern edges.</p>
         <p class="src">Photo: Franchi, J. (1959). Urbanisation d\u2019un bidonville : Bordj Moulay Omar (Mekn\u00e8s). <i>Bulletin \u00e9conomique et social du Maroc</i>. Geolocated by the author by matching the railway curve; camera position approximate.</p>
@@ -171,10 +171,9 @@ const SLIDES = [
       <div class="card photo-card">
         <h2>Left behind</h2>
         <figure class="ph-fig">
-          <img src="data/dar_jbala_image.png" alt="Close-up of Douar Jbala" onerror="if(!this.dataset.t){this.dataset.t=1;this.src='data/dar_jbala_image.jpg'}else{this.parentNode.classList.add('ph-empty');this.remove()}">
-          <div class="ph-box">Image to come: close-up of Douar Jbala</div>
+          <img src="data/dour_jbala.png" alt="Satellite view of Douar Jbala along the river ravine, 2004">
         </figure>
-        <p class="photo-cap">Douar Jbala, along the river.</p>
+        <p class="photo-cap">Douar Jbala along the river in 2004, before it was cleared. Imagery: Google Earth.</p>
       </div>`,
     notes: `0:25. But Marjane reached only 19 of the 38 bidonvilles, and 29% of recipients sold their plots, many moving into other bidonvilles or the medina. Meanwhile, settlements like Bougrâa, Génie and Mazilla kept growing. By the early 2000s, Meknès had tried both upgrading in place and relocation, and each time informality shifted rather than disappeared. Villes Sans Bidonvilles, launched in 2004, would be the state's third attempt.`
   },

@@ -898,3 +898,5 @@ body.on-last #next::before { content: none; }
 /* georeference shortcut: local / ?dev only */
 #georef-corner { display: none; }
 body.dev #georef-corner { display: block; }
+
+.card.photo-card .ph-fig img { width: 100% !important; height: min(300px, 36vh) !important; max-height: none !important; object-fit: cover; }
