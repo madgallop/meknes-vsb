@@ -594,6 +594,12 @@
     };
   }
 
+  // Re-read the saved registration file so a save can only add to it, never wipe
+  // out entries written since this page was opened (e.g. by saving a different map).
+  async function refreshBaseConfig() {
+    const fresh = await loadJSON('../data/historic_maps.json');
+    if (fresh && fresh.maps) baseHistoricConfig = fresh;
+  }
   function makeHistoricConfig() {
     const maps=Object.assign({}, baseHistoricConfig.maps || {});
     const item=MAPS[key];
@@ -668,6 +674,7 @@
     const originalLabel = button.textContent;
     button.textContent = 'Saving…';
     try {
+      await refreshBaseConfig();
       const item = MAPS[key], geo = makePointsGeoJSON(), cfg = makeHistoricConfig();
       const geoBlob = new Blob([JSON.stringify(geo, null, 2)], { type: 'application/geo+json' });
       const cfgBlob = new Blob([JSON.stringify(cfg, null, 2)], { type: 'application/json' });
@@ -766,7 +773,7 @@
   document.getElementById('reset').onclick=()=>{if(!key)return;try{localStorage.removeItem('georef:'+key);localStorage.removeItem('georef-pins:'+key);}catch(_){}load(key);setStatus('Alignment reset to the starting coordinates.');};
   document.getElementById('copy').onclick=async()=>{try{await navigator.clipboard.writeText(out.value);setStatus('Registration copied.');}catch(_){out.select();setStatus('Select the text above and copy it.');}};
   document.getElementById('download-points').onclick=()=>saveText(pointsFileName(),makePointsGeoJSON());
-  document.getElementById('download-config').onclick=()=>saveText('historic_maps.json',makeHistoricConfig());
+  document.getElementById('download-config').onclick=async()=>{await refreshBaseConfig();saveText('historic_maps.json',makeHistoricConfig());};
   document.getElementById('download-image').onclick=downloadCurrentImage;
   document.getElementById('save-site').onclick=saveToSite;
   pick.addEventListener('change',()=>{

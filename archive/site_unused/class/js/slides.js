@@ -182,7 +182,7 @@ const SLIDES = [
         <p class="kicker"><span class="era">1935 \u2013 1980s</span></p>
         <h2>Borj Moulay Omar and Sidi Baba</h2>
         <ul class="pts">
-          <li>Rural migrants, pushed off their land by colonial expropriation and drought, settle in <span class="hl-u">Borj Moulay Omar</span> and <span class="hl-u">Sidi Baba</span>.</li>
+          <li>Rural migrants, pushed off their land by colonial expropriation and drought, settled in <span class="hl-u">Borj Moulay Omar</span> and <span class="hl-u">Sidi Baba</span>.</li>
         </ul>
         <p class="stat"><b>7,000 \u2192 15,000</b> residents, 1949 \u2192 1958</p>
         <ul class="pts">

@@ -66,18 +66,18 @@ Update the imagery credit line on each slider.
 
 ## Georeference and digitize historical maps
 
-Open `tools/georef.html` from the site (or use the **Georeference & digitize** link in the presentation). Run the site through a local server so browser fetches and map tiles work:
+Open `tools/georef.html` from the site (or use the **Georeference & digitize** link in the presentation). Run the site with the project's save server (it serves the site and lets the tool write files straight into the project):
 
 ```bash
 cd /path/to/site
-python3 -m http.server 8000
+python3 save_server.py
 ```
 
-Then visit `http://localhost:8000/tools/georef.html`.
+Then visit `http://localhost:8000/tools/georef.html`. (`python3 -m http.server` also serves the site, but the tool can't save with it.)
 
 1. Choose **Pre-Marjane bidonvilles · historic map scan** or upload another historic image. Uploaded image files are stored in this browser with IndexedDB.
 2. In **Align (GCPs)**, click at least four recognizable, well-spread locations on the scan and then click the same locations on the satellite imagery. Use **Corners** for small manual corrections. The initial pre-Marjane placement is only a rough starting position; it is not a finished georeference.
 3. In **Digitize points**, click the center of each settlement visible on the aligned scan. Preserve the source-map legend: pink = large bidonville neighborhoods; orange = small bidonville pockets. Edit names and categories in the list. These are approximate point locations, not settlement polygons.
-4. Click **Save to site folder**. Browsers that support the File System Access API let you select the `site/` folder and write the files directly. In Safari, the tool downloads the files instead: put `bidonvilles_pre_marjane.geojson` and `historic_maps.json` in `site/data/`; if you uploaded a new image, put it in the `img/historic/` path shown by the tool.
+4. Click **Save directly into project**. With `save_server.py` running, this writes `data/historic_maps.json`, the points GeoJSON and any uploaded scan into the project, and re-reads the saved `historic_maps.json` first so it never overwrites other maps' alignments. Without the save server, the tool falls back to a folder picker (choose the `site` folder itself, not `data`) or to downloads you move into `site/data/` by hand. Then hard-refresh the presentation.
 
 The presentation reads `data/historic_maps.json` at startup, so the registration exported by the tool updates the image overlay without editing `js/app.js`. The 1992/Marjane slide displays the historical scan and the digitized points. The source scan supplied with this version is low resolution (413 px wide); use a higher-resolution scan if you can obtain one, especially before making fine-grained location claims.

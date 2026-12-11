@@ -12,7 +12,7 @@ FULL SITE ZIP:
 The full archive contains a complete `site/` folder. Rename your current site folder as a backup, then extract the full archive alongside it.
 
 TO USE THE GEOREFERENCING TOOL:
-Run `python3 -m http.server 8000` from inside the `site` folder and open http://localhost:8000/tools/georef.html. Directly opening the HTML file with file:// will block the tool's local data fetches.
+Run `python3 save_server.py` from inside the `site` folder and open http://localhost:8000/tools/georef.html. (`python3 -m http.server 8000` also works for viewing, but the tool's "Save directly into project" button needs save_server.py.) Directly opening the HTML file with file:// will block the tool's local data fetches.
 
 The included pre-Marjane scan is only 413 pixels wide. Its initial map placement is provisional; georeference it using at least four widely spaced control-point pairs before digitizing locations. The point GeoJSON intentionally starts empty.
 

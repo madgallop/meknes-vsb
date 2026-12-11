@@ -900,3 +900,6 @@ body.on-last #next::before { content: none; }
 body.dev #georef-corner { display: block; }
 
 .card.photo-card .ph-fig img { width: 100% !important; height: min(300px, 36vh) !important; max-height: none !important; object-fit: cover; }
+
+/* photos in a .ph-fig (Meknes, Douar Jbala) stay in full color; the 1959 aerial stays grayscale */
+.card.photo-card .ph-fig img { filter: none; }

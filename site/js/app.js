@@ -74,6 +74,44 @@ if (new URLSearchParams(location.search).get('layout') === 'split') document.bod
     'ge2026': { url: 'img/bougraa_ge_2026.jpg', gray: true, coords: [[-5.520916, 33.892213], [-5.491307, 33.892188], [-5.491326, 33.876815], [-5.520935, 33.87684]] },
   };
   const contextMarkers = [];
+  const vsbMarkers = [];
+  let vsbOn = false;
+  // Place every VSB city label so that none overlaps a dot, another label or a map label.
+  function declutterVsb() {
+    if (!map) return;
+    vsbMarkers.forEach((v) => { v.el.style.display = vsbOn ? '' : 'none'; });
+    if (!vsbOn) return;
+    const mapR = map.getContainer().getBoundingClientRect();
+    const obstacles = [];
+    contextMarkers.forEach((c) => {
+      if (c.el.style.display === 'none' || !c.el.isConnected) return;
+      const r = c.el.getBoundingClientRect(); if (r.width) obstacles.push([r.left - 3, r.top - 2, r.right + 3, r.bottom + 2]);
+    });
+    const P = vsbMarkers.map((v) => { const q = map.project(v.ll); return { x: q.x + mapR.left, y: q.y + mapR.top }; });
+    P.forEach((q) => obstacles.push([q.x - 9, q.y - 9, q.x + 9, q.y + 9]));
+    const hit = (b) => obstacles.some((o) => !(b[2] < o[0] || b[0] > o[2] || b[3] < o[1] || b[1] > o[3]));
+    const inside = (b) => b[0] >= mapR.left + 4 && b[2] <= mapR.right - 4 && b[1] >= mapR.top + 4 && b[3] <= mapR.bottom - 4;
+    // crowded cities first, so they get the best positions
+    const order = vsbMarkers.map((v, i) => i).sort((a, b) => {
+      const crowd = (i) => P.filter((q, j) => j !== i && Math.hypot(q.x - P[i].x, q.y - P[i].y) < 60).length;
+      return crowd(b) - crowd(a);
+    });
+    order.forEach((i) => {
+      const v = vsbMarkers[i], w = v.el.offsetWidth, h = v.el.offsetHeight, q = P[i];
+      let best = null;
+      for (let d = 14; d <= 120 && !best; d += 10) {
+        const dirs = [[1, 0], [-1, 0], [0, -1], [0, 1], [1, -1], [1, 1], [-1, -1], [-1, 1], [0.5, -1], [-0.5, -1], [0.5, 1], [-0.5, 1], [1, -0.5], [-1, -0.5], [1, 0.5], [-1, 0.5]];
+        for (const [ux, uy] of dirs) {
+          const dx = ux * (d + (ux ? w / 2 : 0)), dy = uy * (d * 0.6 + (uy ? h / 2 : 0));
+          const b = [q.x + dx - w / 2 - 2, q.y + dy - h / 2 - 1, q.x + dx + w / 2 + 2, q.y + dy + h / 2 + 1];
+          if (inside(b) && !hit(b)) { best = { dx, dy, b }; break; }
+        }
+      }
+      if (!best) best = { dx: w / 2 + 14, dy: 0, b: [q.x + 14, q.y - h / 2, q.x + 14 + w, q.y + h / 2] };
+      v.marker.setOffset([best.dx, best.dy]);
+      obstacles.push(best.b);
+    });
+  }
   const hazardMarkers = [];
   const perimMarkers = [];
   const PERIM_LABELS = [
@@ -84,6 +122,7 @@ if (new URLSearchParams(location.search).get('layout') === 'split') document.bod
   let current = 0;
   let map = null;
   let mapReady = false;
+  let catColorExpr = null, ptsStrokeExpr = null;
   const labelMarkers = [];
 
   /* ---------- Data helpers ---------- */
@@ -213,7 +252,12 @@ if (new URLSearchParams(location.search).get('layout') === 'split') document.bod
       lab.classList.toggle('pending', !!e.pending);
       el.classList.toggle('tl-pending', !!e.pending);
       if (el.classList.contains('active')) document.body.classList.toggle('dim', !!e.pending);
-      if (el.classList.contains('active')) applyMap({ id: s.id, map: Object.assign({}, s.map, e.map) });
+      if (el.classList.contains('active')) {
+        const mm = Object.assign({}, s.map, e.map);
+        applyMap({ id: s.id, map: mm });
+        document.body.classList.toggle('no-labels', !!mm.noLabels);
+        document.getElementById('legend').classList.toggle('hidden', mm.legend === false && mm.context !== true);
+      }
     };
     const pick = () => {
       const top = sc.getBoundingClientRect().top + sc.clientHeight * 0.35;
@@ -660,15 +704,14 @@ if (new URLSearchParams(location.search).get('layout') === 'split') document.bod
         layout: { visibility: 'none' },
         paint: { 'circle-radius': 2.7, 'circle-color': '#FFF1D8',
           'circle-stroke-color': '#342D24', 'circle-stroke-width': 1 } });
-      map.on('click', 'vsb-contract-core', (e) => {
-        const p = e.features[0].properties;
-        new maplibregl.Popup({ closeButton: false })
-          .setLngLat(e.lngLat)
-          .setHTML(`<b>${p.name}</b><br><span class="mono">${p.unit_type}</span><br><small>${p.source}</small><br><small>Approximate center point; not a mapped contract boundary.</small>`)
-          .addTo(map);
+      // City names for the contract points; placed without overlaps by declutterVsb()
+      ((vsbContracts && vsbContracts.features) || []).forEach((f) => {
+        const el = document.createElement('div');
+        el.className = 'ctx-label minor vsb-name';
+        el.textContent = f.properties.name; el.style.display = 'none';
+        const marker = new maplibregl.Marker({ element: el, anchor: 'center' }).setLngLat(f.geometry.coordinates).addTo(map);
+        vsbMarkers.push({ el, marker, ll: f.geometry.coordinates, name: f.properties.name });
       });
-      map.on('mouseenter', 'vsb-contract-core', () => (map.getCanvas().style.cursor = 'pointer'));
-      map.on('mouseleave', 'vsb-contract-core', () => (map.getCanvas().style.cursor = ''));
 
       CONTEXT_LABELS.forEach((l) => {
         const el = document.createElement('div');
@@ -676,7 +719,7 @@ if (new URLSearchParams(location.search).get('layout') === 'split') document.bod
         el.innerHTML = l.star ? `${l.text} <span class="star" title="Capital">★</span>` : l.text + (l.sub ? `<small>${l.sub}</small>` : '');
         el.style.display = 'none';
         const m = new maplibregl.Marker({ element: el, anchor: l.anchor, offset: l.offset || [0, 0] }).setLngLat(l.at).addTo(map);
-        contextMarkers.push({ g: l.g, el });
+        contextMarkers.push({ g: l.g, el, key: l.key, part: !!l.part });
       });
 
       // Polygons: halo + outline; cleared sites dashed.
@@ -693,9 +736,11 @@ if (new URLSearchParams(location.search).get('layout') === 'split') document.bod
         layout: { 'line-cap': 'round' }, paint: { 'line-color': catColor, 'line-width': 2.2, 'line-dasharray': [0.1, 2] } });
 
       // Points
+      catColorExpr = catColor;
+      ptsStrokeExpr = ['case', ['==', ['get', '_cat'], 'resettle'], 'rgba(255,255,255,.7)', '#111214'];
       map.addLayer({ id: 'pts', type: 'circle', source: 'points',
         paint: { 'circle-radius': 6, 'circle-color': catColor,
-          'circle-stroke-color': ['case', ['==', ['get', '_cat'], 'resettle'], 'rgba(255,255,255,.7)', '#111214'],
+          'circle-stroke-color': ptsStrokeExpr,
           'circle-stroke-width': 1.5 } });
 
       // Historical bidonville locations digitized from the pre-Marjane scan.
@@ -703,14 +748,14 @@ if (new URLSearchParams(location.search).get('layout') === 'split') document.bod
       // Soft outer glow + brighter inner halo + crisp core. All points share one lime style.
       map.addLayer({ id: 'pre-marjane-glow', type: 'circle', source: 'pre-marjane-sites',
         layout: { visibility: 'none' },
-        paint: { 'circle-radius': 24, 'circle-color': '#B6DB00', 'circle-opacity': 0.38, 'circle-blur': 0.82 } });
+        paint: { 'circle-radius': 9, 'circle-color': '#B6DB00', 'circle-opacity': 0.3, 'circle-blur': 0.8 } });
       map.addLayer({ id: 'pre-marjane-halo', type: 'circle', source: 'pre-marjane-sites',
         layout: { visibility: 'none' },
-        paint: { 'circle-radius': 10, 'circle-color': '#DFFF55', 'circle-opacity': 0.42, 'circle-blur': 0.42 } });
+        paint: { 'circle-radius': 4.5, 'circle-color': '#DFFF55', 'circle-opacity': 0.4, 'circle-blur': 0.4 } });
       map.addLayer({ id: 'pre-marjane-points', type: 'circle', source: 'pre-marjane-sites',
         layout: { visibility: 'none' },
-        paint: { 'circle-radius': 5.8, 'circle-color': '#B6DB00', 'circle-opacity': 1,
-          'circle-stroke-color': '#F1FFAF', 'circle-stroke-width': 1.25 } });
+        paint: { 'circle-radius': 2.6, 'circle-color': '#B6DB00', 'circle-opacity': 1,
+          'circle-stroke-color': '#F1FFAF', 'circle-stroke-width': 0.8 } });
 
       // Labels as HTML markers (no font server needed)
       pointData.features.forEach((f) => {
@@ -726,7 +771,7 @@ if (new URLSearchParams(location.search).get('layout') === 'split') document.bod
         const p = e.features[0].properties;
         new maplibregl.Popup({ closeButton: false })
           .setLngLat(e.lngLat)
-          .setHTML(`<b>${p.name || 'Bidonville'}</b><br><small>Approximate point digitized from the pre-Marjane historical map; not a settlement boundary.</small>`)
+          .setHTML(`<b>${p.name || 'Bidonville'}</b>`)
           .addTo(map);
       });
       map.on('mouseenter', 'pre-marjane-points', () => (map.getCanvas().style.cursor = 'pointer'));
@@ -736,7 +781,7 @@ if (new URLSearchParams(location.search).get('layout') === 'split') document.bod
           const p = e.features[0].properties;
           new maplibregl.Popup({ closeButton: false })
             .setLngLat(e.lngLat)
-            .setHTML(`<b>${p.name || p.id}</b><br><span class="mono">${[p.role, p.outcome, p.households && p.households + ' households'].filter(Boolean).join(' · ')}</span>`)
+            .setHTML(`<b>${p.name || p.id}</b>`)
             .addTo(map);
         });
         map.on('mouseenter', layer, () => (map.getCanvas().style.cursor = 'pointer'));
@@ -746,6 +791,7 @@ if (new URLSearchParams(location.search).get('layout') === 'split') document.bod
       mapReady = true;
       map.on('move', updateGeo); map.on('resize', updateGeo); updateGeo();
       map.on('moveend', declutter); map.on('resize', declutter);
+      map.on('moveend', declutterVsb); map.on('resize', declutterVsb);
       applyMap(SLIDES[current]);
     });
   }
@@ -788,6 +834,13 @@ if (new URLSearchParams(location.search).get('layout') === 'split') document.bod
     map.setFilter('poly-line', withIds(['all', sure, ['any', ['!=', ['get', '_cat'], 'cleared'], solidF]]));
     map.setFilter('poly-cleared', withIds(['all', sure, ['==', ['get', '_cat'], 'cleared'], ['!', solidF]]));
     map.setFilter('poly-uncertain', withIds(['==', ['get', 'uncertain'], true]));
+    // map.noPolys: hide polygon outlines, keep the site dots; map.smallDots: draw those dots like the pre-Marjane points
+    ['poly-fill', 'poly-halo', 'poly-line', 'poly-cleared', 'poly-uncertain'].forEach((id) => map.setLayoutProperty(id, 'visibility', m.noPolys ? 'none' : 'visible'));
+    const sd = !!m.smallDots;
+    map.setPaintProperty('pts', 'circle-radius', sd ? 2.6 : 6);
+    map.setPaintProperty('pts', 'circle-color', sd ? '#B6DB00' : catColorExpr);
+    map.setPaintProperty('pts', 'circle-stroke-color', sd ? '#F1FFAF' : ptsStrokeExpr);
+    map.setPaintProperty('pts', 'circle-stroke-width', sd ? 0.8 : 1.5);
     const py = m.perimeter || [];
     map.setFilter('perimeter', ['all', ['==', ['get', 'year'], 2011], ['in', 2011, ['literal', py]]]);
     map.setFilter('perimeter-today', ['all', ['==', ['get', 'year'], 2026], ['in', 2026, ['literal', py]]]);
@@ -838,17 +891,22 @@ if (new URLSearchParams(location.search).get('layout') === 'split') document.bod
     ['pre-marjane-glow', 'pre-marjane-halo', 'pre-marjane-points'].forEach((id) => {
       if (map.getLayer(id)) map.setLayoutProperty(id, 'visibility', preMarjaneVis);
     });
-    const gFilter = m.noSaiss ? ['all', ['==', ['get', 'g'], ctx || '__none'], ['!=', ['get', 'k'], 'saiss']] : ['==', ['get', 'g'], ctx || '__none'];
+    let gFilter = m.noSaiss ? ['all', ['==', ['get', 'g'], ctx || '__none'], ['!=', ['get', 'k'], 'saiss']] : ['==', ['get', 'g'], ctx || '__none'];
+    // map.ctxKeys: only these traced context shapes (e.g. ['medina', 'imp']); map.noCtxLabels hides their names
+    if (m.ctxKeys) gFilter = ['all', gFilter, ['in', ['get', 'k'], ['literal', m.ctxKeys]]];
     ['ctx-river-halo', 'ctx-river', 'ctx-border', 'ctx-zones-fill', 'ctx-zones', 'ctx-cities'].forEach((id) => {
       map.setLayoutProperty(id, 'visibility', ctxVis);
     });
     if (!map.__ctxBase) map.__ctxBase = Object.fromEntries(['ctx-river-halo', 'ctx-river', 'ctx-border', 'ctx-zones-fill', 'ctx-zones', 'ctx-cities'].map((id) => [id, map.getFilter(id)]));
     Object.entries(map.__ctxBase).forEach(([id, base]) => map.setFilter(id, ['all', base, gFilter]));
-    contextMarkers.forEach(({ g, el }) => (el.style.display = g === ctx && !(m.noSaiss && /Sa\u00efss|Saïss/.test(el.textContent)) ? '' : 'none'));
+    vsbOn = !!m.vsbCities;
+    contextMarkers.forEach(({ g, el, key, part }) => (el.style.display = g === ctx && !m.noCtxLabels && !(m.vsbCities && vsbMarkers.some((v) => el.textContent.trim().startsWith(v.name)) && !/^Casablanca/.test(el.textContent.trim())) && !(m.ctxKeys && !(part && m.ctxKeys.includes(key))) && !(m.noSaiss && /Sa\u00efss|Saïss/.test(el.textContent)) ? '' : 'none'));
     labelMarkers.forEach(({ id, el }) => {
       el.style.display = !show || show.includes(id) ? '' : 'none';
     });
     setTimeout(declutter, 0);
+    setTimeout(declutterVsb, 50);
+    setTimeout(declutterVsb, 900);
   }
 
   // Historic-map opacity slider (on historic slides)
