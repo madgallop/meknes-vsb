@@ -357,7 +357,7 @@ But look inside El Bassatine. More family members had to go to work, families cu
         <p class="kicker"><span class="era">2004 – today</span></p>
         <h2>Ouislane</h2>
         <ul class="pts">
-          <li>ERAC built <span class="hl-p">Riad Ouislane</span>, <span class="hl-p">Boustane</span> and <span class="hl-p">Al Amal</span> on the city’s expanding edge, using land acquired through informal transactions.</li>
+          <li>ERAC built <span class="hl-p">Riad Ouislane</span>, <span class="hl-p">Boustane</span> and <span class="hl-p">Al Amal</span> on the city’s edge, mostly on land bought from the tribal community.</li>
           <li>Al Amal sits less than 100 m from a <span class="hl-h">cement plant</span>, placing resettled households alongside heavy industry.</li>
           <li>An informal neighborhood, <span class="hl">Douar Soussi</span>, subsequently grew nearby.</li>
         </ul>
@@ -376,11 +376,11 @@ But look inside El Bassatine. More family members had to go to work, families cu
       <div class="card">
         <p class="kicker"><span class="era">2002 – today</span></p>
         <h2>Nzala Raddaya</h2>
-        <p class="cap">The rules of the program rewarded informality. Being counted in an informal neighborhood meant a claim to a new plot, so families moved in before each census.</p>
+        <p class="cap">The program created an incentive to be counted. Being registered in an informal settlement could qualify a family for a new plot, encouraging people to move in ahead of each census.</p>
         <p class="stat stat-inf"><b>~100 → 1,000+</b> households, before 2004 → c. 2021</p>
         <ul class="pts">
-          <li>Some families sell their VSB plots and rebuild here. Others arrive, and shack prices rise from 500 to 10,000 DH.</li>
-          <li>Residents are counted again and again, later by drone, but never rehoused.</li>
+          <li>Some families sold their VSB plots and rebuilt here. Others arrived as shack prices rose from 500 to 10,000 DH.</li>
+          <li>Residents were counted repeatedly, eventually by drone, but were never rehoused.</li>
         </ul>
         <div class="clip-mini">
           <p class="clip-src">Assabah · c. 2021 · Translated by the author</p>
@@ -403,7 +403,7 @@ Drag the slider. Before VSB, about 100 herding families lived here. By around 20
         <h2>Slum-free depends on where you draw the line</h2>
         <ul class="pts">
           <li>Nzala Raddaya sits just beyond the city boundary, in a rural commune.</li>
-          <li>Today, bidonvilles are more prevalent in the rural and tribal areas surrounding Meknes than within the city itself.</li>
+          <li>Today, bidonvilles are more prevalent in the rural communes bordering Meknes than within the city itself.</li>
         </ul>
         <p class="concl-thesis">VSB didn’t eliminate informality. It pushed it past the city’s edge, and carried it into the new neighborhoods that were supposed to replace it.</p>
         <p class="src">Mechkouri et al. 2011; Hanchane & El Khazzan.</p>
@@ -519,8 +519,8 @@ const CAPS = {
   vsb: 'Morocco promised to clear every bidonville in its cities by 2010. In practice, the program mostly moved families onto plots at the edge.',
   meknes: 'Instead of shrinking, the count kept growing, and the deadline kept moving.',
   bougraa: 'The program\u2019s success story. Drag to compare.',
-  ouislane: 'With little state land left within the city, ERAC turned to tribal land on Meknes\u2019s outskirts, where informal land sales were already common. The state acquired land outside the formal market and built three resettlement sites. Drag to compare.',
-  nzala: 'Just outside the city limit, below the landfill, a neighborhood of about 100 families grew past 1,000 households. Drag to compare.',
+  ouislane: 'With little state land left in the city, ERAC bought cheaper tribal land in neighboring Ouislane. Drag to compare.',
+  nzala: 'Just beyond Meknes\u2019s official boundary, below the landfill, Nzala Raddaya grew from around 100 families to more than 1,000 households. Drag to compare.',
   line: 'VSB counted only bidonvilles within Meknes\u2019s official city limits. Families who rebuilt just beyond that boundary fell outside the program\u2019s definition of the problem.',
 };
 SLIDES.forEach((s) => { if (CAPS[s.id]) s.cap = CAPS[s.id]; });
