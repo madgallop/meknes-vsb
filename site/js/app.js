@@ -181,7 +181,7 @@ if (new URLSearchParams(location.search).get('layout') === 'split') document.bod
             <p class="tl-yrs">${e.yrs}</p>
             <h3 class="tl-name">${e.name}</h3>
             <p>${e.text}</p>
-            ${e.map.historic ? `<label class="hist-control">${e.label} <input type="range" class="hist-op" data-map="${e.map.historic}" min="0" max="100" value="0"> Today</label><p class="src">${e.src}</p>` : ''}
+            ${e.map.historic && e.src ? `<p class="src">${e.src}</p>` : ''}
             ${e.pending ? `<p class="tl-pending-note">Map to come: ${e.pending}</p>` : ''}
           </section>`).join('')}
           <div class="tl-end"></div>

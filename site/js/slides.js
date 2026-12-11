@@ -156,6 +156,7 @@ const SLIDES = [
         </ul>
         <p class="stat stat-inf"><b>19 of 38</b> bidonvilles reached</p>
         <ul class="pts">
+          <li>The other 19 are resettled in place or moved to other sites.</li>
           <li>29% of recipients sell their plots, many moving into other bidonvilles or the medina.</li>
         </ul>
         <p class="src">Mechkouri et al. 2011.</p>
@@ -303,7 +304,7 @@ To see how the program produced informality, let's briefly look at three case st
       <div class="card">
         <p class="kicker"><span class="era">2004 – today</span></p>
         <h2>Bougrâa and Génie</h2>
-        <p class="cap">Families moved into formal homes, then struggled with loan payments. By 2013, new bidonvilles were forming in Bougrâa again.</p>
+        <p class="cap">Families moved into formal homes, then struggled with loan payments. Bougrâa had been a large bidonville since before Marjane, and new ones were still emerging there by 2013.</p>
         <ul class="pts">
           <li>ALEM moves families from Bougrâa and Génie, two bidonvilles on military land, to <span class="hl-p">El Bassatine</span> next door.</li>
           <li>Bougrâa is cleared. Génie has never been fully cleared.</li>
@@ -339,7 +340,7 @@ But look inside El Bassatine. More family members had to go to work, families cu
       <div class="card">
         <p class="kicker">Génie, c. 2025</p>
         <h2>Still waiting in Génie</h2>
-        <p>Families still living in Génie say they have waited for plots since 2010. Now, they say, officials offer two households per plot and 9,000 dirhams to rent elsewhere while they wait.</p>
+        <p>Families still living in Génie say they have waited for plots since 2010. Now, they say, officials offer two households per plot.</p>
         <p class="src">Wislane News, c. 2025.</p>
       </div>`,
     notes: ``
@@ -357,12 +358,12 @@ But look inside El Bassatine. More family members had to go to work, families cu
         <p class="cap">The state relied on informal processes. It bought tribal land at the edge of the city, outside the formal land market, then built resettlement sites, one beside a cement plant.</p>
         <ul class="pts">
           <li>With no state land left in the city, ERAC builds <span class="hl-p">Riad Ouislane</span>, <span class="hl-p">Boustane</span> and <span class="hl-p">Al Amal</span> at the edge.</li>
-          <li>Al Amal sits less than 100 m from a <span class="hl-h">cement plant</span>. By UN-Habitat’s slum definition, housing this close to heavy industry could count as slum housing.</li>
+          <li>Al Amal sits less than 100 m from a <span class="hl-h">cement plant</span>. UN-Habitat describes informal settlements as often sitting in environmentally hazardous areas, and housing this close to heavy industry fits that.</li>
           <li><span class="hl">Douar Soussi</span>, an informal neighborhood, grows up nearby.</li>
         </ul>
-        <p class="src">Mechkouri et al. 2011; Agudal 2025; Global Energy Monitor; Wikimapia; UN-Habitat slum household definition.</p>
+        <p class="src">Mechkouri et al. 2011; Agudal 2025; Global Energy Monitor; Wikimapia; UN-Habitat 2015.</p>
       </div>`,
-    notes: `0:45. Our second case is Ouislane, a separate commune northeast of the city. Here, the state itself relied on informal processes. By the mid-2000s there was no state land left inside Meknes, so ERAC bought tribal land here. In Morocco, much rural land is collective land, held by tribal communities under the oversight of the Interior Ministry, and the state can acquire it cheaply, outside the formal land market. Collective land like this was the largest source of land for VSB in Meknes, about a third of the total. ERAC built Riad Ouislane, Boustane and Al Amal on it. Al Amal sits less than 100 meters from a cement plant. By UN-Habitat's definition of a slum household, housing near heavy industrial pollution counts as hazardous, so Al Amal could count as slum housing by that measure, even though the state built it to replace slums. And nearby, a new informal neighborhood, Douar Soussi, grew up. By 2013, new bidonvilles were forming in Ouislane. The program built the formal city and the informal one side by side.`
+    notes: `0:45. Our second case is Ouislane, a separate commune northeast of the city. Here, the state itself relied on informal processes. By the mid-2000s there was no state land left inside Meknes, so ERAC bought tribal land here. In Morocco, much rural land is collective land, held by tribal communities under the oversight of the Interior Ministry, and the state can acquire it cheaply, outside the formal land market. Collective land like this was the largest source of land for VSB in Meknes, about a third of the total. ERAC built Riad Ouislane, Boustane and Al Amal on it. Al Amal sits less than 100 meters from a cement plant. UN-Habitat describes informal settlements as often sitting in environmentally hazardous areas, and housing this close to heavy industry fits that, even though the state built Al Amal to replace slums. And nearby, a new informal neighborhood, Douar Soussi, grew up. By 2013, new bidonvilles were forming in Ouislane. The program built the formal city and the informal one side by side.`
   },
 
   /* ---------------- 10. CASE: NZALA RADDAYA ---------------- */
@@ -382,8 +383,8 @@ But look inside El Bassatine. More family members had to go to work, families cu
         </ul>
         <div class="clip-mini">
           <p class="clip-src">Assabah · c. 2021 · Translated by the author</p>
-          <p class="clip-ar" lang="ar" dir="rtl">«تهميش وعزلة»</p>
-          <p class="clip-en">“Marginalized and isolated”</p>
+          <p class="clip-ar" lang="ar" dir="rtl">«نزالة الرداية بمكناس… تهميش وعزلة»</p>
+          <p class="clip-en">“Nzala Raddaya in Meknes… Marginalized and isolated”</p>
         </div>
         <p class="src">Mechkouri et al. 2011; Agudal 2025; Assabah c.2021; Médias24 2013.</p>
       </div>`,
@@ -518,7 +519,7 @@ const CAPS = {
   meknes: 'Instead of shrinking, the count kept growing, and the deadline kept moving.',
   bougraa: 'The program\u2019s success story. Families moved next door, to El Bassatine, but paid for their new homes with family loans, savings circles and extra work. Drag to compare.',
   ouislane: 'With no state land left in the city, the program built on tribal land at the edge, where informal land sales were already common. Drag to compare.',
-  nzala: 'Just outside the city limit, below the landfill, a hamlet of about 100 families grew past 1,000 households. Drag to compare.',
+  nzala: 'Just outside the city limit, below the landfill, a neighborhood of about 100 families grew past 1,000 households. Drag to compare.',
   line: 'VSB counted only bidonvilles inside the city\u2019s official boundary. Many families rebuilt just outside it.',
 };
 SLIDES.forEach((s) => { if (CAPS[s.id]) s.cap = CAPS[s.id]; });
@@ -561,4 +562,5 @@ const TERMS_HTML = `<div class="terms">
           <div class="term"><p class="w">karyan <span lang="ar">كاريان</span></p><p class="lang">Darija</p><p>From French <i>carrière</i>, quarry, after Casablanca’s first bidonville, Carrières Centrales.</p></div>
           <div class="term"><p class="w">dour as-safih <span lang="ar">دور الصفيح</span></p><p class="lang">Arabic</p><p>“Tin houses.” The official term, as in VSB’s Arabic name, <span lang="ar">مدن بدون صفيح</span>.</p></div>
         </div>
-        <p class="src">Larousse, “Bidonville”; Benkirane, <i>Bidonville et recasement</i>, cited in Aujourd’hui le Maroc, “Lexique de la misère.”</p>`;
+        <div class="term term-def"><p class="w">informality</p><p class="lang">As used here</p><p>Following UN-Habitat, housing and land outside the formal system of tenure, building and planning rules, and services. This extends to the program itself: resettlement plots that families resell or rent out, and land the state buys outside the formal market. </p></div>
+        <p class="src">Larousse, “Bidonville”; Benkirane, <i>Bidonville et recasement</i>, cited in Aujourd’hui le Maroc, “Lexique de la misère”; UN-Habitat 2015, 2025.</p>`;

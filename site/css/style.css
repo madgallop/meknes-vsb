@@ -866,6 +866,7 @@ body.no-labels .ctx-label, body.no-labels .maplibregl-marker { display: none !im
 .terms-pop .term .w span { font-family: var(--f-ar); font-size: 24px; color: #A7AAB0; margin-left: 8px; }
 .terms-pop .term .lang { color: #C8EA1F; font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; margin: 0 0 10px; }
 .terms-pop .term p { font-size: 15.5px; line-height: 1.5; margin: 0; color: #D9DADD; }
+.terms-pop .term-def { margin-top: 26px; padding-top: 22px; border-top: 1px solid rgba(255,255,255,.14); max-width: 760px; }
 .terms-pop .src { margin-top: 22px; color: #8D9096; font-size: 11px; }
 .terms-close { position: absolute; top: 12px; right: 16px; background: none; border: none; color: #A7AAB0; font-size: 26px; cursor: pointer; line-height: 1; }
 .terms-close:hover { color: #F2F2EE; }
