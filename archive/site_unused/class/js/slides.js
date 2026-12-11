@@ -17,8 +17,8 @@ const MEKNES = [-5.547, 33.893];
 const ERAS = [
   { yrs: '1672–1727',      name: 'Precolonial foundations',                      line: 'Sultan Moulay Ismail makes Meknes his imperial capital.' },
   { yrs: '1912–1956',      name: 'French Protectorate',                          line: 'The Protectorate builds a dual city that separates European and Moroccan populations.' },
-  { yrs: '1956–1970s',     name: 'Decolonization and urbanisme sécuritaire',     line: 'Europeans leave, the elite move into the ville nouvelle, and Hassan II’s state polices working-class neighborhoods.' },
-  { yrs: '1980s–1990s',    name: 'Neoliberal reform and UNESCO',                 line: 'Morocco adopts structural adjustment in 1983, and UNESCO lists the historic city in 1996.' },
+  { yrs: '1956–1970s',     name: 'Decolonization and urbanisme sécuritaire',     line: 'Europeans leave, the elite move into the ville nouvelle, and Hassan II’s state polices target working-class neighborhoods.' },
+  { yrs: '1980s–1990s',    name: 'Neoliberal reform and UNESCO',                 line: 'Morocco adopts a structural adjustment program in 1983, and UNESCO lists the historic city in 1996.' },
   { yrs: '2000–today',     name: 'Villes Sans Bidonvilles',                      line: 'Morocco launches a national program to clear its bidonvilles, the focus of this presentation.' },
   { yrs: 'Looking ahead',  name: 'Mega events and fragmentation',                line: 'Morocco prepares for the 2030 World Cup amid fragmented governance, a growing population and water stress.' },
 ];

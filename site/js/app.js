@@ -522,7 +522,6 @@ if (new URLSearchParams(location.search).get('layout') === 'split') document.bod
     [...ticksEl.children].forEach((t, k) => t.classList.toggle('past', k <= s.tick));
     document.getElementById('legend').classList.toggle('hidden', s.type !== 'map' || (s.map && s.map.legend === false && s.map.context !== true));
     document.body.classList.toggle('shade-off', s.map && s.map.shade === false);
-    document.getElementById('notes-body').textContent = s.notes || '';
     try { history.replaceState(null, '', '#' + (current + 1)); } catch (e) { /* file:// in some browsers */ }
     applyMap(s);
     if (s.timeline) s.setEra(Math.max(0, s._era), true);
@@ -539,7 +538,6 @@ if (new URLSearchParams(location.search).get('layout') === 'split') document.bod
       if (!document.fullscreenElement) document.documentElement.requestFullscreen().catch(() => {});
       else document.exitFullscreen();
     }
-    else if (e.key === 'n' || e.key === 'N') document.getElementById('notes').classList.toggle('hidden');
     else if (e.key === '?') document.getElementById('help').classList.toggle('hidden');
   });
 
