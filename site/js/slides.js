@@ -78,9 +78,9 @@ const SLIDES = [
     timeline: [
       { yrs: '1672–1727', short: '1672', name: 'Imperial capital', text: 'Sultan Moulay Ismail makes Meknes his capital. In 1908, the city still looks as he left it: the walled medina, the palace and the Agdal reservoir, all west of the river ravine.',
         map: { historic: '1912', center: [-5.5535, 33.8905], zoom: 13.1, color: false }, label: '1908', src: 'De Roquevaire, 1908' },
-      { yrs: '1912–1956', short: '1912', name: 'French Protectorate', text: 'Henri Prost’s plan lays out a European “ville projetée” on the plateau across the ravine, with military land as a buffer. The city’s divide, and its unequal services, start here.',
+      { yrs: '1912–1956', short: '1912', name: 'French Protectorate', text: 'Henri Prost’s plan lays out a European “ville nouvelle” on the plateau across the ravine, with military land as a buffer. The city’s divide, and its unequal services, start here.',
         map: { historic: 'prost', center: [-5.5535, 33.8905], zoom: 13.1, color: false }, label: '1915', src: 'Henri Prost, Aménagement de la ville de Meknès : plan d’aménagement, 1915. Fonds Henri Prost, FranceArchives.' },
-      { yrs: '1930s–1950s', short: '1930s', name: 'The first bidonvilles', text: 'Rural migrants settle at the city’s edges. In 1935, the city moves scattered shacks to one site beside the railway, Borj Moulay Omar.',
+      { yrs: '1930s–1950s', short: '1930s', name: 'The first bidonvilles', text: 'Migrants from the countryside begin to settle at the city’s edges. The state’s first response is to relocate them.',
         map: { historic: '1942', center: [-5.5535, 33.8905], zoom: 13.1, color: false }, label: '1942', src: 'US Army Map Service, Plan de Meknès, 1942' },
       { yrs: '1956–1970s', short: '1956', name: 'Independence', text: 'Europeans leave, the elite move into the ville nouvelle, and Hassan II’s state polices working-class neighborhoods.',
         map: { historic: '1952', center: [-5.5535, 33.8905], zoom: 13.1 }, label: '1952, four years before independence', src: 'Plan de Meknès, 1:10,000, 1952. Georeferenced to the printed Lambert Nord Maroc grid.' },
@@ -152,7 +152,7 @@ const SLIDES = [
         <h2>Marjane</h2>
         <ul class="pts">
           <li>In July 1992, Hassan II launches <span class="hl-p">Marjane</span>, promising to eradicate the city\u2019s bidonvilles \u201cdefinitively.\u201d</li>
-          <li>The agency ANHI builds 6,031 plots on the southern edge, two-thirds for bidonville households.</li>
+          <li>The agency ANHI builds 6,031 plots, two-thirds for bidonville households.</li>
         </ul>
         <p class="stat stat-inf"><b>19 of 38</b> bidonvilles reached</p>
         <ul class="pts">
@@ -231,7 +231,7 @@ VSB had three methods: upgrading a bidonville in place, moving families onto ser
         <h3>Who paid</h3>
         <ul class="pts">
           <li>Families demolished their homes, paid for their plot and rented elsewhere while they built.</li>
-          <li>Two families shared each plot, and guaranteed loans went mostly to better-off borrowers.</li>
+          <li>In some projects, two families shared one plot. Guaranteed loans went mostly to better-off borrowers.</li>
           <li>Many couldn’t keep up, sold their plots and moved back into informal housing.</li>
         </ul>
         <p class="src">UN-Habitat 2011; Toutain 2012; Al Omrane 2011; Aujourd’hui le Maroc 2004; Le Tellier & Guérin 2009.</p>
@@ -304,20 +304,21 @@ To see how the program produced informality, let's briefly look at three case st
       <div class="card">
         <p class="kicker"><span class="era">2004 – today</span></p>
         <h2>Bougrâa and Génie</h2>
-        <p class="cap">Families moved into formal homes, then struggled with loan payments. Bougrâa had been a large bidonville since before Marjane, and new ones were still emerging there by 2013.</p>
         <ul class="pts">
           <li>ALEM moves families from Bougrâa and Génie, two bidonvilles on military land, to <span class="hl-p">El Bassatine</span> next door.</li>
           <li>Bougrâa is cleared. Génie has never been fully cleared.</li>
         </ul>
         <p class="stat"><b>95,000–155,000 DH</b> for one family’s plot and house (about $11,000–18,000)</p>
         <ul class="pts">
-          <li>To keep up, more family members go to work and families cut back on food.</li>
+          <li>To pay, families borrow from relatives, join savings circles and have more family members go to work.</li>
+          <li>Many build extra floors without permits, and some sell their plots informally.</li>
         </ul>
+        <p class="concl-thesis">The neighborhood is formal on paper. How it was paid for and built stays informal.</p>
         <p class="src">Mechkouri et al. 2011; Aujourd’hui le Maroc; Wislane News 2025; Agudal 2025.</p>
       </div>`,
     notes: `0:50. Drag the slider. Our first case is the program's success story. Bougrâa and Génie were two bidonvilles on military land, with about 1,700 households between them. ALEM moved families next door, to El Bassatine. Bougrâa's last shack came down with the wali and the housing minister there to watch. Génie was never fully cleared, and a 2025 video suggests people still live there.
 
-But look inside El Bassatine. More family members had to go to work, families cut back on food, and loan repayments took up nearly a third of household budgets. A plot and a house cost one family about 95,000 to 155,000 dirhams. So even in the success story, families traded a shack for debt, and by 2013 new bidonvilles were forming in Bougrâa again.`
+But look inside El Bassatine. More family members had to go to work, families cut back on food, and loan repayments took up nearly a third of household budgets. A plot and a house cost one family about 95,000 to 155,000 dirhams. So even in the success story, families traded a shack for debt.`
   },
 
   /* ---------------- 9b. GÉNIE TODAY (video) ---------------- */
@@ -355,12 +356,12 @@ But look inside El Bassatine. More family members had to go to work, families cu
       <div class="card">
         <p class="kicker"><span class="era">2004 – today</span></p>
         <h2>Ouislane</h2>
-        <p class="cap">The state relied on informal processes. It bought tribal land at the edge of the city, outside the formal land market, then built resettlement sites, one beside a cement plant.</p>
         <ul class="pts">
-          <li>With no state land left in the city, ERAC builds <span class="hl-p">Riad Ouislane</span>, <span class="hl-p">Boustane</span> and <span class="hl-p">Al Amal</span> at the edge.</li>
-          <li>Al Amal sits less than 100 m from a <span class="hl-h">cement plant</span>. UN-Habitat describes informal settlements as often sitting in environmentally hazardous areas, and housing this close to heavy industry fits that.</li>
-          <li><span class="hl">Douar Soussi</span>, an informal neighborhood, grows up nearby.</li>
+          <li>ERAC built <span class="hl-p">Riad Ouislane</span>, <span class="hl-p">Boustane</span> and <span class="hl-p">Al Amal</span> on the city’s expanding edge, using land acquired through informal transactions.</li>
+          <li>Al Amal sits less than 100 m from a <span class="hl-h">cement plant</span>, placing resettled households alongside heavy industry.</li>
+          <li>An informal neighborhood, <span class="hl">Douar Soussi</span>, subsequently grew nearby.</li>
         </ul>
+        <p class="concl-thesis">The state formalized housing through informal land acquisition, then relocated residents to the industrial edge of the city.</p>
         <p class="src">Mechkouri et al. 2011; Agudal 2025; Global Energy Monitor; Wikimapia; UN-Habitat 2015.</p>
       </div>`,
     notes: `0:45. Our second case is Ouislane, a separate commune northeast of the city. Here, the state itself relied on informal processes. By the mid-2000s there was no state land left inside Meknes, so ERAC bought tribal land here. In Morocco, much rural land is collective land, held by tribal communities under the oversight of the Interior Ministry, and the state can acquire it cheaply, outside the formal land market. Collective land like this was the largest source of land for VSB in Meknes, about a third of the total. ERAC built Riad Ouislane, Boustane and Al Amal on it. Al Amal sits less than 100 meters from a cement plant. UN-Habitat describes informal settlements as often sitting in environmentally hazardous areas, and housing this close to heavy industry fits that, even though the state built Al Amal to replace slums. And nearby, a new informal neighborhood, Douar Soussi, grew up. By 2013, new bidonvilles were forming in Ouislane. The program built the formal city and the informal one side by side.`
@@ -401,8 +402,8 @@ Drag the slider. Before VSB, about 100 herding families lived here. By around 20
       <div class="card">
         <h2>Slum-free depends on where you draw the line</h2>
         <ul class="pts">
-          <li>Nzala Raddaya sits just outside it, in a rural commune.</li>
-          <li>Today, bidonvilles are more common in the rural communes around Meknes than in the city.</li>
+          <li>Nzala Raddaya sits just beyond the city boundary, in a rural commune.</li>
+          <li>Today, bidonvilles are more prevalent in the rural and tribal areas surrounding Meknes than within the city itself.</li>
         </ul>
         <p class="concl-thesis">VSB didn’t eliminate informality. It pushed it past the city’s edge, and carried it into the new neighborhoods that were supposed to replace it.</p>
         <p class="src">Mechkouri et al. 2011; Hanchane & El Khazzan.</p>
@@ -513,14 +514,14 @@ Morocco's deadline is now 2030. If success is still counted in shacks demolished
 const CAPS = {
   morocco: 'Meknes sits on the Sa\u00efss plain, one of Morocco\u2019s richest farming regions, about two hours inland from Rabat. Today it has about 560,000 residents.',
   context: 'The French split the city in two: the medina and imperial city on one side of the ravine, the ville nouvelle and military quarter on the other. That split still shapes Meknes.',
-  marjane: 'The Marjane project moved bidonville families onto serviced plots on the southern edge of the city. It reached only half of the city\u2019s bidonvilles.',
+  marjane: 'The Marjane project moved bidonville families onto serviced plots at the city\u2019s southern edge.',
   aftermarjane: 'Marjane missed half the city\u2019s bidonvilles. Bougr\u00e2a, G\u00e9nie and Douar Jbala kept growing.',
   vsb: 'Morocco promised to clear every bidonville in its cities by 2010. In practice, the program mostly moved families onto plots at the edge.',
   meknes: 'Instead of shrinking, the count kept growing, and the deadline kept moving.',
-  bougraa: 'The program\u2019s success story. Families moved next door, to El Bassatine, but paid for their new homes with family loans, savings circles and extra work. Drag to compare.',
-  ouislane: 'With no state land left in the city, the program built on tribal land at the edge, where informal land sales were already common. Drag to compare.',
+  bougraa: 'The program\u2019s success story. Drag to compare.',
+  ouislane: 'With little state land left within the city, ERAC turned to tribal land on Meknes\u2019s outskirts, where informal land sales were already common. The state acquired land outside the formal market and built three resettlement sites. Drag to compare.',
   nzala: 'Just outside the city limit, below the landfill, a neighborhood of about 100 families grew past 1,000 households. Drag to compare.',
-  line: 'VSB counted only bidonvilles inside the city\u2019s official boundary. Many families rebuilt just outside it.',
+  line: 'VSB counted only bidonvilles within Meknes\u2019s official city limits. Families who rebuilt just beyond that boundary fell outside the program\u2019s definition of the problem.',
 };
 SLIDES.forEach((s) => { if (CAPS[s.id]) s.cap = CAPS[s.id]; });
 

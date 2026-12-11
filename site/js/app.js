@@ -175,7 +175,7 @@ if (new URLSearchParams(location.search).get('layout') === 'split') document.bod
       <div class="card tl-card">
         <div class="tl-scroll">
           <h2>A brief history of a divided city</h2>
-          <p class="cap">Scroll through Meknes’s history. Each period brings up a map of the city at the time.</p>
+          <p class="cap">Scroll through Meknes’s history.</p>
           ${s.timeline.map((e, k) => `
           <section class="tl-era" data-k="${k}">
             <p class="tl-yrs">${e.yrs}</p>
