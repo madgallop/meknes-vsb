@@ -446,12 +446,13 @@ So whether Meknes is slum-free depends on where you draw the line. VSB didn't el
     map: { center: MEKNES, zoom: 12.0, bounds: [[-5.612, 33.815], [-5.452, 33.945]], color: false, show: 'all', perimeter: [2011] },
     html: `
       <div class="card">
-        <h2>Housing as a right, not a debt</h2>
+        <h2>Recommendations</h2>
+        <p class="cap">Housing as a right, not a debt.</p>
         <ul class="pts">
-          <li>Upgrade neighborhoods in place, with residents in charge, as Thailand’s Baan Mankong program does.</li>
+          <li>Upgrade neighborhoods in place, with residents in charge, as Thailand’s <a href="https://sites.utexas.edu/internationalplanning/case-studies/baan-mankong-secure-housing-initiative-in-bangkok-thailand/" target="_blank" rel="noopener">Baan Mankong</a> program does.</li>
           <li>Fund the poorest families with grants, not debt.</li>
+          <li>Count <span class="acc">families housed</span>, not shacks demolished. Morocco’s new deadline is 2030, and without that change informality will keep moving past the line.</li>
         </ul>
-        <p class="concl-thesis">Morocco’s new deadline is 2030. Unless it starts counting <span class="acc">families housed</span>, not shacks demolished, informality will keep moving past the line.</p>
         <p class="src">Morocco Constitution 2011, Art. 31; Baan Mankong (CODI, Thailand); Lucci et al. 2016; UN Special Rapporteur on adequate housing 2018.</p>
         <p class="end-links"><a class="end-link" href="methods.html" target="_blank" rel="noopener">How this was made</a><a class="end-link" href="references.html" target="_blank" rel="noopener">References</a></p>
       </div>`,
