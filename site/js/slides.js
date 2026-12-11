@@ -48,7 +48,7 @@ const SLIDES = [
         <p class="kicker">Meknes, Morocco · 2004–2026</p>
         <h1>Declared<br>Slum-Free?</h1>
         <p class="sub">In 2004, a national newspaper predicted Meknes would be Morocco's first city without bidonvilles. Twenty-two years later, it still hasn't been declared slum-free.</p>
-        <p class="sub">A spatial investigation of how Morocco's Villes Sans Bidonvilles program produced informality in Meknes, using historic maps, satellite imagery, and media reports.</p>
+        <p class="sub">This spatial investigation traces how Morocco's Villes Sans Bidonvilles program produced informality in Meknes, using historic maps, satellite imagery, and media reports.</p>
         <p class="terms-link-row"><button class="terms-link" type="button">A note on terminology</button></p>
         <p class="byline">Madeleine Gallop · Columbia GSAPP</p>
       </div>`,
