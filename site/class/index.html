@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Promised Slum-Free: Meknes and the Villes Sans Bidonvilles Program</title>
+
+  <!-- Fonts: Inter Tight (headings), Inter (text), IBM Plex Mono (data labels), IBM Plex Sans Arabic (quotes) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;1,8..60,400;1,8..60,500&family=Schibsted+Grotesk:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Sans+Arabic:wght@400;500&display=swap" rel="stylesheet">
+
+  <!-- MapLibre GL (open-source map renderer) -->
+  <link href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css" rel="stylesheet">
+  <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+
+  <link href="css/style.css" rel="stylesheet">
+</head>
+<body>
+  <!-- Map sits behind every slide -->
+  <div id="map"></div>
+  <div id="map-shade"></div>
+
+  <!-- Slides are rendered here from js/slides.js -->
+  <main id="stage" aria-live="polite"></main>
+
+  <!-- Map legend (shown on map slides) -->
+  <aside id="legend" class="hidden">
+    <div class="legend-row" data-k="informal"><span class="sw sw-informal"></span>Informality that persists or grows</div>
+    <div class="legend-row" data-k="resettle"><span class="sw sw-resettle"></span>Resettlement site</div>
+    <div class="legend-row" data-k="cleared"><span class="sw sw-cleared"></span>Cleared bidonville</div>
+    <div class="legend-row" data-k="upgraded"><span class="sw sw-upgraded"></span>Upgraded in place</div>
+    <div class="legend-row legend-perim" data-year="2011" data-k="perimeter"><span class="sw sw-perimeter"></span>Urban perimeter, c. 2010</div>
+    <div class="legend-row" data-k="hazard" id="legend-hazard" style="display:none"><span class="sw sw-hazard"></span>Environmental hazard</div>
+    <div class="legend-row" data-k="core" id="legend-core" style="display:none"><span class="sw sw-core"></span>Historic city, Prost plan (1915)</div>
+    <div class="legend-row" data-k="military" id="legend-military" style="display:none"><span class="sw sw-military"></span>Military land</div>
+    <div class="legend-row" data-k="railway" style="display:none"><span class="sw sw-rail"></span>Railway</div>
+  </aside>
+
+  <!-- Bottom navigation: timeline + controls -->
+  <nav id="nav">
+    <button id="prev" aria-label="Previous slide">&larr;</button>
+    <div id="nav-timeline">
+      <div id="nav-track"></div>
+      <div id="nav-ticks"></div>
+      <div id="nav-cursor"></div>
+    </div>
+    <div id="nav-meta">
+      <span id="nav-chapter"></span>
+      <span id="nav-count"></span>
+    </div>
+    <button id="next" aria-label="Next slide">&rarr;</button>
+  </nav>
+
+  <!-- Speaker notes (press N) -->
+  <aside id="notes" class="hidden">
+    <div class="notes-head">Speaker notes <span>N to hide</span></div>
+    <div id="notes-body"></div>
+  </aside>
+
+  <div id="help" class="hidden">
+    <b>&larr; &rarr;</b> or <b>space</b>: move &nbsp;·&nbsp; <b>F</b>: fullscreen &nbsp;·&nbsp; <b>N</b>: speaker notes &nbsp;·&nbsp; <b>?</b>: this help
+  </div>
+
+  <script src="js/slides.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
