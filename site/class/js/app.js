@@ -7,7 +7,7 @@
   // Trial layout: ?layout=split puts the text in a fixed panel on the left and the map on the right.
   // Show working tools (georeference button) only when running locally or with ?dev
 if (['localhost', '127.0.0.1', ''].includes(location.hostname) || new URLSearchParams(location.search).has('dev')) document.body.classList.add('dev');
-if (new URLSearchParams(location.search).get('layout') === 'split') document.body.classList.add('split', 'dark-cards');
+if (new URLSearchParams(location.search).get('layout') !== 'float') document.body.classList.add('split', 'dark-cards');
   const SPLIT = document.body.classList.contains('split');
 
   // Dim only the raster imagery, not the whole map container. A CSS filter on

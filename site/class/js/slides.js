@@ -479,7 +479,8 @@ Second, informality moved inside the new subdivisions, where 'formal' neighborho
 
   /* ---------------- 13. WHAT COULD CHANGE ---------------- */
   {
-    id: 'different', chapter: 'What could change', tick: 9, type: 'full',
+    id: 'different', chapter: 'What could change', tick: 9, type: 'map',
+    map: { center: MEKNES, zoom: 12.0, bounds: [[-5.612, 33.815], [-5.452, 33.945]], color: false, show: 'all', perimeter: [2011] },
     notes: `So what would I do differently? As a planner, I'd start from a premise that's actually already written into Morocco’s 2011 constitution: housing as a right, not a debt trap.
 
 First, I’d make upgrading in place the default and put residents in charge. Borj Moulay Omar proved that upgrading works in Meknes, and other cases like Thailand’s Baan Mankong program show how to do it at scale, channeling loans and grants directly to community cooperatives so residents design their own upgrades instead of being pushed to the periphery.
@@ -491,17 +492,18 @@ Third, take land off the speculative market. Holding land in community trusts ke
 Finally, shift power from appointed officials to residents and elected councils, so the people who live with these decisions help make them.
 
 Morocco's latest VSB deadline is 2030. As long as the state continues to measure success as shacks demolished, informality will keep spilling past the city line. To get different results, Morocco has to shift its focus from clearing sites to keeping families securely housed. Thank you.`,
-    map: { center: MEKNES, zoom: 12, color: false, show: [] },
     html: `
-      <div class="full bg-lime vsb-slide">
-        <h2>Housing as a right, not a debt</h2>
-        <ul class="pts recs">
-          <li><b>Upgrade in place, led by residents.</b> Fund community cooperatives directly to plan their own upgrades, as Thailand’s Baan Mankong program does.</li>
-          <li><b>Grants, not loans.</b> Fund the poorest families directly, with no demolish-first or pay-first rules.</li>
-          <li><b>Take housing off the market.</b> Use collective titles that can’t be resold, put public and military land toward housing, and tax vacant land.</li>
-          <li><b>Shift power to residents.</b> Elected councils and residents decide, not appointed officials, and success means families housed, not shacks demolished.</li>
+      <div class="card">
+        <h2>Recommendations</h2>
+        <p class="cap">Housing as a right, not a debt.</p>
+        <ul class="pts">
+          <li>Upgrade neighborhoods in place, with residents in charge, as Thailand’s <a href="https://sites.utexas.edu/internationalplanning/case-studies/baan-mankong-secure-housing-initiative-in-bangkok-thailand/" target="_blank" rel="noopener">Baan Mankong</a> program does.</li>
+          <li>Fund the poorest families with grants, not debt, with no demolish-first or pay-first rules.</li>
+          <li>Take housing off the market: collective titles that can’t be resold, public and military land put toward housing, and a tax on vacant land.</li>
+          <li>Shift power to elected councils and residents, and count <span class="acc">families housed</span>, not shacks demolished. Morocco’s new deadline is 2030, and without that change informality will keep moving past the line.</li>
         </ul>
         <p class="src">Morocco Constitution 2011, Art. 31; Baan Mankong (CODI, Thailand); Lucci et al. 2016; UN Special Rapporteur on adequate housing 2018.</p>
+        <p class="end-links"><a class="end-link" href="methods.html" target="_blank" rel="noopener">How this was made</a><a class="end-link" href="references.html" target="_blank" rel="noopener">References</a></p>
       </div>`,
   },
 
