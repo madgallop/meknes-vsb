@@ -509,6 +509,4 @@ So whether Meknes is slum-free depends on where you draw the line. VSB didn't el
 
 Morocco's deadline is now 2030. If success is still counted in shacks demolished and cities declared, informality will keep moving past the line. To get different results, Morocco has to start counting families housed. Thank you.`
   },
-
-
-
+];
