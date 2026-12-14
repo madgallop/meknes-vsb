@@ -4,6 +4,18 @@
 (function () {
   'use strict';
 
+  // Trial layout: ?layout=split puts the text in a fixed panel on the left and the map on the right.
+  // Show working tools (georeference button) only when running locally or with ?dev
+if (['localhost', '127.0.0.1', ''].includes(location.hostname) || new URLSearchParams(location.search).has('dev')) document.body.classList.add('dev');
+if (new URLSearchParams(location.search).get('layout') === 'split') document.body.classList.add('split', 'dark-cards');
+  const SPLIT = document.body.classList.contains('split');
+
+  // Dim only the raster imagery, not the whole map container. A CSS filter on
+  // #map would also desaturate the VSB vector markers and their amber glow.
+  const dimMapStyle = document.createElement('style');
+  dimMapStyle.textContent = 'body.dim #map { filter: none !important; }';
+  document.head.appendChild(dimMapStyle);
+
   const COLORS = {
     informal: '#B6DB00',
     resettle: '#6338EE',
@@ -56,9 +68,50 @@
   const HISTORIC = {
     '1912':  { url: 'img/historic/meknes_1912.png',  coords: [[-5.577886, 33.912722], [-5.524736, 33.909169], [-5.517685, 33.859989], [-5.570835, 33.863544]] },
     'prost': { url: 'img/historic/meknes_prost.png', coords: [[-5.576456, 33.910777], [-5.522870, 33.912689], [-5.523007, 33.869683], [-5.576593, 33.867769]] },
+    '1918':  { url: 'img/historic/meknes_1918.jpg', coords: [[-5.570955, 33.922891], [-5.529828, 33.918951], [-5.536816, 33.868297], [-5.577943, 33.872237]] },
+    '1982':  { url: 'img/historic/meknes_1982.jpg', coords: [[-5.597664, 33.920299], [-5.489592, 33.920038], [-5.489828, 33.852357], [-5.597899, 33.852618]] },
+    '1942':  { url: 'img/historic/meknes_1942.jpg', coords: [[-5.58076, 33.912907], [-5.530802, 33.912957], [-5.530531, 33.859023], [-5.580489, 33.858973]] },
     'ge2026': { url: 'img/bougraa_ge_2026.jpg', gray: true, coords: [[-5.520916, 33.892213], [-5.491307, 33.892188], [-5.491326, 33.876815], [-5.520935, 33.87684]] },
   };
   const contextMarkers = [];
+  const vsbMarkers = [];
+  let vsbOn = false;
+  // Place every VSB city label so that none overlaps a dot, another label or a map label.
+  function declutterVsb() {
+    if (!map) return;
+    vsbMarkers.forEach((v) => { v.el.style.display = vsbOn ? '' : 'none'; });
+    if (!vsbOn) return;
+    const mapR = map.getContainer().getBoundingClientRect();
+    const obstacles = [];
+    contextMarkers.forEach((c) => {
+      if (c.el.style.display === 'none' || !c.el.isConnected) return;
+      const r = c.el.getBoundingClientRect(); if (r.width) obstacles.push([r.left - 3, r.top - 2, r.right + 3, r.bottom + 2]);
+    });
+    const P = vsbMarkers.map((v) => { const q = map.project(v.ll); return { x: q.x + mapR.left, y: q.y + mapR.top }; });
+    P.forEach((q) => obstacles.push([q.x - 9, q.y - 9, q.x + 9, q.y + 9]));
+    const hit = (b) => obstacles.some((o) => !(b[2] < o[0] || b[0] > o[2] || b[3] < o[1] || b[1] > o[3]));
+    const inside = (b) => b[0] >= mapR.left + 4 && b[2] <= mapR.right - 4 && b[1] >= mapR.top + 4 && b[3] <= mapR.bottom - 4;
+    // crowded cities first, so they get the best positions
+    const order = vsbMarkers.map((v, i) => i).sort((a, b) => {
+      const crowd = (i) => P.filter((q, j) => j !== i && Math.hypot(q.x - P[i].x, q.y - P[i].y) < 60).length;
+      return crowd(b) - crowd(a);
+    });
+    order.forEach((i) => {
+      const v = vsbMarkers[i], w = v.el.offsetWidth, h = v.el.offsetHeight, q = P[i];
+      let best = null;
+      for (let d = 14; d <= 120 && !best; d += 10) {
+        const dirs = [[1, 0], [-1, 0], [0, -1], [0, 1], [1, -1], [1, 1], [-1, -1], [-1, 1], [0.5, -1], [-0.5, -1], [0.5, 1], [-0.5, 1], [1, -0.5], [-1, -0.5], [1, 0.5], [-1, 0.5]];
+        for (const [ux, uy] of dirs) {
+          const dx = ux * (d + (ux ? w / 2 : 0)), dy = uy * (d * 0.6 + (uy ? h / 2 : 0));
+          const b = [q.x + dx - w / 2 - 2, q.y + dy - h / 2 - 1, q.x + dx + w / 2 + 2, q.y + dy + h / 2 + 1];
+          if (inside(b) && !hit(b)) { best = { dx, dy, b }; break; }
+        }
+      }
+      if (!best) best = { dx: w / 2 + 14, dy: 0, b: [q.x + 14, q.y - h / 2, q.x + 14 + w, q.y + h / 2] };
+      v.marker.setOffset([best.dx, best.dy]);
+      obstacles.push(best.b);
+    });
+  }
   const hazardMarkers = [];
   const perimMarkers = [];
   const PERIM_LABELS = [
@@ -69,6 +122,7 @@
   let current = 0;
   let map = null;
   let mapReady = false;
+  let catColorExpr = null, ptsStrokeExpr = null;
   const labelMarkers = [];
 
   /* ---------- Data helpers ---------- */
@@ -116,9 +170,58 @@
     el.className = 'slide slide-' + s.type;
     el.id = 'slide-' + s.id;
     el.innerHTML = s.html + (s.compare ? compareHTML(s.compare) : '');
+    if (s.timeline) {
+      el.innerHTML = `
+      <div class="card tl-card">
+        <div class="tl-scroll">
+          <h2>A brief history of a divided city</h2>
+          <p class="cap">Scroll through Meknes’s history.</p>
+          ${s.timeline.map((e, k) => `
+          <section class="tl-era" data-k="${k}">
+            <p class="tl-yrs">${e.yrs}</p>
+            <h3 class="tl-name">${e.name}</h3>
+            <p>${e.text}</p>
+            ${e.map.historic && e.src ? `<p class="src">${e.src}</p>` : ''}
+            ${e.pending ? `<p class="tl-pending-note">Map to come: ${e.pending}</p>` : ''}
+          </section>`).join('')}
+          <div class="tl-end"></div>
+        </div>
+        <div class="tl-periods">${s.timeline.map((e, k) => `<button data-k="${k}"><i></i><span>${e.short || e.yrs}</span></button>`).join('')}</div>
+      </div>
+      <div class="tl-maplabel"></div>`;
+    }
+    if (s.video) {
+      const v = s.video;
+      el.insertAdjacentHTML('beforeend', `
+      <figure class="vid">
+        <div class="vid-frame">
+          <video src="${v.src}" poster="${v.poster || ''}" loop playsinline preload="none"></video>
+          <button class="vid-sound" type="button" aria-label="Turn sound off">Sound on</button>
+          <div class="vid-sub" aria-live="off"></div>
+        </div>
+        <figcaption>${v.credit || ''}</figcaption>
+      </figure>`);
+    }
+    if (s.cap) {
+      const cap = `<p class="cap">${s.cap}</p>`;
+      const h2 = el.querySelector('.card h2, .full h2');
+      const capCard = el.querySelector('.card.caption');
+      if (h2) h2.insertAdjacentHTML('afterend', cap);
+      else if (capCard) capCard.querySelector('.kicker').insertAdjacentHTML('afterend', cap);
+      else el.insertAdjacentHTML('beforeend', `<div class="card cap-card">${cap}</div>`);
+    }
     stage.appendChild(el);
     if (s.compare) {
       wireCompare(el, s.compare);
+    }
+    if (s.timeline) wireTimeline(el, s);
+    if (s.video) {
+      const vid = el.querySelector('video'), sub = el.querySelector('.vid-sub');
+      vid.addEventListener('timeupdate', () => {
+        const t = vid.currentTime, c = s.video.cues.find((q) => t >= q[0] && t < q[1]);
+        const txt = c ? c[2] : '';
+        if (sub.dataset.t !== txt) { sub.dataset.t = txt; sub.innerHTML = txt ? `<span>${txt}</span>` : ''; }
+      });
     }
   });
 
@@ -134,6 +237,66 @@
       </div>`;
   }
 
+  // Vertical timeline: the era nearest the top of the panel decides which map is shown.
+  function wireTimeline(el, s) {
+    const sc = el.querySelector('.tl-scroll'), eras = [...el.querySelectorAll('.tl-era')];
+    const btns = [...el.querySelectorAll('.tl-periods button')], lab = el.querySelector('.tl-maplabel');
+    s._era = -1;
+    s.setEra = (k, force) => {
+      if (k === s._era && !force) return;
+      s._era = k;
+      eras.forEach((x, j) => x.classList.toggle('on', j === k));
+      btns.forEach((b, j) => { b.classList.toggle('on', j === k); b.classList.toggle('past', j < k); });
+      const e = s.timeline[k];
+      lab.innerHTML = e.pending ? `<span>${e.yrs}</span>Map to come: ${e.pending}` : (e.label ? `<span>${e.label}</span>` : '');
+      lab.classList.toggle('pending', !!e.pending);
+      el.classList.toggle('tl-pending', !!e.pending);
+      if (el.classList.contains('active')) document.body.classList.toggle('dim', !!e.pending);
+      if (el.classList.contains('active')) {
+        const mm = Object.assign({}, s.map, e.map);
+        applyMap({ id: s.id, map: mm });
+        document.body.classList.toggle('no-labels', !!mm.noLabels);
+        document.getElementById('legend').classList.toggle('hidden', mm.legend === false && mm.context !== true);
+      }
+    };
+    const pick = () => {
+      const top = sc.getBoundingClientRect().top + sc.clientHeight * 0.35;
+      let k = 0;
+      eras.forEach((x, j) => { if (x.getBoundingClientRect().top <= top) k = j; });
+      s.setEra(k);
+    };
+    sc.addEventListener('scroll', () => requestAnimationFrame(pick), { passive: true });
+    btns.forEach((b) => b.addEventListener('click', () => {
+      const x = eras[+b.dataset.k];
+      sc.scrollTo({ top: x.offsetTop - eras[0].offsetTop + (+b.dataset.k ? 40 : 0), behavior: 'smooth' });
+    }));
+    sc.addEventListener('keydown', (e) => { if (['ArrowUp', 'ArrowDown'].includes(e.key)) e.stopPropagation(); });
+  }
+
+  // "A note on terms" overlay (replaces the old terms slide)
+  const termsBox = document.createElement('div');
+  termsBox.id = 'terms-overlay'; termsBox.className = 'hidden';
+  termsBox.innerHTML = `<div class="terms-pop" role="dialog" aria-label="A note on terms"><button class="terms-close" type="button" aria-label="Close">×</button><p class="kicker">A note on terms</p>${typeof TERMS_HTML !== 'undefined' ? TERMS_HTML : ''}</div>`;
+  document.body.appendChild(termsBox);
+  document.addEventListener('click', (e) => {
+    if (e.target.closest('.terms-link')) { termsBox.classList.remove('hidden'); return; }
+    if (e.target.closest('.terms-close') || e.target === termsBox) termsBox.classList.add('hidden');
+  });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') termsBox.classList.add('hidden'); });
+
+  function setSoundBtn(v) {
+    const b = v.parentElement.querySelector('.vid-sound'); if (!b) return;
+    b.textContent = v.muted ? 'Sound off' : 'Sound on';
+    b.classList.toggle('off', v.muted);
+    b.setAttribute('aria-label', v.muted ? 'Turn sound on' : 'Turn sound off');
+  }
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest('.vid-sound'); if (!b) return;
+    const v = b.parentElement.querySelector('video');
+    v.muted = !v.muted; window.__muted = v.muted; if (v.paused) v.play().catch(() => {});
+    setSoundBtn(v);
+  });
+
   function wireCompare(el, c) {
     const box = el.querySelector('.compare');
     const after = box.querySelector('.after');
@@ -141,7 +304,8 @@
     const range = box.querySelector('input');
     const set = (v) => { after.style.clipPath = `inset(0 0 0 ${v}%)`; handle.style.left = v + '%'; };
     range.addEventListener('input', () => set(range.value));
-    range.addEventListener('keydown', (e) => e.stopPropagation());
+    range.tabIndex = -1;
+    range.addEventListener('keydown', (e) => e.preventDefault());  // sliders are mouse/touch only; arrow keys still change slides
     set(50);
     if (c.corners) { box.classList.add('geo'); GEO.push({ box, c }); }
     if (c.alts) {
@@ -305,6 +469,29 @@
     ticksEl.appendChild(d);
   });
 
+  /* ---------- Chapter dots (grouped by chapter, name on hover) ---------- */
+  const dotsEl = document.createElement('div');
+  dotsEl.id = 'nav-dots';
+  document.getElementById('nav-timeline').appendChild(dotsEl);
+  const DOT_GROUP = (c) => (c === 'Meknes in context' ? 'Introduction' : c);
+  const dots = [];
+  let grp = null, gName = null;
+  SLIDES.forEach((s, i) => {
+    const name = DOT_GROUP(s.chapter);
+    if (name !== gName) {
+      grp = document.createElement('div');
+      grp.className = 'grp';
+      grp.dataset.title = name;
+      dotsEl.appendChild(grp);
+      gName = name;
+    }
+    const d = document.createElement('i');
+    d.title = '';
+    d.addEventListener('click', () => go(i));
+    grp.appendChild(d);
+    dots.push(d);
+  });
+
   /* ---------- Navigation ---------- */
   function go(i) {
     current = Math.max(0, Math.min(SLIDES.length - 1, i));
@@ -314,16 +501,35 @@
     document.getElementById('nav-count').textContent =
       String(current + 1).padStart(2, '0') + ' / ' + String(SLIDES.length).padStart(2, '0');
     cursor.style.left = pos(s.tick) + '%';
+    dots.forEach((d, k) => { d.classList.toggle('on', k === current); d.classList.toggle('past', k < current); });
+    [...dotsEl.children].forEach((g) => g.classList.toggle('here', g.contains(dots[current])));
+    document.getElementById('nav-count').textContent =
+      (TICKS[s.tick] ? TICKS[s.tick] + '  ·  ' : '') + String(current + 1).padStart(2, '0') + ' / ' + String(SLIDES.length).padStart(2, '0');
+    document.body.classList.toggle('dim', !!(s.map && s.map.dim));
+    document.body.classList.toggle('on-refs', s.id === 'sources');
+    document.body.classList.toggle('on-last', current === SLIDES.length - 1);
+    document.getElementById('next').innerHTML = current === SLIDES.length - 1 ? 'Start over \u21BA' : '&rarr;';
+    document.body.classList.toggle('no-labels', !!(s.map && s.map.noLabels));
+    document.querySelectorAll('.slide video').forEach((v) => {
+      if (v.closest('.slide').classList.contains('active')) {
+        v.preload = 'auto'; v.currentTime = 0; v.muted = !!window.__muted;
+        const p = v.play();
+        // Browsers can refuse sound before the reader has clicked anything: fall back to muted, with the button to turn sound on.
+        if (p) p.catch(() => { v.muted = true; v.play().catch(() => {}); }).finally(() => setSoundBtn(v));
+        setSoundBtn(v);
+      } else v.pause();
+    });
     [...ticksEl.children].forEach((t, k) => t.classList.toggle('past', k <= s.tick));
     document.getElementById('legend').classList.toggle('hidden', s.type !== 'map' || (s.map && s.map.legend === false && s.map.context !== true));
     document.body.classList.toggle('shade-off', s.map && s.map.shade === false);
     document.getElementById('notes-body').textContent = s.notes || '';
     try { history.replaceState(null, '', '#' + (current + 1)); } catch (e) { /* file:// in some browsers */ }
     applyMap(s);
+    if (s.timeline) s.setEra(Math.max(0, s._era), true);
   }
 
   document.getElementById('prev').addEventListener('click', () => go(current - 1));
-  document.getElementById('next').addEventListener('click', () => go(current + 1));
+  document.getElementById('next').addEventListener('click', () => go(current === SLIDES.length - 1 ? 0 : current + 1));
   document.addEventListener('keydown', (e) => {
     if (['ArrowRight', 'PageDown', ' '].includes(e.key)) { e.preventDefault(); go(current + 1); }
     else if (['ArrowLeft', 'PageUp'].includes(e.key)) { e.preventDefault(); go(current - 1); }
@@ -360,11 +566,17 @@
     });
 
     map.on('load', async () => {
-      const [polys, pts, perim] = await Promise.all([
+      const [polys, pts, perim, vsbContracts, historicConfig, preMarjaneSites] = await Promise.all([
         loadJSON('data/sites_polygons.geojson'),
         loadJSON('data/sites_points.geojson'),
         loadJSON('data/perimeter.geojson'),
+        loadJSON('data/vsb_contracts_2004.geojson'),
+        loadJSON('data/historic_maps.json'),
+        loadJSON('data/bidonvilles_pre_marjane.geojson'),
       ]);
+      // The georeferencing tool exports this small config file. It can add or update
+      // historic overlays without editing the code in this file.
+      if (historicConfig && historicConfig.maps) Object.assign(HISTORIC, historicConfig.maps);
       const hazards = await loadJSON('data/hazards.geojson');
       // Hidden for now (data kept in /data): air base, Riad Ouislane new town, Hay Zitoune district
       const HIDDEN = ['air_base', 'riad_ouislane_new', 'hay_zitoune'];
@@ -405,6 +617,7 @@
       POLYDATA = normalize(polys || EMPTY);
       map.addSource('polys', { type: 'geojson', data: POLYDATA });
       map.addSource('points', { type: 'geojson', data: pointData });
+      map.addSource('pre-marjane-sites', { type: 'geojson', data: preMarjaneSites || EMPTY });
       map.addSource('perimeter', { type: 'geojson', data: perim || EMPTY });
 
       const catColor = ['match', ['get', '_cat'],
@@ -476,13 +689,37 @@
         layout: { visibility: 'none' },
         paint: { 'circle-radius': ['case', ['get', 'main'], 6, 3.5], 'circle-color': ['case', ['get', 'main'], '#FFFFFF', '#C9CBD0'],
                  'circle-stroke-color': '#1F2023', 'circle-stroke-width': 1.5 } });
+
+      // 2004 VSB contract locations: separate from the lime settlement layer.
+      // Points are approximate city / administrative-area centers, not contract boundaries.
+      map.addSource('vsb-contracts', { type: 'geojson', data: vsbContracts || EMPTY });
+      map.addLayer({ id: 'vsb-contract-glow', type: 'circle', source: 'vsb-contracts',
+        layout: { visibility: 'none' },
+        paint: { 'circle-radius': 24, 'circle-color': '#E8B978', 'circle-opacity': 0.42, 'circle-blur': 0.75 } });
+      map.addLayer({ id: 'vsb-contract-ring', type: 'circle', source: 'vsb-contracts',
+        layout: { visibility: 'none' },
+        paint: { 'circle-radius': 8, 'circle-color': '#E8B978', 'circle-opacity': 0.88,
+          'circle-stroke-color': '#FFE2B2', 'circle-stroke-width': 1.4 } });
+      map.addLayer({ id: 'vsb-contract-core', type: 'circle', source: 'vsb-contracts',
+        layout: { visibility: 'none' },
+        paint: { 'circle-radius': 2.7, 'circle-color': '#FFF1D8',
+          'circle-stroke-color': '#342D24', 'circle-stroke-width': 1 } });
+      // City names for the contract points; placed without overlaps by declutterVsb()
+      ((vsbContracts && vsbContracts.features) || []).forEach((f) => {
+        const el = document.createElement('div');
+        el.className = 'ctx-label minor vsb-name';
+        el.textContent = f.properties.name; el.style.display = 'none';
+        const marker = new maplibregl.Marker({ element: el, anchor: 'center' }).setLngLat(f.geometry.coordinates).addTo(map);
+        vsbMarkers.push({ el, marker, ll: f.geometry.coordinates, name: f.properties.name });
+      });
+
       CONTEXT_LABELS.forEach((l) => {
         const el = document.createElement('div');
         el.className = 'ctx-label' + (l.g === 'city' && !l.river ? ' historic' : '') + (l.part ? ' part' : '') + (l.river ? ' river' : '') + (l.city ? ' city' : '') + (l.minor ? ' minor' : '') + (l.terrain ? ' terrain' : '') + (l.country ? ' country' : '') + (l.small ? ' small' : '');
         el.innerHTML = l.star ? `${l.text} <span class="star" title="Capital">★</span>` : l.text + (l.sub ? `<small>${l.sub}</small>` : '');
         el.style.display = 'none';
         const m = new maplibregl.Marker({ element: el, anchor: l.anchor, offset: l.offset || [0, 0] }).setLngLat(l.at).addTo(map);
-        contextMarkers.push({ g: l.g, el });
+        contextMarkers.push({ g: l.g, el, key: l.key, part: !!l.part });
       });
 
       // Polygons: halo + outline; cleared sites dashed.
@@ -499,10 +736,26 @@
         layout: { 'line-cap': 'round' }, paint: { 'line-color': catColor, 'line-width': 2.2, 'line-dasharray': [0.1, 2] } });
 
       // Points
+      catColorExpr = catColor;
+      ptsStrokeExpr = ['case', ['==', ['get', '_cat'], 'resettle'], 'rgba(255,255,255,.7)', '#111214'];
       map.addLayer({ id: 'pts', type: 'circle', source: 'points',
         paint: { 'circle-radius': 6, 'circle-color': catColor,
-          'circle-stroke-color': ['case', ['==', ['get', '_cat'], 'resettle'], 'rgba(255,255,255,.7)', '#111214'],
+          'circle-stroke-color': ptsStrokeExpr,
           'circle-stroke-width': 1.5 } });
+
+      // Historical bidonville locations digitized from the pre-Marjane scan.
+      // All locations use one shared symbol: approximate points, not settlement boundaries.
+      // Soft outer glow + brighter inner halo + crisp core. All points share one lime style.
+      map.addLayer({ id: 'pre-marjane-glow', type: 'circle', source: 'pre-marjane-sites',
+        layout: { visibility: 'none' },
+        paint: { 'circle-radius': 9, 'circle-color': '#B6DB00', 'circle-opacity': 0.3, 'circle-blur': 0.8 } });
+      map.addLayer({ id: 'pre-marjane-halo', type: 'circle', source: 'pre-marjane-sites',
+        layout: { visibility: 'none' },
+        paint: { 'circle-radius': 4.5, 'circle-color': '#DFFF55', 'circle-opacity': 0.4, 'circle-blur': 0.4 } });
+      map.addLayer({ id: 'pre-marjane-points', type: 'circle', source: 'pre-marjane-sites',
+        layout: { visibility: 'none' },
+        paint: { 'circle-radius': 3.8, 'circle-color': '#C6F000', 'circle-opacity': 1,
+          'circle-stroke-color': '#14161C', 'circle-stroke-width': 1.3 } });
 
       // Labels as HTML markers (no font server needed)
       pointData.features.forEach((f) => {
@@ -514,12 +767,21 @@
         labelMarkers.push({ id: f.properties.id, marker: m, el, ll: f.geometry.coordinates });
       });
 
+      map.on('click', 'pre-marjane-points', (e) => {
+        const p = e.features[0].properties;
+        new maplibregl.Popup({ closeButton: false })
+          .setLngLat(e.lngLat)
+          .setHTML(`<b>${p.name || 'Bidonville'}</b>`)
+          .addTo(map);
+      });
+      map.on('mouseenter', 'pre-marjane-points', () => (map.getCanvas().style.cursor = 'pointer'));
+      map.on('mouseleave', 'pre-marjane-points', () => (map.getCanvas().style.cursor = ''));
       ['pts', 'poly-fill'].forEach((layer) => {
         map.on('click', layer, (e) => {
           const p = e.features[0].properties;
           new maplibregl.Popup({ closeButton: false })
             .setLngLat(e.lngLat)
-            .setHTML(`<b>${p.name || p.id}</b><br><span class="mono">${[p.role, p.outcome, p.households && p.households + ' households'].filter(Boolean).join(' · ')}</span>`)
+            .setHTML(`<b>${p.name || p.id}</b>`)
             .addTo(map);
         });
         map.on('mouseenter', layer, () => (map.getCanvas().style.cursor = 'pointer'));
@@ -529,6 +791,7 @@
       mapReady = true;
       map.on('move', updateGeo); map.on('resize', updateGeo); updateGeo();
       map.on('moveend', declutter); map.on('resize', declutter);
+      map.on('moveend', declutterVsb); map.on('resize', declutterVsb);
       applyMap(SLIDES[current]);
     });
   }
@@ -539,38 +802,25 @@
     if (m.bounds) {
       const cEl = document.querySelector('#slide-' + s.id + ' .card');
       const card = (cEl && cEl.offsetWidth) || Math.min(400, window.innerWidth * 0.30);
-      map.fitBounds(m.bounds, { padding: Object.assign({ left: card + 48 + 50, top: 30, right: 150, bottom: 30 }, m.pad || {}), speed: 0.8, curve: 1.4, essential: true });
+      map.fitBounds(m.bounds, { padding: Object.assign(SPLIT ? { left: 50, top: 50, right: 190, bottom: 50 } : { left: card + 48 + 50, top: 30, right: 150, bottom: 30 }, m.pad || {}), speed: 0.8, curve: 1.4, essential: true, ...(m.instant ? { duration: 0, animate: false } : {}) });
     } else {
-      map.flyTo({ center: m.center, zoom: m.zoom, speed: 0.8, curve: 1.4, essential: true });
+      if (m.instant) map.jumpTo({ center: m.center, zoom: m.zoom });
+      else map.flyTo({ center: m.center, zoom: m.zoom, speed: 0.8, curve: 1.4, essential: true });
     }
-    const isVsbOverview = !!m.vsbCities;
-
-    // Keep the national imagery dark and grayscale,
-    // but apply the treatment to the raster only.
-    map.setPaintProperty(
-      'imagery',
-      'raster-saturation',
-      isVsbOverview ? -1 : (m.color ? 0 : -1)
-    );
-
-    map.setPaintProperty(
-      'imagery',
-      'raster-brightness-min',
-      isVsbOverview ? 0 : (m.color ? 0 : 0.12)
-    );
-
-    map.setPaintProperty(
-      'imagery',
-      'raster-brightness-max',
-      isVsbOverview ? 0.62 : 1
-    );
+    // Preserve the subdued grayscale look on summary slides, but apply it to
+    // the raster tiles only. Vector evidence (including the amber VSB glow)
+    // stays crisp and in color above the imagery.
+    const dimRaster = !!m.dim;
+    map.setPaintProperty('imagery', 'raster-saturation', dimRaster ? -0.85 : (m.color ? 0 : -1));
     if (map.getSource('cone')) map.getSource('cone').setData(m.cone ? { type: 'FeatureCollection', features: [{ type: 'Feature', properties: {}, geometry: { type: 'Polygon', coordinates: [m.cone] } }] } : EMPTY);
+    map.setPaintProperty('imagery', 'raster-brightness-min', dimRaster ? 0.12 : (m.color ? 0 : 0.12));
+    map.setPaintProperty('imagery', 'raster-brightness-max', dimRaster ? 0.62 : 1);
     Object.keys(HISTORIC).forEach((k) => {
       const on = m.historic === k;
       map.setLayoutProperty('hist-' + k, 'visibility', on ? 'visible' : 'none');
       if (on) map.setPaintProperty('hist-' + k, 'raster-opacity', m.histOpacity ?? 1);
     });
-    document.querySelectorAll('.hist-op').forEach((el) => { el.value = Math.round((1 - (m.histOpacity ?? 1)) * 100); });
+    document.querySelectorAll('.hist-op').forEach((el) => { el.value = Math.round((1 - (m.histOpacity ?? 1)) * 100); el.style.setProperty('--p', el.value + '%'); });
 
     const show = m.show === 'all' ? null : (m.show || []);
     const idFilter = show ? ['in', ['get', 'id'], ['literal', show]] : null;
@@ -584,6 +834,13 @@
     map.setFilter('poly-line', withIds(['all', sure, ['any', ['!=', ['get', '_cat'], 'cleared'], solidF]]));
     map.setFilter('poly-cleared', withIds(['all', sure, ['==', ['get', '_cat'], 'cleared'], ['!', solidF]]));
     map.setFilter('poly-uncertain', withIds(['==', ['get', 'uncertain'], true]));
+    // map.noPolys: hide polygon outlines, keep the site dots; map.smallDots: draw those dots like the pre-Marjane points
+    ['poly-fill', 'poly-halo', 'poly-line', 'poly-cleared', 'poly-uncertain'].forEach((id) => map.setLayoutProperty(id, 'visibility', m.noPolys ? 'none' : 'visible'));
+    const sd = !!m.smallDots;
+    map.setPaintProperty('pts', 'circle-radius', sd ? 3.8 : 6);
+    map.setPaintProperty('pts', 'circle-color', sd ? '#C6F000' : catColorExpr);
+    map.setPaintProperty('pts', 'circle-stroke-color', sd ? '#14161C' : ptsStrokeExpr);
+    map.setPaintProperty('pts', 'circle-stroke-width', sd ? 1.3 : 1.5);
     const py = m.perimeter || [];
     map.setFilter('perimeter', ['all', ['==', ['get', 'year'], 2011], ['in', 2011, ['literal', py]]]);
     map.setFilter('perimeter-today', ['all', ['==', ['get', 'year'], 2026], ['in', 2026, ['literal', py]]]);
@@ -602,7 +859,7 @@
     const lm = document.getElementById('legend-military'); if (lm) lm.style.display = m.hazards ? '' : 'none';
     // context: true | 'city' | 'region' | 'country'
     // After the dual-city slide, keep the medina / ville nouvelle / river faintly visible on every map slide
-    const ctxIdx = SLIDES.findIndex((x) => x.id === 'context');
+    const ctxIdx = SLIDES.findIndex((x) => x.id === 'timeline');
     const faint = !m.context && ctxIdx >= 0 && SLIDES.indexOf(s) > ctxIdx;
     const ctx = m.context === true || faint ? 'city' : (m.context || null);
     map.setPaintProperty('ctx-river', 'line-opacity', faint ? 0.15 : 1);
@@ -626,25 +883,40 @@
       if (m.legendOnly) r.style.display = m.legendOnly.includes(r.dataset.k) ? '' : 'none';
     });
     const ctxVis = ctx ? 'visible' : 'none';
-    const gFilter = ['==', ['get', 'g'], ctx || '__none'];
+    const vsbVis = m.vsbCities ? 'visible' : 'none';
+    ['vsb-contract-glow', 'vsb-contract-ring', 'vsb-contract-core'].forEach((id) => {
+      if (map.getLayer(id)) map.setLayoutProperty(id, 'visibility', vsbVis);
+    });
+    const preMarjaneVis = m.preMarjane ? 'visible' : 'none';
+    ['pre-marjane-glow', 'pre-marjane-halo', 'pre-marjane-points'].forEach((id) => {
+      if (map.getLayer(id)) map.setLayoutProperty(id, 'visibility', preMarjaneVis);
+    });
+    let gFilter = m.noSaiss ? ['all', ['==', ['get', 'g'], ctx || '__none'], ['!=', ['get', 'k'], 'saiss']] : ['==', ['get', 'g'], ctx || '__none'];
+    // map.ctxKeys: only these traced context shapes (e.g. ['medina', 'imp']); map.noCtxLabels hides their names
+    if (m.ctxKeys) gFilter = ['all', gFilter, ['in', ['get', 'k'], ['literal', m.ctxKeys]]];
     ['ctx-river-halo', 'ctx-river', 'ctx-border', 'ctx-zones-fill', 'ctx-zones', 'ctx-cities'].forEach((id) => {
       map.setLayoutProperty(id, 'visibility', ctxVis);
     });
     if (!map.__ctxBase) map.__ctxBase = Object.fromEntries(['ctx-river-halo', 'ctx-river', 'ctx-border', 'ctx-zones-fill', 'ctx-zones', 'ctx-cities'].map((id) => [id, map.getFilter(id)]));
     Object.entries(map.__ctxBase).forEach(([id, base]) => map.setFilter(id, ['all', base, gFilter]));
-    contextMarkers.forEach(({ g, el }) => (el.style.display = g === ctx ? '' : 'none'));
+    vsbOn = !!m.vsbCities;
+    contextMarkers.forEach(({ g, el, key, part }) => (el.style.display = g === ctx && !m.noCtxLabels && !(m.vsbCities && vsbMarkers.some((v) => el.textContent.trim().startsWith(v.name)) && !/^Casablanca/.test(el.textContent.trim())) && !(m.ctxKeys && !(part && m.ctxKeys.includes(key))) && !(m.noSaiss && /Sa\u00efss|Saïss/.test(el.textContent)) ? '' : 'none'));
     labelMarkers.forEach(({ id, el }) => {
       el.style.display = !show || show.includes(id) ? '' : 'none';
     });
     setTimeout(declutter, 0);
+    setTimeout(declutterVsb, 50);
+    setTimeout(declutterVsb, 900);
   }
 
   // Historic-map opacity slider (on historic slides)
   document.addEventListener('input', (e) => {
     if (!e.target.classList.contains('hist-op') || !map) return;
     map.setPaintProperty('hist-' + e.target.dataset.map, 'raster-opacity', 1 - e.target.value / 100);
+    e.target.style.setProperty('--p', e.target.value + '%');
   });
-  document.addEventListener('keydown', (e) => { if (e.target.classList && e.target.classList.contains('hist-op')) e.stopPropagation(); }, true);
+  document.addEventListener('keydown', (e) => { if (e.target.classList && e.target.classList.contains('hist-op')) e.preventDefault(); }, true);
+  document.addEventListener('pointerup', (e) => { if (e.target.matches && e.target.matches('input[type=range]')) e.target.blur(); });
 
   window.addEventListener('hashchange', () => {
     const n = parseInt(location.hash.replace('#', ''), 10);

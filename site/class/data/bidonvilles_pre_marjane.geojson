@@ -1,0 +1,613 @@
+{
+  "type": "FeatureCollection",
+  "name": "bidonvilles_pre_marjane",
+  "metadata": {
+    "title": "Bidonville locations mapped before the Marjane operation",
+    "source_image": "Screenshot 2026-12-10 at 4.49.15 PM.png",
+    "point_interpretation": "Approximate point locations interpreted from a georeferenced historical map. These are not settlement boundaries.",
+    "categories": {
+      "large": "Large bidonville neighborhood on source map",
+      "small": "Small bidonville pocket on source map"
+    },
+    "coordinate_reference_system": "WGS 84 / longitude-latitude (EPSG:4326)",
+    "georeferencing_control_points": 0,
+    "presentation_symbol": "All locations use one shared lime-green glowing point symbol."
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "upload-1796939364817_40300918",
+        "name": "Bidonville 01",
+        "kind": "large",
+        "source_image": "Screenshot 2026-12-10 at 4.49.15 PM.png",
+        "confidence": "approximate point interpreted from source map"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -5.580068,
+          33.914181
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "upload-1796939364817_40302467",
+        "name": "Bidonville 02",
+        "kind": "large",
+        "source_image": "Screenshot 2026-12-10 at 4.49.15 PM.png",
+        "confidence": "approximate point interpreted from source map"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -5.571043,
+          33.908589
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "upload-1796939364817_40303717",
+        "name": "Bidonville 03",
+        "kind": "large",
+        "source_image": "Screenshot 2026-12-10 at 4.49.15 PM.png",
+        "confidence": "approximate point interpreted from source map"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -5.56996,
+          33.904894
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "upload-1796939364817_40305868",
+        "name": "Bidonville 04",
+        "kind": "large",
+        "source_image": "Screenshot 2026-12-10 at 4.49.15 PM.png",
+        "confidence": "approximate point interpreted from source map"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -5.566952,
+          33.903496
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "upload-1796939364817_40307683",
+        "name": "Bidonville 05",
+        "kind": "large",
+        "source_image": "Screenshot 2026-12-10 at 4.49.15 PM.png",
+        "confidence": "approximate point interpreted from source map"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -5.587407,
+          33.891111
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "upload-1796939364817_40309684",
+        "name": "Bidonville 06",
+        "kind": "large",
+        "source_image": "Screenshot 2026-12-10 at 4.49.15 PM.png",
+        "confidence": "approximate point interpreted from source map"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -5.578022,
+          33.898502
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "upload-1796939364817_40310868",
+        "name": "Bidonville 07",
+        "kind": "large",
+        "source_image": "Screenshot 2026-12-10 at 4.49.15 PM.png",
+        "confidence": "approximate point interpreted from source map"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -5.572848,
+          33.896704
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "upload-1796939364817_40312668",
+        "name": "Bidonville 08",
+        "kind": "large",
+        "source_image": "Screenshot 2026-12-10 at 4.49.15 PM.png",
+        "confidence": "approximate point interpreted from source map"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -5.566471,
+          33.887116
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "upload-1796939364817_40314752",
+        "name": "Bidonville 09",
+        "kind": "large",
+        "source_image": "Screenshot 2026-12-10 at 4.49.15 PM.png",
+        "confidence": "approximate point interpreted from source map"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -5.553837,
+          33.886017
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "upload-1796939364817_40317267",
+        "name": "Bidonville 10",
+        "kind": "large",
+        "source_image": "Screenshot 2026-12-10 at 4.49.15 PM.png",
+        "confidence": "approximate point interpreted from source map"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -5.552895,
+          33.88689
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "upload-1796939364817_40318151",
+        "name": "Bidonville 11",
+        "kind": "large",
+        "source_image": "Screenshot 2026-12-10 at 4.49.15 PM.png",
+        "confidence": "approximate point interpreted from source map"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -5.552258,
+          33.88808
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "upload-1796939364817_40319469",
+        "name": "Bidonville 12",
+        "kind": "large",
+        "source_image": "Screenshot 2026-12-10 at 4.49.15 PM.png",
+        "confidence": "approximate point interpreted from source map"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -5.550107,
+          33.88927
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "upload-1796939364817_40320317",
+        "name": "Bidonville 13",
+        "kind": "large",
+        "source_image": "Screenshot 2026-12-10 at 4.49.15 PM.png",
+        "confidence": "approximate point interpreted from source map"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -5.549072,
+          33.888841
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "upload-1796939364817_40321434",
+        "name": "Bidonville 14",
+        "kind": "large",
+        "source_image": "Screenshot 2026-12-10 at 4.49.15 PM.png",
+        "confidence": "approximate point interpreted from source map"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -5.54736,
+          33.888642
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "upload-1796939364817_40322552",
+        "name": "Bidonville 15",
+        "kind": "large",
+        "source_image": "Screenshot 2026-12-10 at 4.49.15 PM.png",
+        "confidence": "approximate point interpreted from source map"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -5.547081,
+          33.88808
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "upload-1796939364817_40323434",
+        "name": "Bidonville 16",
+        "kind": "large",
+        "source_image": "Screenshot 2026-12-10 at 4.49.15 PM.png",
+        "confidence": "approximate point interpreted from source map"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -5.546085,
+          33.887386
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "upload-1796939364817_40324351",
+        "name": "Bidonville 17",
+        "kind": "large",
+        "source_image": "Screenshot 2026-12-10 at 4.49.15 PM.png",
+        "confidence": "approximate point interpreted from source map"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -5.544094,
+          33.885898
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "upload-1796939364817_40325218",
+        "name": "Bidonville 18",
+        "kind": "large",
+        "source_image": "Screenshot 2026-12-10 at 4.49.15 PM.png",
+        "confidence": "approximate point interpreted from source map"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -5.546603,
+          33.884807
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "upload-1796939364817_40326035",
+        "name": "Bidonville 19",
+        "kind": "large",
+        "source_image": "Screenshot 2026-12-10 at 4.49.15 PM.png",
+        "confidence": "approximate point interpreted from source map"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -5.548594,
+          33.884807
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "upload-1796939364817_40326984",
+        "name": "Bidonville 20",
+        "kind": "large",
+        "source_image": "Screenshot 2026-12-10 at 4.49.15 PM.png",
+        "confidence": "approximate point interpreted from source map"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -5.550705,
+          33.885634
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "upload-1796939364817_40329251",
+        "name": "Bidonville 21",
+        "kind": "large",
+        "source_image": "Screenshot 2026-12-10 at 4.49.15 PM.png",
+        "confidence": "approximate point interpreted from source map"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -5.549766,
+          33.891914
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "upload-1796939364817_40332818",
+        "name": "Bidonville 22",
+        "kind": "large",
+        "source_image": "Screenshot 2026-12-10 at 4.49.15 PM.png",
+        "confidence": "approximate point interpreted from source map"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -5.540236,
+          33.871966
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "upload-1796939364817_40333852",
+        "name": "Bidonville 23",
+        "kind": "large",
+        "source_image": "Screenshot 2026-12-10 at 4.49.15 PM.png",
+        "confidence": "approximate point interpreted from source map"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -5.532655,
+          33.871423
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "upload-1796939364817_40336985",
+        "name": "Bidonville 24",
+        "kind": "large",
+        "source_image": "Screenshot 2026-12-10 at 4.49.15 PM.png",
+        "confidence": "approximate point interpreted from source map"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -5.532769,
+          33.863319
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "upload-1796939364817_40337919",
+        "name": "Bidonville 25",
+        "kind": "large",
+        "source_image": "Screenshot 2026-12-10 at 4.49.15 PM.png",
+        "confidence": "approximate point interpreted from source map"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -5.529615,
+          33.860629
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "upload-1796939364817_40343319",
+        "name": "Bidonville 26",
+        "kind": "large",
+        "source_image": "Screenshot 2026-12-10 at 4.49.15 PM.png",
+        "confidence": "approximate point interpreted from source map"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -5.596587,
+          33.879886
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "upload-1796939364817_40344335",
+        "name": "Bidonville 27",
+        "kind": "large",
+        "source_image": "Screenshot 2026-12-10 at 4.49.15 PM.png",
+        "confidence": "approximate point interpreted from source map"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -5.591601,
+          33.885256
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "upload-1796939364817_40348984",
+        "name": "Bidonville 28",
+        "kind": "large",
+        "source_image": "Screenshot 2026-12-10 at 4.49.15 PM.png",
+        "confidence": "approximate point interpreted from source map"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -5.51575,
+          33.902884
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "upload-1796939364817_40352068",
+        "name": "Bidonville 29",
+        "kind": "large",
+        "source_image": "Screenshot 2026-12-10 at 4.49.15 PM.png",
+        "confidence": "approximate point interpreted from source map"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -5.512915,
+          33.889329
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "upload-1796939364817_40353385",
+        "name": "Bidonville 30",
+        "kind": "large",
+        "source_image": "Screenshot 2026-12-10 at 4.49.15 PM.png",
+        "confidence": "approximate point interpreted from source map"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -5.497406,
+          33.898848
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "upload-1796939364817_40354768",
+        "name": "Bidonville 31",
+        "kind": "large",
+        "source_image": "Screenshot 2026-12-10 at 4.49.15 PM.png",
+        "confidence": "approximate point interpreted from source map"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -5.494539,
+          33.908367
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "upload-1796939364817_40356735",
+        "name": "Bidonville 32",
+        "kind": "large",
+        "source_image": "Screenshot 2026-12-10 at 4.49.15 PM.png",
+        "confidence": "approximate point interpreted from source map"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -5.497145,
+          33.886083
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "upload-1796939364817_40358318",
+        "name": "Bidonville 33",
+        "kind": "large",
+        "source_image": "Screenshot 2026-12-10 at 4.49.15 PM.png",
+        "confidence": "approximate point interpreted from source map"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -5.564394,
+          33.902202
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "upload-1796939364817_40362234",
+        "name": "Bidonville 34",
+        "kind": "large",
+        "source_image": "Screenshot 2026-12-10 at 4.49.15 PM.png",
+        "confidence": "approximate point interpreted from source map"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -5.552861,
+          33.856565
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "upload-1796939364817_40363134",
+        "name": "Bidonville 35",
+        "kind": "large",
+        "source_image": "Screenshot 2026-12-10 at 4.49.15 PM.png",
+        "confidence": "approximate point interpreted from source map"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -5.548369,
+          33.859955
+        ]
+      }
+    }
+  ]
+}

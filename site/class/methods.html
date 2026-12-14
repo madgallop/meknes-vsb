@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How this was made · Declared Slum-Free?</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,500&family=Schibsted+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root { --bg: #1F2023; --text: #F2F2EE; --muted: #A7AAB0; --rule: #45474D; --accent: #B6DB00; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--text); font: 400 18px/1.6 'Schibsted Grotesk', system-ui, sans-serif; }
+    main { max-width: 720px; margin: 0 auto; padding: 72px 28px 96px; }
+    a { color: var(--accent); }
+    .back { font-size: 14px; text-decoration: none; }
+    .back:hover { text-decoration: underline; }
+    .kicker { margin: 40px 0 8px; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+    h1 { margin: 0 0 32px; font: 500 clamp(36px, 6vw, 52px)/1.1 'Source Serif 4', Georgia, serif; }
+    ul { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--rule); }
+    li { padding: 20px 0; border-bottom: 1px solid var(--rule); }
+    li b { display: block; margin-bottom: 4px; font: 500 22px/1.3 'Source Serif 4', Georgia, serif; }
+    .tools { margin-top: 28px; font-size: 14px; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <main>
+    <a class="back" href="./">← Back to the story</a>
+    <p class="kicker">Declared Slum-Free? · Methods</p>
+    <h1>How this was made</h1>
+    <ul>
+      <li><b>Reports and press</b>I read materials from two decades of Moroccan news coverage, government evaluations and academic studies, and translated the French and Arabic sources.</li>
+      <li><b>Historic maps</b>I georeferenced four maps of Meknes, from 1908, 1915, 1942 and 1952, so they line up with today’s satellite imagery. The 1952 map came as nine scanned sheets, which I re-placed one by one on its printed grid before aligning the whole. I also placed the city’s pre-1992 bidonvilles from a scanned map.</li>
+      <li><b>A 1959 aerial photo</b>I geolocated an aerial photo of Bordj Moulay Omar by matching streets and landmarks that still stand.</li>
+      <li><b>Satellite imagery</b>I aligned historical Google Earth imagery to Esri basemaps. I also wrote <a href="https://github.com/madgallop/meknes-vsb/tree/main/gee">scripts in Google Earth Engine</a> to build cloud-free Landsat composites of the city for 1985–1989 and 2004. Landsat’s 30 m resolution shows the city’s extent, not individual shacks.</li>
+      <li><b>Site outlines</b>I traced each bidonville and resettlement site from historical imagery, and checked names and dates against reports and news coverage.</li>
+    </ul>
+    <p class="kicker">Tools</p>
+    <ul>
+      <li><b>Georeferencing and digitizing tool</b>Pins old maps to today’s imagery and records points on them. I used it to align the historic maps and to map the bidonvilles of the early 1990s. <a href="tools/georef.html">Open the tool</a> · <a href="https://github.com/madgallop/meknes-vsb/blob/main/site/tools/georef.html">Code on GitHub</a></li>
+      <li><b>Site tracing tool</b>Steps through each site one at a time to trace its outline over current and archival imagery, with reference maps laid on top. <a href="https://github.com/madgallop/meknes-vsb/tree/main/tools/site-review">Code and instructions on GitHub</a></li>
+    </ul>
+    <p class="tools">Built with MapLibre GL, Esri World Imagery and Wayback, Google Earth historical imagery, OpenCV and Google Earth Engine (Landsat).</p>
+  </main>
+</body>
+</html>
