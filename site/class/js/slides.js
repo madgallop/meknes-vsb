@@ -434,19 +434,19 @@ Second, informality moved inside the new subdivisions, where 'formal' neighborho
 
   /* ---------------- 12. BORJ MOULAY OMAR TODAY (video) ---------------- */
   {
-    id: 'why', chapter: 'Findings', tick: 8, type: 'full',
+    id: 'why', chapter: 'Findings', tick: 8, type: 'map',
     notes: `To recap some of the difficulties, look at how the state responded to each challenge. When families couldn't afford their share, it offered guaranteed loans that mostly went to better-off borrowers. When new arrivals chased census numbers, it added surveillance methods instead of guaranteeing housing, and when urban land ran out, it built on the hazardous periphery. Even when the state missed deadlines, it simply pushed them back, most recently to 2030. Almost every response consolidated control rather than giving households security.`,
-    map: { center: MEKNES, zoom: 12, color: false, show: [] },
+    map: { center: MEKNES, zoom: 12.0, bounds: [[-5.612, 33.815], [-5.452, 33.945]], color: false, show: 'all', perimeter: [2011] },
     html: `
-      <div class="full vsb-slide resp-slide">
+      <div class="card">
         <h2>Challenges and the state’s response</h2>
-        <table class="t resp">
-          <tr><th>Challenge</th><th>How the state responded</th><th>What happened</th></tr>
-          <tr><td>Families can’t afford their share</td><td>Loan guarantees through FOGARIM; in some projects, two families per plot</td><td>Loans go mostly to better-off borrowers; many families sell their plots</td></tr>
-          <tr><td>New families keep arriving, and the target grows</td><td>Repeated censuses, satellite monitoring, then drones and a national household registry</td><td>More surveillance, not more housing; Nzala Raddaya is counted again and again, never rehoused</td></tr>
-          <tr><td>No state land left inside the city</td><td>Sites on peripheral and tribal land</td><td>Families move to the edge, some next to a cement plant</td></tr>
-          <tr><td>Deadlines missed</td><td>Deadline moved: 2006 in Meknes, 2010 nationally, now 2030</td><td>Meknes is still not declared slum-free</td></tr>
-        </table>
+        <ul class="chal-list">
+          <li><b>Families can’t afford their share</b>The state offers loan guarantees through FOGARIM and puts two families on a plot. Loans go to better-off borrowers, and many families sell their plots.</li>
+          <li><b>New families keep arriving, and the target grows</b>The state repeats censuses and satellite monitoring, then adds drones and a national household registry. The result is more surveillance, not more housing. Nzala Raddaya is counted again and again, never rehoused.</li>
+          <li><b>No state land left inside the city</b>The state builds on peripheral and tribal land, and amends the contract with new sites in 2013. Families move “far away,” some next to a cement plant.</li>
+          <li><b>Deadlines missed</b>The state moves the deadline: 2006 in Meknes, 2010 nationally, now 2030. Meknes is still not declared slum-free.</li>
+          <li><b>New informality past the perimeter</b>Officials look away. Bidonvilles grow in the rural communes around the city.</li>
+        </ul>
         <p class="src">Le Tellier & Guérin 2009; Mechkouri et al. 2011; UN-Habitat 2011; Le Matin 2013; Agudal 2025; TelQuel 2026.</p>
       </div>`,
   },
@@ -479,7 +479,7 @@ Second, informality moved inside the new subdivisions, where 'formal' neighborho
 
   /* ---------------- 13. WHAT COULD CHANGE ---------------- */
   {
-    id: 'different', chapter: 'What could change', tick: 9, type: 'map',
+    id: 'different', chapter: 'What could change', tick: 9, type: 'full',
     notes: `So what would I do differently? As a planner, I'd start from a premise that's actually already written into Morocco’s 2011 constitution: housing as a right, not a debt trap.
 
 First, I’d make upgrading in place the default and put residents in charge. Borj Moulay Omar proved that upgrading works in Meknes, and other cases like Thailand’s Baan Mankong program show how to do it at scale, channeling loans and grants directly to community cooperatives so residents design their own upgrades instead of being pushed to the periphery.
@@ -491,18 +491,17 @@ Third, take land off the speculative market. Holding land in community trusts ke
 Finally, shift power from appointed officials to residents and elected councils, so the people who live with these decisions help make them.
 
 Morocco's latest VSB deadline is 2030. As long as the state continues to measure success as shacks demolished, informality will keep spilling past the city line. To get different results, Morocco has to shift its focus from clearing sites to keeping families securely housed. Thank you.`,
-    map: { center: MEKNES, zoom: 12.0, bounds: [[-5.612, 33.815], [-5.452, 33.945]], color: false, show: 'all', perimeter: [2011] },
+    map: { center: MEKNES, zoom: 12, color: false, show: [] },
     html: `
-      <div class="card">
-        <h2>Recommendations</h2>
-        <p class="cap">As a planner: housing as a right, not a debt.</p>
-        <ul class="pts">
-          <li>Upgrade neighborhoods in place, with residents in charge, as Thailand’s <a href="https://sites.utexas.edu/internationalplanning/case-studies/baan-mankong-secure-housing-initiative-in-bangkok-thailand/" target="_blank" rel="noopener">Baan Mankong</a> program does.</li>
-          <li>Fund the poorest families with grants, not debt.</li>
-          <li>Count <span class="acc">families housed</span>, not shacks demolished. Morocco’s new deadline is 2030, and without that change informality will keep moving past the line.</li>
+      <div class="full bg-lime vsb-slide">
+        <h2>Housing as a right, not a debt</h2>
+        <ul class="pts recs">
+          <li><b>Upgrade in place, led by residents.</b> Fund community cooperatives directly to plan their own upgrades, as Thailand’s Baan Mankong program does.</li>
+          <li><b>Grants, not loans.</b> Fund the poorest families directly, with no demolish-first or pay-first rules.</li>
+          <li><b>Take housing off the market.</b> Use collective titles that can’t be resold, put public and military land toward housing, and tax vacant land.</li>
+          <li><b>Shift power to residents.</b> Elected councils and residents decide, not appointed officials, and success means families housed, not shacks demolished.</li>
         </ul>
         <p class="src">Morocco Constitution 2011, Art. 31; Baan Mankong (CODI, Thailand); Lucci et al. 2016; UN Special Rapporteur on adequate housing 2018.</p>
-        <p class="end-links"><a class="end-link" href="methods.html" target="_blank" rel="noopener">How this was made</a><a class="end-link" href="references.html" target="_blank" rel="noopener">References</a></p>
       </div>`,
   },
 

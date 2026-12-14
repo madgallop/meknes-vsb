@@ -907,3 +907,7 @@ body.dev #georef-corner { display: block; }
 
 #notes-body { white-space: pre-wrap; }
 .title-block .notes-hint { font-family: var(--f-mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin: 14px 0 0; }
+
+.chal-list { list-style: none; padding: 0; margin: 14px 0 0; }
+.chal-list li { margin: 0 0 15px; font-size: 14.5px; line-height: 1.42; color: var(--muted); }
+.chal-list b { display: block; font-weight: 600; font-size: 15.5px; color: var(--text); margin-bottom: 2px; }
