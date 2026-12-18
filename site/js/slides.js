@@ -61,10 +61,10 @@ const SLIDES = [
       <div class="card photo-card">
         <h2>Meknes</h2>
         <figure class="ph-fig">
-          <img src="data/meknes.png" alt="Bab Mansour gate, Meknes" onerror="this.parentNode.classList.add('ph-empty');this.remove()">
+          <img src="img/meknes_bab_mansour.jpg" alt="Bab Mansour gate, Meknes" onerror="this.parentNode.classList.add('ph-empty');this.remove()">
           <div class="ph-box">Photo to come: Bab Mansour</div>
         </figure>
-        <p class="photo-cap">Bab Mansour, the gate to Moulay Ismail’s imperial city. Photo by Author.</p>
+        <p class="photo-cap">Bab Mansour, the gate to Moulay Ismail’s imperial city. Photo by the author.</p>
       </div>`,
   },
 
@@ -156,7 +156,7 @@ const SLIDES = [
     html: `
       <div class="card photo-card">
         <h2>Left behind</h2>
-        <figure class="ph-fig">
+        <figure class="ph-fig in-color">
           <img src="data/dour_jbala.png" alt="Satellite view of Douar Jbala along the river ravine, 2004">
         </figure>
         <p class="photo-cap">Douar Jbala along the river in 2004, before it was cleared. Imagery: Google Earth.</p>
@@ -320,12 +320,12 @@ const SLIDES = [
         <p class="kicker"><span class="era">2004 – today</span></p>
         <h2>Ouislane</h2>
         <ul class="pts">
-          <li>ERAC built <span class="hl-p">Riad Ouislane</span>, <span class="hl-p">Boustane</span> and <span class="hl-p">Al Amal</span> on the city’s edge, mostly on land bought from the tribal community.</li>
-          <li>Al Amal sits less than 100 m from a <span class="hl-h">cement plant</span>, placing resettled households alongside heavy industry.</li>
+          <li>With little state land left in the city, ERAC built <span class="hl-p">Riad Ouislane</span>, <span class="hl-p">Boustane</span> and <span class="hl-p">Al Amal</span> mostly on land bought from the tribal community.</li>
+          <li>Al Amal sits less than 100 m from a <span class="hl-h">cement plant</span>.</li>
           <li>An informal neighborhood, <span class="hl">Douar Soussi</span>, subsequently grew nearby.</li>
+          <li>By the UN’s slum definition, homes this close to heavy industry could count as slum housing.</li>
         </ul>
-        <p class="concl-thesis">The state formalized housing through informal land acquisition, then relocated residents to the industrial edge of the city.</p>
-        <p class="src">Mechkouri et al. 2011; Agudal 2025; Global Energy Monitor; Wikimapia; UN-Habitat 2015.</p>
+        <p class="src">Mechkouri et al. 2011; Agudal 2025; Global Energy Monitor; Wikimapia; UN-Habitat 2015; UN-Habitat, SDG indicator 11.1.1.</p>
       </div>`,
   },
 
@@ -338,10 +338,9 @@ const SLIDES = [
       <div class="card">
         <p class="kicker"><span class="era">2002 – today</span></p>
         <h2>Nzala Raddaya</h2>
-        <p class="cap">The program created an incentive to be counted. Being registered in an informal settlement could qualify a family for a new plot, encouraging people to move in ahead of each census.</p>
         <p class="stat stat-inf"><b>~100 → 1,000+</b> households, before 2004 → c. 2021</p>
         <ul class="pts">
-          <li>Some families sold their VSB plots and rebuilt here. Others arrived as shack prices rose from 500 to 10,000 DH.</li>
+          <li>Some families sold their VSB plots and rebuilt here, as shack prices rose from 500 to 10,000 DH.</li>
           <li>Residents were counted repeatedly, eventually by drone, but were never rehoused.</li>
         </ul>
         <div class="clip-mini">
@@ -349,7 +348,7 @@ const SLIDES = [
           <p class="clip-ar" lang="ar" dir="rtl">«نزالة الرداية بمكناس… تهميش وعزلة»</p>
           <p class="clip-en">“Nzala Raddaya in Meknes… Marginalized and isolated”</p>
         </div>
-        <p class="src">Mechkouri et al. 2011; Agudal 2025; Assabah c.2021; Médias24 2013.</p>
+        <p class="src">Mechkouri et al. 2011; Agudal 2025; Assabah; Médias24 2013.</p>
       </div>`,
   },
 
@@ -471,8 +470,8 @@ const CAPS = {
   vsb: 'Morocco promised to clear every bidonville in its cities by 2010. In practice, the program mostly moved families onto plots at the edge.',
   meknes: 'Instead of shrinking, the count kept growing, and the deadline kept moving.',
   bougraa: 'The program\u2019s success story. Drag to compare.',
-  ouislane: 'With little state land left in the city, ERAC bought cheaper tribal land in neighboring Ouislane. Drag to compare.',
-  nzala: 'Just beyond Meknes\u2019s official boundary, below the landfill, Nzala Raddaya grew from around 100 families to more than 1,000 households. Drag to compare.',
+  ouislane: 'The state bought collective tribal land at the edge of the city, land that by law only public bodies can buy, and built resettlement sites beside a cement plant. Drag to compare.',
+  nzala: 'The rules of the program rewarded informality. Being counted in an informal neighborhood meant a claim to a new plot, so families moved in before each census. Drag to compare.',
   line: 'VSB counted only bidonvilles within Meknes\u2019s official city limits. Families who rebuilt just beyond that boundary fell outside the program\u2019s definition of the problem.',
 };
 SLIDES.forEach((s) => { if (CAPS[s.id]) s.cap = CAPS[s.id]; });

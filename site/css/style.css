@@ -904,3 +904,6 @@ body.dev #georef-corner { display: block; }
 
 /* photos in a .ph-fig (Meknes, Douar Jbala) stay in full color; the 1959 aerial stays grayscale */
 .card.photo-card .ph-fig img { filter: none; }
+
+/* keep color in selected photos */
+.card.photo-card .ph-fig.in-color img { filter: none !important; }
