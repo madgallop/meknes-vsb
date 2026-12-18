@@ -320,7 +320,7 @@ const SLIDES = [
         <p class="kicker"><span class="era">2004 – today</span></p>
         <h2>Ouislane</h2>
         <ul class="pts">
-          <li>With little state land left in the city, ERAC built <span class="hl-p">Riad Ouislane</span>, <span class="hl-p">Boustane</span> and <span class="hl-p">Al Amal</span> mostly on land bought from the tribal community.</li>
+          <li>With little state land left in the city, ERAC built <span class="hl-p">Riad Ouislane</span> and <span class="hl-p">Boustane</span> on collective land bought from the tribal community.</li>
           <li>Al Amal sits less than 100 m from a <span class="hl-h">cement plant</span>.</li>
           <li>An informal neighborhood, <span class="hl">Douar Soussi</span>, subsequently grew nearby.</li>
           <li>By the UN’s slum definition, homes this close to heavy industry could count as slum housing.</li>
@@ -513,5 +513,5 @@ const TERMS_HTML = `<div class="terms">
           <div class="term"><p class="w">karyan <span lang="ar">كاريان</span></p><p class="lang">Darija</p><p>From French <i>carrière</i>, quarry, after Casablanca’s first bidonville, Carrières Centrales.</p></div>
           <div class="term"><p class="w">dour as-safih <span lang="ar">دور الصفيح</span></p><p class="lang">Arabic</p><p>“Tin houses.” The official term, as in VSB’s Arabic name, <span lang="ar">مدن بدون صفيح</span>.</p></div>
         </div>
-        <div class="term term-def"><p class="w">informality</p><p class="lang">As used here</p><p>Following UN-Habitat, housing and land outside the formal system of tenure, building and planning rules, and services. This extends to the program itself: resettlement plots that families resell or rent out, and land the state buys outside the formal market. </p></div>
+        <div class="term term-def"><p class="w">informality</p><p class="lang">As used here</p><p>Following UN-Habitat, housing and land outside the formal system of tenure, building and planning rules, and services. This extends to the program itself: resettlement plots that families resell or rent out, and collective land sold informally on the edge of the city. </p></div>
         <p class="src">Larousse, “Bidonville”; Benkirane, <i>Bidonville et recasement</i>, cited in Aujourd’hui le Maroc, “Lexique de la misère”; UN-Habitat 2015, 2025.</p>`;
